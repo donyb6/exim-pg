@@ -1,0 +1,97 @@
+import re, sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from rapidfuzz import fuzz, process
+from sqlalchemy import text
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.db import get_session
+
+COLUMN = "primary_lender"
+AUTO, REVIEW = 95, 85  # similarity thresholds
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR.mkdir(exist_ok=True)
+
+SUFFIXES = {"INCORPORATED": "INC", "CORPORATION": "CORP", "COMPANY": "CO",
+            "LIMITED": "LTD", "NATIONAL ASSOCIATION": "NA"}
+
+
+def norm(v):
+    v = v.upper().replace("&", " AND ")
+    v = re.sub(r"[.']", "", v)
+    v = re.sub(r"[^A-Z0-9 ]", " ", v)
+    v = re.sub(r"\s+", " ", v).strip()
+    v = re.sub(r"^THE ", "", v)
+    for k, s in SUFFIXES.items():
+        v = re.sub(rf"\b{k}\b", s, v)
+    return v
+
+
+def find(p, i):
+    while p[i] != i:
+        p[i] = p[p[i]]
+        i = p[i]
+    return i
+
+
+# Load distinct values with row counts
+session = get_session()
+df = pd.read_sql(text(
+    f"SELECT TRIM({COLUMN}) AS raw_value, COUNT(*) AS n "
+    f"FROM bronze.raw_exim_fy26q3 "
+    f"WHERE NULLIF(TRIM({COLUMN}), '') IS NOT NULL GROUP BY 1"), session.connection())
+session.close()
+df["key"] = df.raw_value.map(norm)
+
+# Step 1: exact merge on normalized key
+df = df.sort_values("n", ascending=False)
+g = df.groupby("key", sort=False).agg(canonical=("raw_value", "first"), n=("n", "sum")).reset_index()
+
+# Step 2: fuzzy merge on distinct keys
+sim = process.cdist(g.key, g.key, scorer=fuzz.token_sort_ratio, workers=-1, score_cutoff=REVIEW)
+digits = [tuple(re.findall(r"\d+", k)) for k in g.key]  # never merge if numbers differ
+
+parent = list(range(len(g)))
+review = []
+for i, j in zip(*np.nonzero(np.triu(sim, 1))):
+    if digits[i] != digits[j]:
+        continue
+    if sim[i, j] >= AUTO:
+        parent[find(parent, i)] = find(parent, j)
+    else:
+        review.append((i, j))
+
+g["group"] = [find(parent, i) for i in range(len(g))]
+gn = g.groupby("group").n.sum()
+canon = g.loc[g.groupby("group").n.idxmax()].set_index("group").canonical
+
+# Mapping table: raw -> canonical
+df = df.merge(g[["key", "group"]], on="key")
+df["canonical_value"] = df.group.map(canon)
+df["method"] = np.where(df.raw_value == df.canonical_value, "canonical",
+               np.where(df.key == df.canonical_value.map(norm), "exact_key", "fuzzy_auto"))
+df[["raw_value", "canonical_value", "method"]].to_csv(DATA_DIR / f"map_{COLUMN}.csv", index=False)
+
+# Review queue: middle-band clusters, ranked by row count
+p2 = list(range(len(g)))
+for i, j in review:
+    a, b = find(parent, i), find(parent, j)
+    if a != b:
+        p2[find(p2, a)] = find(p2, b)
+
+clusters = {}
+for r in gn.index:
+    clusters.setdefault(find(p2, r), []).append(r)
+
+rows = []
+for members in clusters.values():
+    if len(members) > 1:
+        rows.append((int(sum(gn[m] for m in members)),
+                     " ; ".join(f"{canon[m]} ({gn[m]})" for m in sorted(members, key=lambda m: -gn[m]))))
+rows.sort(reverse=True)
+pd.DataFrame(rows, columns=["total_rows", "variants"]).to_csv(DATA_DIR / f"review_{COLUMN}.csv", index=False)
+
+print(f"distinct raw: {len(df)} | after exact: {len(g)} | after auto-fuzzy: {g.group.nunique()} | review clusters: {len(rows)}")
