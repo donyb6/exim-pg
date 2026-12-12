@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.db import get_session
 
 COLUMN = sys.argv[1]
-AUTO, REVIEW = 95, 85  # similarity thresholds
+AUTO, REVIEW = 95, 85  # similarity thresholds #increase to 95, 90 for primary_exporter
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
