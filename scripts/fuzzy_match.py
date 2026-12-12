@@ -9,7 +9,7 @@ from sqlalchemy import text
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.db import get_session
 
-COLUMN = "primary_lender"
+COLUMN = sys.argv[1]
 AUTO, REVIEW = 95, 85  # similarity thresholds
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -76,6 +76,14 @@ df = df.merge(g[["key", "group"]], on="key")
 df["canonical_value"] = df.group.map(canon)
 df["method"] = np.where(df.raw_value == df.canonical_value, "canonical",
                np.where(df.key == df.canonical_value.map(norm), "exact_key", "fuzzy_auto"))
+ov_path = DATA_DIR / f"overrides_{COLUMN}.csv"
+if ov_path.exists():
+    ov = pd.read_csv(ov_path)
+    mapping = dict(zip(ov.from_value, ov.to_value))
+    mask = df.canonical_value.isin(mapping)
+    df.loc[mask, "canonical_value"] = df.loc[mask, "canonical_value"].map(mapping)
+    df.loc[mask, "method"] = "reviewed"
+    print(f"overrides applied to {mask.sum()} raw values")
 df[["raw_value", "canonical_value", "method"]].to_csv(DATA_DIR / f"map_{COLUMN}.csv", index=False)
 
 # Review queue: middle-band clusters, ranked by row count
