@@ -18,6 +18,14 @@ DATA_DIR.mkdir(exist_ok=True)
 SUFFIXES = {"INCORPORATED": "INC", "CORPORATION": "CORP", "COMPANY": "CO",
             "LIMITED": "LTD", "NATIONAL ASSOCIATION": "NA"}
 
+GENERIC = {"INTERNATIONAL", "INDUSTRIES", "INDUSTRY", "TECHNOLOGIES", "TECHNOLOGY",
+           "MANUFACTURING", "ENTERPRISES", "PRODUCTS", "SYSTEMS", "GROUP", "SERVICES",
+           "HOLDINGS", "TRADING", "FOODS", "AEROSPACE", "USA"}
+
+
+def core(k):
+    return " ".join(w for w in k.split() if w not in GENERIC) or k
+
 
 def norm(v):
     v = v.upper().replace("&", " AND ")
@@ -54,15 +62,18 @@ df = df.sort_values("n", ascending=False)
 g = df.groupby("key", sort=False).agg(canonical=("raw_value", "first"), n=("n", "sum")).reset_index()
 
 # Step 2: fuzzy merge on distinct keys
-sim = process.cdist(g.key, g.key, scorer=fuzz.token_sort_ratio, workers=-1, score_cutoff=REVIEW)
-digits = [tuple(re.findall(r"\d+", k)) for k in g.key]  # never merge if numbers differ
+# Step 2: fuzzy merge on the distinctive part of each name
+g["core"] = g.key.map(core)
+sim = process.cdist(g.core, g.core, scorer=fuzz.token_sort_ratio, workers=-1, score_cutoff=REVIEW)
+digits = [tuple(re.findall(r"\d+", k)) for k in g.key]
+gen = [frozenset(w for w in k.split() if w in GENERIC) for k in g.key]
 
 parent = list(range(len(g)))
 review = []
 for i, j in zip(*np.nonzero(np.triu(sim, 1))):
     if digits[i] != digits[j]:
         continue
-    if sim[i, j] >= AUTO:
+    if sim[i, j] >= AUTO and gen[i] == gen[j]:  # same generic words too
         parent[find(parent, i)] = find(parent, j)
     else:
         review.append((i, j))
