@@ -21,12 +21,15 @@ SUFFIXES = {"INCORPORATED": "INC", "CORPORATION": "CORP", "COMPANY": "CO",
 
 def norm(v):
     v = v.upper().replace("&", " AND ")
+    v = re.sub(r"\(.*?\)", " ", v)  # drop branch brackets
     v = re.sub(r"[.']", "", v)
     v = re.sub(r"[^A-Z0-9 ]", " ", v)
+    v = re.sub(r"\b([A-Z]) (?=[A-Z]\b)", r"\1", v)  # N A -> NA, J P -> JP
     v = re.sub(r"\s+", " ", v).strip()
-    v = re.sub(r"^THE ", "", v)
+    v = re.sub(r"^THE | THE$", "", v)
     for k, s in SUFFIXES.items():
         v = re.sub(rf"\b{k}\b", s, v)
+    v = re.sub(r"( (INC|NA|CORP|CO|LTD|LLC))+$", "", v)  # trailing legal suffixes
     return v
 
 
