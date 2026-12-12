@@ -1,0 +1,9 @@
+requests
+pandas
+pyyaml
+pytest
+python-dotenv
+streamlit
+logging
+psycopg2-binary
+sqlalchemy
