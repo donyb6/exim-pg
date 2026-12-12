@@ -2,7 +2,7 @@ CREATE SCHEMA IF NOT EXISTS bronze;
 
 CREATE TABLE bronze.raw_exim_fy26q3 (
     fiscal_year TEXT,
-    unique_identifier TEXT,
+    unique_identifier TEXT PRIMARY KEY,
     deal_number TEXT,
     decision TEXT,
     decision_date TEXT,
