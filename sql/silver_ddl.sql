@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS silver.exim_deals (
     naics_sic_code TEXT,
     product_description_raw TEXT,
     product_description TEXT,
+    naics_match_status TEXT,
     term TEXT,
     primary_applicant_raw TEXT,
     primary_applicant TEXT,
