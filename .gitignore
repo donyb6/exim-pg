@@ -3,3 +3,4 @@ venv/
 __pycache__/
 logs/
 data/raw
+sql/r_queries.sql
