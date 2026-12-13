@@ -1,59 +1,84 @@
 total_rows,variants
-888,"JPMorgan Chase Bank, N.A. (885) ; JPMorgan Chase & Co. (2) ; JPMorgan Chase, N.A. (1)"
+1115,"Wells Fargo Bank, N.A. (1088) ; Wells Fargo Bank Texas Na (18) ; Wells Fargo Bank (9)"
+892,"JPMorgan Chase Bank, N.A. (851) ; Jpmorgan Chase Bank (34) ; JPMORGAN CHASE BANK, N.A LONDON (4) ; JPMorgan Chase & Co. (2) ; JPMorgan Chase, N.A. (1)"
 734,Gbc International Bank (716) ; RBC Bank (USA) (18)
-708,Comerica Bank (625) ; Commerce Bank (57) ; Cass Commercial Bank (11) ; First Commerce Bank (7) ; COMMERCIAL BANK (6) ; International Bank of Commerce (2)
+718,"Bank Of America, National Association (574) ; First American Bank (88) ; First American Bank, N.A. (31) ; Bank Of America (10) ; Bank Of America Corporation (10) ; American First National Bank (3) ; First American Bank Corp. (Del) (2)"
+708,"Comerica Bank (625) ; Commerce Bank (54) ; Cass Commercial Bank (11) ; First Commerce Bank (7) ; COMMERCIAL BANK (6) ; Commerce Bank, N.A. (3) ; International Bank of Commerce (2)"
+437,"Regions Bank (428) ; Regions Bank, Inc. (9)"
+330,"Drake Finance Group, Inc. (259) ; Drake Finance Group (71)"
 326,"Ups Capital Business Credit (299) ; First Business Capital Corp. (Madison, Wi) (26) ; Cit Group/Business Capital (1)"
-268,"Plus International Bank (179) ; U.S. Bank, N.A. (89)"
 266,Silicon Valley Bank (262) ; Silicon Valley Bank International Group (4)
-257,City National Bank (120) ; Frost National Bank (69) ; Zions First National Bank (41) ; First National Bank* (18) ; First Foundation Bank (5) ; Community National Bank (2) ; Bay National Bank (2)
+265,"TD Bank, N.A. (255) ; NBT Bank, N.A. (10)"
+257,City National Bank (120) ; Frost National Bank (69) ; Zions First National Bank (41) ; First National Bank* (18) ; First Foundation Bank (5) ; Bay National Bank (2) ; Community National Bank (2)
 241,"Fifth Third Bancorp (132) ; Fifth Third Bank, The (109)"
 221,"Banco Monex, S.A., Institucion de Banca Multiple, Monex Grupo Financiero (197) ; Banco Monex, S.a., Institución De Banca Múltiple Monex Grupo Financiero (15) ; Intercam Banco, S.A., Institucion De Banca Multiple, Intercam Grupo Financiero (9)"
-188,Frost Bank (172) ; First Bank (14) ; Foster Bank (Inc) (2)
-103,"Suntrust Banks, Inc. (93) ; Truist Bank (7) ; Intrust Bank, N.A. (3)"
+186,Frost Bank (172) ; First Bank (12) ; Foster Bank (Inc) (2)
+180,Plus International Bank (179) ; US Bank (1)
+166,Amegy Bank National Association (164) ; Amegy Bank (2)
+116,"U.S. Bank, N.A. (88) ; UMB Bank N.A. (28)"
+115,Wells Fargo Business Credit Inc. (87) ; Wells Fargo Business Credit (28)
 100,Bank Of The West (98) ; Bank of West (2)
 99,Deere Credit Inc. (97) ; Deere Credit Services Inc. (2)
-96,"Toronto-Dominion Bank, The (88) ; Toronto Dominion (Texas) Llc (8)"
+91,"BB&T Corporation, The (89) ; BB&T Company (2)"
+89,"Bridge Bank, N.A. (87) ; New Bridge Bank (2)"
 88,Truist Financial Corporation (75) ; Wintrust Financial Corporation (13)
+84,"Associated Bank, N.A. (83) ; Associated Bank (1)"
 79,"Intercam Banco, S.a., Institucion De Banca Multiple (77) ; Inter Banco S.A. Institución de Banca Múltiple (2)"
-77,"Hencorp Becstone, L.C. (70) ; Hencorp Becstone Llc (7)"
-71,"General Electric Capital Corporation (65) ; General Electric Capital Services, Inc. (5) ; General Electric Capital Bank, S.A. (1)"
-70,"Capital One, N.A. (37) ; ING Capital LLC (32) ; Ge Capital Corp. (1)"
+79,"Banco Santander, S.A. (48) ; Santander Bank N.A. (31)"
+77,"Citizens Bank, N.A. (72) ; Citizens Bank (5)"
+68,"Firstmerit Bank, N.a. (49) ; First Merchants Bank N.A. (16) ; Firstmerit Bank (3)"
+66,Wells Fargo Capital Finance (58) ; Wells Fargo Capital Finance (UK) Limited (5) ; Wells Fargo Capital Finance Corporation (3)
 66,Credit Agricole Corporate And Investment Bank (64) ; Credit Agricole Corporate And Investment (2)
-53,"Bremer Bank, N.A. (34) ; Premier Bank (19)"
-46,Union Bank Of California (30) ; Union Bank California Na (12) ; California United Bank (4)
-42,"Bank Of Texas, National Association (35) ; Texas Gulf Bank, N.A. (7)"
-36,First Bank & Trust (33) ; Minnesota Bank & Trust (2) ; Midwest Bank & Trust (1)
+64,"BMO Harris Bank N.A. (61) ; Harris Bank, N.A. (3)"
+62,"MB Financial Bank, N.A. (57) ; Mb Financial Bank (5)"
+53,"Bremer Bank, N.A. (23) ; Premier Bank (19) ; Bremer Bank (11)"
+52,"Fulton Bank, N.A. (46) ; Fulton Bank (6)"
+52,"First National Bank Of Omaha (48) ; First National Bank of Omaha, Inc. (4)"
+48,Airfinance Leasing (46) ; AIRFINANCE LEASING LLC (2)
+42,"Union Bank Of California (20) ; Union Bank California Na (12) ; Union Bank Of California, N.A. (10)"
+37,"Mercantil Bank (35) ; Mercantile Bank, N.A. (2)"
+37,ING Capital LLC (32) ; FDI Capital LLC (5)
+36,"First Bank & Trust (22) ; FIRST BANK AND TRUST COMPANY, THE (11) ; Minnesota Bank & Trust (2) ; Midwest Bank & Trust (1)"
+33,CIT Group/Commercial Services Inc. (31) ; Cit Group/Commercial Svcs Inc (2)
 30,Deutsche Bank Ag (16) ; Deutsche Bank (14)
 29,U.S. Century Bank (15) ; Centier Bank (8) ; Century Bank (6)
-28,"Mercantil Commercebank, N.A. (24) ; Mercantile Commercebank Trust Company Na (4)"
 28,"Integrity Bank, Ssb (24) ; Integrity Bank (4)"
 28,"First Commercial Bank, A Division Of Synovus Bank (22) ; First Coast Community Bank, A Division Of Synovus Bank (6)"
 28,Bank Leumi Usa (22) ; Bank Leumi (6)
 26,Enterprise Bank & Trust (24) ; Enterprise Bank & Trust ISAOA (2)
 24,Societe Generale S.A. (17) ; Societe Generale (7)
 24,RB International Finance (USA) LLC (21) ; RZB Finance LLC (3)
+24,"Mercantil Commercebank, N.A. (23) ; Mercantil Commercebank (1)"
+24,"Great Lakes Business Credit, LLC (10) ; LaSalle Business Credit  (Philadelphia) (8) ; Eagle Business Credit LLC (5) ; LaSalle Business Credit, LLC (1)"
+24,"California Bank & Trust, Inc. (13) ; California Bank & Trust (11)"
+22,Great Western Bank N.A. (21) ; Great Western Bank (1)
 22,City National Bank Of Florida (15) ; Old Florida National Bank (7)
-21,"Bay Business Credit (18) ; Adams Business Credit, LLC (2) ; Aegis Business Credit, LLC (1)"
-19,"NBT Bank, N.A. (10) ; NBH Bank (7) ; BNB Bank (2)"
+21,"M&I Marshall & Ilsley Bank, Inc. (12) ; M&I Marshall & Ilsley Bank (9)"
+19,Manufacturers Bank (12) ; Manufacturers Bank N.A. (7)
 18,Independent Bank (16) ; Independence Bank (2)
 17,CalPrivate Bank (14) ; The Private Bank (3)
+16,"Bank of New York Mellon Corporation, The (11) ; Bank Of New York Mellon, The (5)"
+16,"BANKUNITED, N.A. (8) ; Bankunited, Inc. (6) ; Bankunited (2)"
 15,National Penn Bank (10) ; Sun National Bank (5)
-14,LaSalle Business Credit  (Philadelphia) (9) ; Eagle Business Credit LLC (5)
-12,"Rabobank, N.A. (10) ; Rabobank International (2)"
-12,"General Electric Company (7) ; General Electric International, Inc. (5)"
+13,"Wells Fargo, N.A. (9) ; Wells Fargo (4)"
+11,Siena Lending Group Llc (7) ; Siena Funding LLC (4)
 11,Ridgestone Bank (8) ; Midwestone Bank (3)
-11,Key Bank National Association (7) ; K Bank (4)
-10,Sonoran Bank N.A. (6) ; Sona Bank (4)
 9,Univest Bank And Trust Co. (6) ; Union Bank & Trust Co. (3)
 9,"Royal Bank of Scotland N.V., The (6) ; Royal Bank Of Scotland Plc (3)"
-9,P N C Business Credit (8) ; Hsbc Business Credit (Usa) Inc (1)
-9,"Fcc, Llc /Dba/First Capital (7) ; FCC, LLC dba First Growth Capital, LLC (2)"
-8,"Citizens Business Credit (7) ; Cit Group/Business Credit Inc., The (1)"
+9,"P N C Business Credit (8) ; Cit Group/Business Credit Inc., The (1)"
+9,NBH Bank (7) ; BNB Bank (2)
+8,"Stock Yards Bank & Trust Co., Inc. (4) ; Stock Yards Bank & Trust Co. (4)"
 8,American Capital Financial Group (5) ; American Capital Financial Trading LLC (3)
-6,Rbs Asset Finance Inc. (3) ; RMB Asset Finance LTD (3)
+7,Hondo National Bank Inc. (5) ; Hondo National Bank (2)
+7,Citizens Business Credit (6) ; Citizens Business Credit Corp. (1)
+5,"M&I Business Credit, LLC (4) ; M & F BUSINESS CREDIT INC (1)"
 5,Landesbank Baden-Wurttemberg (3) ; Landesbank Wurttemberg (2)
+5,K Bank (4) ; Key Bank (1)
+5,"First Nbc Bank (3) ; First Bank, Inc. (2)"
 5,"Eastern National Bank (3) ; Evans National Bank (Hamburg, N.Y.) (2)"
+4,"Webster Bank (2) ; Webster Bank, N.A. (2)"
 4,"Piedmont Bank, a Division of Yadkin Valley Bank (3) ; Piedmont Bank A Division Of Yadkin (1)"
-4,"First State Bank (Lynnville, IA) (3) ; First Interstate Bank (1)"
+4,"Green Bank (2) ; Green Bank, N.A. (2)"
+4,"First State Bank (Lynnville, IA) (2) ; First Interstate Bank (1) ; First State Bank, Inc (1)"
 3,"First Utah Bank (2) ; First Mutual Bank (Bellevue, WA) (1)"
-2,Citizens Financial Group Inc (1) ; Citizens Financial Bank (1)
+3,"Adams Business Credit, LLC (2) ; Aegis Business Credit, LLC (1)"
