@@ -10,41 +10,6 @@ CREATE TABLE IF NOT EXISTS silver.policy_type_lookup (
     policy_type_description TEXT NOT NULL
 );
 
-INSERT INTO silver.policy_type_lookup (policy_type, policy_type_description) 
-VALUES
-    ('ASB', 'Short Term Exporter Held Single Buyer'),
-    ('ASB-A', 'Short Term Exporter Held Single Buyer'),
-    ('ASP', 'Not documented in EXIM data dictionary'),
-    ('EBM', 'Short Term Bank Held Multibuyer'),
-    ('EBS', 'Short Term Bank Held Multibuyer'),
-    ('EDS', 'Not documented in EXIM data dictionary'),
-    ('ELC', 'Short Term Bank Held Multibuyer'),
-    ('ELF', 'Medium Term Single Buyer'),
-    ('ENB', 'Short Term Exporter Held Multibuyer'),
-    ('ENV', 'Short Term Exporter Held Multibuyer'),
-    ('ESC', 'Short Term Exporter Held Multibuyer'),
-    ('ESP', 'Short Term Exporter Held Multibuyer'),
-    ('ESS', 'Short Term Exporter Held Single Buyer'),
-    ('ESS-A', 'Short Term Exporter Held Single Buyer'),
-    ('ESSP', 'Short Term Exporter Held Single Buyer'),
-    ('EXP', 'Short Term Exporter Held Multibuyer'),
-    ('FB', 'Short Term Bank Held Single Buyer'),
-    ('FB-A', 'Short Term Bank Held Single Buyer'),
-    ('FBIC', 'Short Term Bank Held Single Buyer'),
-    ('FV', 'Short Term Bank Held Single Buyer'),
-    ('GCE', 'Not documented in EXIM data dictionary'),
-    ('MDF', 'Single Buyer'),
-    ('MSC', 'Single Buyer'),
-    ('MSC-E', 'Single Buyer'),
-    ('MSM', 'Medium Term Single Buyer'),
-    ('MTA', 'Medium Term Single Buyer'),
-    ('MTR', 'Medium Term Single Buyer'),
-    ('MTS', 'Medium Term Single Buyer'),
-    ('QLC', 'Short Term Bank Held Multibuyer'),
-    ('SCF', 'Not documented in EXIM data dictionary')
-ON CONFLICT (policy_type) DO UPDATE
-SET policy_type_description = EXCLUDED.policy_type_description;
-
 CREATE TABLE IF NOT EXISTS silver.name_mappings (
     column_name TEXT NOT NULL,
     raw_value TEXT NOT NULL,
