@@ -227,7 +227,7 @@ Smart Brands Limited,Smart Brands Limited,canonical
 Reliance Industries Limited,Reliance Industries Limited,canonical
 "Hpi, Llc","Hpi, LLC",suffix_std
 "Shengchang Automation Technology (Shanghai) Co., Ltd.","Shengchang Automation Technology (Shanghai) Co., Ltd.",canonical
-"Agrobimsa, S. A","Agrobimsa, S. A",canonical
+"Agrobimsa, S. A","Agrobimsa, S.A.",suffix_std
 Magnetic Analysis Corporation,Magnetic Analysis Corporation,canonical
 Abengoa S.A.,Abengoa S.A.,canonical
 "Gatekeeper, Inc.","Gatekeeper, Inc.",canonical
@@ -371,7 +371,7 @@ Omni Taxi Aereo Ltda.,Omni Taxi Aereo Ltda.,canonical
 Qbex Electronics Corporation,Qbex Electronics Corporation,canonical
 "Trans-Africa Gas And Electric Corporation, Plc (TAGE)","Trans-Africa Gas And Electric Corporation, PLC (TAGE)",suffix_std
 "Meyer Sound Laboratories, Incorporated","Meyer Sound Laboratories, Inc.",suffix_std
-Industrias Victoria S.A,Industrias Victoria S.A,canonical
+Industrias Victoria S.A,Industrias Victoria S.A.,suffix_std
 "Proveedora de Insumos Acuícolas, S.A. de C.V.","Proveedora de Insumos Acuícolas, S.A. de C.V.",canonical
 Bexar Trading Company,Bexar Trading Company,canonical
 Mr. Erai Maggi Scheffer,Mr. Erai Maggi Scheffer,canonical
@@ -407,7 +407,7 @@ So Filtros Ltda.,So Filtros Ltda.,canonical
 "Pescanova, S.A.","Pescanova, S.A.",canonical
 "Air Temp North America, Inc.","Air Temp North America, Inc.",canonical
 "C.M. Datatex, S.A.","C.M. Datatex, S.A.",canonical
-Negociacion Agricola Jayanca S.a.,Negociacion Agricola Jayanca S.a.,canonical
+Negociacion Agricola Jayanca S.a.,Negociacion Agricola Jayanca S.A.,suffix_std
 Biomedical International Corp,Biomedical International Corp,canonical
 "Pmt Industries, Llc","Pmt Industries, LLC",suffix_std
 Sifco Industries Inc,Sifco Industries Inc.,suffix_std
@@ -505,7 +505,7 @@ Allied Polymers DMCC,Allied Polymers DMCC,canonical
 United States Steel Corporation,United States Steel Corporation,canonical
 Sbs Steel Belt Systems Usa Inc,Sbs Steel Belt Systems Usa Inc.,suffix_std
 Imagem Aviação Agrícola Ltda.,Imagem Aviação Agrícola Ltda.,canonical
-Marina Verolme S.a.,Marina Verolme S.a.,canonical
+Marina Verolme S.a.,Marina Verolme S.A.,suffix_std
 "Recytech Usa, Inc.","Recytech Usa, Inc.",canonical
 Papua New Guinea Lng Global Company Ldc,Papua New Guinea Lng Global Company Ldc,canonical
 "Lmc Industries, Inc.","Lmc Industries, Inc.",canonical
@@ -541,7 +541,7 @@ Five Twenty-One Inc,Five Twenty-One Inc.,suffix_std
 ADVANCED NUTRITIONAL SOLUTIONS CO LTD,ADVANCED NUTRITIONAL SOLUTIONS CO LTD,canonical
 "Ineoquest Technologies, Inc.","Ineoquest Technologies, Inc.",canonical
 Sensis Corporation,Sensis Corporation,canonical
-"Aviones Y Helicopteros Ejecutivos, S.A","Aviones Y Helicopteros Ejecutivos, S.A",canonical
+"Aviones Y Helicopteros Ejecutivos, S.A","Aviones Y Helicopteros Ejecutivos, S.A.",suffix_std
 "Lacteos Dominicanos, S.A.","Lacteos Dominicanos, S.A.",canonical
 Implementos Agricolas Jan S/A,Implementos Agricolas Jan S/A,canonical
 "LL Flex, LLC","LL Flex, LLC",canonical
@@ -819,7 +819,7 @@ Industrial And Commercial Bank Of China Limited,Industrial And Commercial Bank O
 Deltech Corporation,Deltech Corp.,exact_key
 ITA Tec Assistiva Ltda,ITA Tec Assistiva Ltda,canonical
 SSR International LLC,SSR International LLC,canonical
-Power Gen S.a.,Power Gen S.a.,canonical
+Power Gen S.a.,Power Gen S.A.,suffix_std
 Salman Wahba & Sons Ltd.,Salman Wahba & Sons Ltd.,canonical
 Blue Fountain Inc.,Blue Fountain Inc.,canonical
 Limitless International Corporation,Limitless International Corporation,canonical
@@ -912,7 +912,7 @@ Iridex Corporation,Iridex Corporation,canonical
 African Export & Import Bank,African Export & Import Bank,canonical
 Viokyt Packaging S.A.,Viokyt Packaging S.A.,canonical
 "Mex World Trade, S.A. De C.V.","Mex World Trade, S.A. De C.V.",canonical
-"El Granjero, S.a.","El Granjero, S.a.",canonical
+"El Granjero, S.a.","El Granjero, S.A.",suffix_std
 "Neuman & Esser USA, Inc",Neuman And Esser Usa Inc.,exact_key
 MRO Teknik Servis Sanayi Ve Ticaret Anonim Sirketi,MRO Teknik Servis Sanayi Ve Ticaret Anonim Sirketi,canonical
 "Desarrollo Industrial Progreso, S.A. de C.V.","Desarrollo Industrial Progreso, S.A. de C.V.",canonical
@@ -1192,7 +1192,7 @@ Beijing Topgreen Turf And Forage Co Ltd,Beijing Topgreen Turf & Forage Co. Ltd,e
 Emd Services International Llc,Emd Services International LLC,suffix_std
 "Importadora Pathros, S.A. De C.V.","Importadora Pathros, S.A. De C.V.",canonical
 Barmex S.A. De C.V.,Barmex S.A. De C.V.,canonical
-Aerolineas Argentinas S.a.,Aerolineas Argentinas S.a.,canonical
+Aerolineas Argentinas S.a.,Aerolineas Argentinas S.A.,suffix_std
 "Schmid Thermal Systems, Inc.","Schmid Thermal Systems, Inc.",canonical
 V&A Electric Solutions Colombia,V&A Electric Solutions Colombia,canonical
 Uralsib Leasing,Uralsib Leasing,canonical
@@ -1294,7 +1294,7 @@ Stewart & Stevenson Power Products Llc,Stewart & Stevenson Power Products LLC,su
 Midnite Air Corporation,Midnite Air Corporation,canonical
 "Lau Network Pte Ltd, The","Lau Network Pte Ltd, The",canonical
 Chemex Inc,Chemex Inc.,suffix_std
-Transportes Gafi S.A,Transportes Gafi S.A,canonical
+Transportes Gafi S.A,Transportes Gafi S.A.,suffix_std
 "Global Commodities Trading Group, Inc.","Global Commodities Trading Group, Inc.",canonical
 Ferrexpo Plc,Ferrexpo PLC,suffix_std
 Ba Na Service Cable Car Joint Stock Company,Ba Na Service Cable Car Joint Stock Company,canonical
@@ -1382,12 +1382,12 @@ Groupement Sonatrach ENI,Groupement Sonatrach ENI,canonical
 Youkon Wilder Lachs GMBH,Youkon Wilder Lachs GMBH,canonical
 Dhuruma Electricity Company,Dhuruma Electricity Company,canonical
 Ocean Fair International General Trading Co. (L.L.C.),Ocean Fair International General Trading Co. (LLC),suffix_std
-Azul Linhas Aereas Brasileiras S.a.,Azul Linhas Aereas Brasileiras S.a.,canonical
+Azul Linhas Aereas Brasileiras S.a.,Azul Linhas Aereas Brasileiras S.A.,suffix_std
 Pipeline Systems Incorporated,Pipeline Systems Inc.,suffix_std
 National Presort Inc,National Presort Inc.,suffix_std
 Mnp Corporation,Mnp Corporation,canonical
 RTC Direct,RTC Direct,canonical
-"Industrias Core, S.A","Industrias Core, S.A",canonical
+"Industrias Core, S.A","Industrias Core, S.A.",suffix_std
 Bentoli Agrinutrition Corporation,Bentoli Agrinutrition Corporation,canonical
 "Interface Solutions, Inc.","Interface Solutions, Inc.",canonical
 Auburn Leather Company,Auburn Leather Company,canonical
@@ -1402,7 +1402,7 @@ Frontera Sonora S.C. De R.L. De C.V.,Frontera Sonora S.C. De R.L. De C.V.,canoni
 "Windstream Technologies, Inc.","Windstream Technologies, Inc.",canonical
 "Grupo Carnico America, S.A. De C.V.","Grupo Carnico America, S.A. De C.V.",canonical
 "Matadero Garcia Sarita, SRL","Matadero Garcia Sarita, SRL",canonical
-"Constructora Rodsa, S.a.","Constructora Rodsa, S.a.",canonical
+"Constructora Rodsa, S.a.","Constructora Rodsa, S.A.",suffix_std
 Deceler Vibrotek Controls Private Limited,Deceler Vibrotek Controls Private Limited,canonical
 Premium Oilfield Technologies LLC,Premium Oilfield Technologies LLC,canonical
 Mr. Gustavo Vigano Piccoli,Mr. Gustavo Vigano Piccoli,canonical
@@ -1823,7 +1823,7 @@ Mersin Akas Kagitcilik Kirtasiye Ambalaj Sanyi Ve Ticaret Limited Sirketi,Mersin
 "Datamark Systems, Inc.","Datamark Systems, Inc.",canonical
 "Glimmerglass Networks, Inc.","Glimmerglass Networks, Inc.",canonical
 "Advanced Photonix Canada, Inc.","Advanced Photonix Canada, Inc.",canonical
-Amrus S.a.,Amrus S.a.,canonical
+Amrus S.a.,Amrus S.A.,suffix_std
 "Nations Choice, Ltd.","Nations Choice, Ltd.",canonical
 Agricultural Limited Liability Company Nibulon (Nibulon Llc),Agricultural Limited Liability Company Nibulon (Nibulon LLC),suffix_std
 Isra Pet Ltd,Isra Pet Ltd,canonical
@@ -1862,7 +1862,7 @@ Cybex International Inc,Cybex International Inc.,suffix_std
 Terem Ooo,Terem Ooo,canonical
 "Hefei Han'S Curestar Laser Device Co., Ltd.","Hefei Han'S Curestar Laser Device Co., Ltd.",canonical
 Hilanderia de Algodon Peruano S.A.,Hilanderia de Algodon Peruano S.A.,canonical
-El Granjero S.A.,"El Granjero, S.a.",exact_key
+El Granjero S.A.,"El Granjero, S.A.",exact_key
 Jolly Farmer SRL,Jolly Farmer SRL,canonical
 "Zagis Usa, Llc","Zagis Usa, LLC",suffix_std
 "Maderas Decorativas, S.A.",Maderas Decorativas S.A.,exact_key
@@ -2001,7 +2001,7 @@ Asia Satellite Telecommunications Co Ltd,Asia Satellite Telecommunications Co Lt
 Opton (Fujian) Optics Co. Ltd.,Opton Optics (Kunshan) Co. Ltd,exact_key
 Arabian Supply Center W.L.L.,Arabian Supply Center W.L.L.,canonical
 "Adland Plastics, S.A. De C.V.","Adland Plastics, S.A. De C.V.",canonical
-Pla S.a.,Pla S.a.,canonical
+Pla S.a.,Pla S.A.,suffix_std
 Resin Technology Llc,Resin Technology LLC,suffix_std
 Civils Store Limited,Civils Store Limited,canonical
 Lub Line Corp.,Lub Line Corp.,canonical
@@ -2073,7 +2073,7 @@ Aero Servicios Pilot S.R.L.,Aero Servicios Pilot S.R.L.,canonical
 Rhona SA,Rhona SA,canonical
 "X-games, Inc.","X-games, Inc.",canonical
 Core Systems Incorporated,Core Systems Inc.,suffix_std
-Power Gen S.A.,Power Gen S.a.,exact_key
+Power Gen S.A.,Power Gen S.A.,exact_key
 Loadman Scales West Inc.,Loadman Scales West Inc.,canonical
 Jamaica Public Service Co Ltd,Jamaica Public Service Co Ltd,canonical
 "Distribuidora Pj, S.A De C.V.","Distribuidora PJ, S.A de C.V.",exact_key
@@ -2217,7 +2217,7 @@ Dasa Milas Ambalaj San Ve Tic A.S.,Dasa Milas Ambalaj San Ve Tic A.S.,canonical
 Ooo Delovaya Rus,Ooo Delovaya Rus,canonical
 Luidia Inc.,Luidia Inc.,canonical
 "Newsco Vacuum Co, LTD","Newsco Vacuum Co, LTD",canonical
-"Nemak Mexico, S.a.","Nemak Mexico, S.a.",canonical
+"Nemak Mexico, S.a.","Nemak Mexico, S.A.",suffix_std
 Geosub SAS,Geosub SAS,canonical
 Pro SRL,Pro SRL,canonical
 Textil Canatiba Ltda.,Textil Canatiba Ltda.,canonical
@@ -2266,7 +2266,7 @@ Prosisa Imc De Mexico S.A. De C.V.,Prosisa Imc De Mexico S.A. De C.V.,canonical
 Tableros Y Maderas Forest Sa De Cv,Tableros Y Maderas Forest Sa De Cv,canonical
 "Teledynamics, Llc","Teledynamics, LLC",suffix_std
 Vale Do Paranapanema Aviacao Agricola Ltda.,Vale Do Paranapanema Aviacao Agricola Ltda.,canonical
-Polyproductos De Guatemala S. A.,Polyproductos De Guatemala S. A.,canonical
+Polyproductos De Guatemala S. A.,Polyproductos De Guatemala S.A.,suffix_std
 Sage & Sirloin Co Wll,Sage & Sirloin Co Wll,canonical
 "HSBC, TRUSTEE FOR KPB","HSBC, TRUSTEE FOR KPB",canonical
 Dufil Prima Foods Plc,Dufil Prima Foods PLC,suffix_std
@@ -2372,7 +2372,7 @@ Evertis Brasil Plasticos S/A,Evertis Brasil Plasticos S/A,canonical
 Lazus Colombia SAS,Lazus Colombia SAS,canonical
 Pt. Garuda Maintenance Facility Aero Asia,"Garuda Maintenance Facility Aero Asia, Pt",fuzzy_auto
 S.P.R. De R.I. Bustamante Parra Y Asociados,S.P.R. De R.I. Bustamante Parra Y Asociados,canonical
-Polytex S.a.,Polytex S.a.,canonical
+Polytex S.a.,Polytex S.A.,suffix_std
 DNIPROPETROVSKIY KOMBINAT HARCHOVIH KONTSENTRATIV,DNIPROPETROVSKIY KOMBINAT HARCHOVIH KONTSENTRATIV,canonical
 Proforsol S.a. De C.v.,Proforsol S.a. De C.v.,canonical
 "Contracmex, S.A. de C.V.","Contracmex, S.A. de C.V.",canonical
@@ -2407,7 +2407,7 @@ Logotex S.R.L.,Logotex S.R.L.,canonical
 Leki Aviation A/s,Leki Aviation A/s,canonical
 "Canofil, S.A. De C.V.","Canofil, S.A. De C.V.",canonical
 Vysiion Limited,Vysiion Limited,canonical
-"Nemak Mexico, S.A.","Nemak Mexico, S.a.",exact_key
+"Nemak Mexico, S.A.","Nemak Mexico, S.A.",exact_key
 Amsa International Inc.,Amsa International Inc.,canonical
 Nigel's Supermarket,Nigel's Supermarket,canonical
 PJ Pipe & Valve CO. Limited,PJ Pipe & Valve CO. Limited,canonical
@@ -2564,7 +2564,7 @@ Coltejer S.A.,Coltejer S.A.,canonical
 "J.A. Garcia, S.A.","J.A. Garcia, S.A.",canonical
 Ian Fuller Agencies (Pty) Ltd,Ian Fuller Agencies (Pty) Ltd,canonical
 OJSC Promsvyazbank,OJSC Promsvyazbank,canonical
-"Diagro, S.a.","Diagro, S.a.",canonical
+"Diagro, S.a.","Diagro, S.A.",suffix_std
 Halm Lumber Company,Halm Lumber Company,canonical
 "Losifra, S.A. De C.V","Losifra, S.A. De C.V",canonical
 "Piriyapal International, Ltd.","Piriyapal International, Ltd.",canonical
@@ -2591,7 +2591,7 @@ Duke Manufacturing Co.,Duke Manufacturing Co.,canonical
 Steelex Pvt Limited,Steelex Pvt Limited,canonical
 "Aeromexico, S.A. de C.V.","Aeromexico, S.A. de C.V.",canonical
 "Almacenes Y Servicios Santa Rosa, S.A. De C.V.","Almacenes Y Servicios Santa Rosa, S.A. De C.V.",canonical
-Mercodesarrollo S.a.,Mercodesarrollo S.a.,canonical
+Mercodesarrollo S.a.,Mercodesarrollo S.A.,suffix_std
 Eagle Distributors Ltd,Eagle Distributors Ltd,canonical
 "FREEPORT LNG MARKETING, LLC","FREEPORT LNG MARKETING, LLC",canonical
 "Pattonair Usa, Inc.","Pattonair Usa, Inc.",canonical
@@ -2673,7 +2673,7 @@ Vesuvius Process Metrix,Vesuvius Process Metrix,canonical
 "Imgarten International, Inc.","Imgarten International, Inc.",canonical
 Cambridge Nanotech Inc.,Cambridge Nanotech Inc.,canonical
 "Pralsa, S.A.","Pralsa, S.A.",canonical
-"Timbro Trading, S. A.","Timbro Trading, S. A.",canonical
+"Timbro Trading, S. A.","Timbro Trading, S.A.",suffix_std
 "A Plus Plastics, Inc","A Plus Plastics, Inc.",suffix_std
 Zircon Technologies (India) Limited,Zircon Technologies (India) Limited,canonical
 Karla Mane Henriquez Melhado /dba/ Maderas Pinula,Karla Mane Henriquez Melhado /dba/ Maderas Pinula,canonical
@@ -2723,7 +2723,7 @@ Nadra Joint Stock Commercial Bank,Nadra Joint Stock Commercial Bank,canonical
 "Industrias Avicola Rasanda, S.A.","Industrias Avicola Rasanda, S.A.",canonical
 Almacenes De Tejas L.P.,Almacenes De Tejas LP,exact_key
 Rimco (Barbados) SRL,Rimco (Barbados) SRL,canonical
-N.v. Sedac - Mecobel S. A.,N.v. Sedac - Mecobel S. A.,canonical
+N.v. Sedac - Mecobel S. A.,N.v. Sedac - Mecobel S.A.,suffix_std
 R & S Enterprise,R & S Enterprise,canonical
 Aviacao Agricola E Logistica Chapadao Do Sul Ltda.,Aviacao Agricola E Logistica Chapadao Do Sul Ltda.,canonical
 "Greenparts International, Inc.","Greenparts International, Inc.",canonical
@@ -2740,7 +2740,7 @@ Middle Point Nigeria Limited,Middle Point Nigeria Limited,canonical
 Importaciones Americanas S.A.,Importaciones Americanas S.A.,canonical
 Erie County Plastics Corp.,Erie County Plastics Corp.,canonical
 "Continentes, S.A.","Continentes, S.A.",canonical
-Negociacion Agrícola Jayanca S.a.,Negociacion Agricola Jayanca S.a.,fuzzy_auto
+Negociacion Agrícola Jayanca S.a.,Negociacion Agricola Jayanca S.A.,fuzzy_auto
 Mitaca S.R.L.,Mitaca S.R.L.,canonical
 "Femsa Cerveza, S.A. de C.V.","Femsa Cerveza, S.A. de C.V.",canonical
 Erickson Air-Crane Incorporated,Erickson Air-Crane Inc.,suffix_std
@@ -2763,7 +2763,7 @@ Sc Abelaro Com Srl,Sc Abelaro Com Srl,canonical
 "Universal Automotriz, SA","Universal Automotriz, SA",canonical
 "Energy Conversion Systems Holdings, Llc","Energy Conversion Systems Holdings, LLC",suffix_std
 Orca Computing Limited,Orca Computing Limited,canonical
-Carta Goias Industria E Comercio De Papeis S.a,Carta Goias Industria E Comercio De Papeis S.a,canonical
+Carta Goias Industria E Comercio De Papeis S.a,Carta Goias Industria E Comercio De Papeis S.A.,suffix_std
 Gea Energy Srl,Gea Energy Srl,canonical
 Mr. Leonildo Inacio Marschall Hendges,Mr. Leonildo Inacio Marschall Hendges,canonical
 Technochemicals,Technochemicals,canonical
@@ -2836,7 +2836,7 @@ Futuros Y Opciones.Com Sa,Futuros Y Opciones.Com Sa,canonical
 "PCT Ebeam And Integration, LLC","PCT Ebeam And Integration, LLC",canonical
 Gujarat Bolt Nut Company,Gujarat Bolt Nut Company,canonical
 Mr. Oscar Luiz Cervi,Mr. Oscar Luiz Cervi,canonical
-"Comfrut S.A,","Comfrut S.A,",canonical
+"Comfrut S.A,","Comfrut S.A.,",suffix_std
 Liner Italia International Spa,Liner Italia International Spa,canonical
 Manufacturer De Mexico Majesty Major S De Rl De Cv,Manufacturer De Mexico Majesty Major S De Rl De Cv,canonical
 Mr. Ricardo Lhossuke Horita,Mr. Ricardo Lhossuke Horita,canonical
@@ -3265,7 +3265,7 @@ Verde Wood International. Inc.,Verde Wood International. Inc.,canonical
 Esi Energy Services International,Esi Energy Services International,canonical
 Netpak Packaging Inc.,Netpak Packaging Inc.,exact_key
 "Maderas Y Materiales Jr, S.A. De C.V.","Maderas y Materiales JR, S.A. de C.V.",exact_key
-"Resansil, S.a.","Resansil, S.a.",canonical
+"Resansil, S.a.","Resansil, S.A.",suffix_std
 Industrial Y Minera De Los Esteros De Marga Marga S.A.,Industrial Y Minera De Los Esteros De Marga Marga S.A.,canonical
 "Reba Kagit Urunleri Tic, Ve Sa","Reba Kagit Urunleri Tic, Ve Sa",canonical
 "Industrias Lacteas Chihuahuenses, S.A. de C.V.","Industrias Lacteas Chihuahuenses, S.A. De C.V.",exact_key
@@ -3307,7 +3307,7 @@ Worldwide Supply Llc,Worldwide Supply LLC,suffix_std
 "Importadora del Sur, S.R.L.","Importadora del Sur, S.R.L.",canonical
 Eloi Brunetta,Eloi Brunetta,canonical
 The Pilot & Co. Ltd.,The Pilot & Co. Ltd.,canonical
-Fibrasa S.a.,Fibrasa S.a.,canonical
+Fibrasa S.a.,Fibrasa S.A.,suffix_std
 K-Mibong America Corporation,K-Mibong America Corporation,canonical
 Thomas Pump Panama SA,Thomas Pump Panama SA,canonical
 "Arrocera San Francisco, S.A. de C.V.","Arrocera San Francisco, S.A. de C.V.",canonical
@@ -3568,7 +3568,7 @@ Abood Ahmad Baasem Son's Co. Ltd.,Abood Ahmad Baasem Son's Co. Ltd.,canonical
 Electro Lab-Medic SA De CV,Electrolab Medic SA De CV,fuzzy_auto
 "Pharmaceutics International, Inc.","Pharmaceutics International, Inc.",canonical
 "Tendencia Gastronomica, Sa De Cv","Tendencia Gastronomica, Sa De Cv",canonical
-Corporacion Andina Coansa S.a.,Corporacion Andina Coansa S.a.,canonical
+Corporacion Andina Coansa S.a.,Corporacion Andina Coansa S.A.,suffix_std
 Polindustrias S.a.,Polindustrias S.A.,exact_key
 Mediterranean Aviation Co. Ltd.,Mediterranean Aviation Co. Ltd.,canonical
 Turkiye Halk Bankasi As,Turkiye Halk Bankasi As,canonical
@@ -3604,7 +3604,7 @@ World Chandlering International Inc.,World Chandlering International Inc.,canoni
 Comercializadora De Carnes Mi Ranchito Sa De Cv,Comercializadora De Carnes Mi Ranchito Sa De Cv,canonical
 Rigoberto Dorantes Montero,Rigoberto Dorantes Montero,canonical
 "Global Hardwoods, Inc","Global Hardwoods, Inc.",suffix_std
-"Jose Cartellone Construcciones Civiles, S.a., Sucursal El Salvador","Jose Cartellone Construcciones Civiles, S.a., Sucursal El Salvador",canonical
+"Jose Cartellone Construcciones Civiles, S.a., Sucursal El Salvador","Jose Cartellone Construcciones Civiles, S.A., Sucursal El Salvador",suffix_std
 "Trade Secret Printing, Inc.","Trade Secret Printing, Inc.",canonical
 "Grupo Tenerife, S.A. De C.V.","Grupo Tenerife, S.A. de C.V.",exact_key
 QinetiQ Group PLC,QinetiQ Group PLC,canonical
@@ -3687,7 +3687,7 @@ Milacron Inc.,Milacron Inc.,canonical
 Wei Fatt Plastic Factory,Wei Fatt Plastic Factory,canonical
 X.O. de Chihuahua S.A. de C.V.,X. O. De Chihuahua Sa De Cv,exact_key
 Cargill Deutschland GMBH,Cargill Deutschland GMBH,canonical
-"Avicola Pozos, S. A.","Avicola Pozos, S. A.",canonical
+"Avicola Pozos, S. A.","Avicola Pozos, S.A.",suffix_std
 "Applied Membranes, Inc.","Applied Membranes, Inc.",canonical
 "Beverage Innovations, Inc.","Beverage Innovations, Inc.",canonical
 MCK Trucks,MCK Trucks,canonical
@@ -3710,7 +3710,7 @@ Roder Prazision GmbH,Roder Prazision GmbH,canonical
 System Solding (Usa) Inc.,System Solding Usa Ltd,reviewed
 Ecobank Ghana Ltd.,Ecobank Ghana Ltd.,canonical
 Synergy S.A.,Synergy S.A.,canonical
-Centro Privado Tomografia Computada Cordoba S.a.,Centro Privado Tomografia Computada Cordoba S.a.,canonical
+Centro Privado Tomografia Computada Cordoba S.a.,Centro Privado Tomografia Computada Cordoba S.A.,suffix_std
 OOO Absolut,OOO Absolut,canonical
 Sunchodesa Representaciones C.Ltda,Sunchodesa Representaciones C.Ltda,canonical
 Aviagro SRL,Aviagro SRL,canonical
@@ -3730,7 +3730,7 @@ STEFFL Textile Trade GmbH,STEFFL Textile Trade GmbH,canonical
 Prime Measurement Products Llc,Prime Measurement Products LLC,suffix_std
 Corrugados Logo SA de CV,Corrugados Logo SA de CV,canonical
 Solaire Direct Technologies,Solaire Direct Technologies,canonical
-Marina Piratas S.a.,Marina Piratas S.a.,canonical
+Marina Piratas S.a.,Marina Piratas S.A.,suffix_std
 "Envivio, Inc.","Envivio, Inc.",canonical
 Gebramed Comercio E Representacoes Ltda.,Gebramed Comercio E Representacoes Ltda.,canonical
 "ACCESORIOS Y REFACCIONES NANEZ, S.A. DE C.V.","ACCESORIOS Y REFACCIONES NANEZ, S.A. DE C.V.",canonical
@@ -3826,7 +3826,7 @@ Egglezos Chroma SA,Egglezos Chroma SA,canonical
 "Etiquetas y Suministros, S.A. de C.V.","Etiquetas y Suministros, S.A. de C.V.",canonical
 GEKA CORP SAC,GEKA CORP SAC,canonical
 "Cargoking, S.A. De C.V.","Cargoking, S.A. De C.V.",canonical
-Aerolineas Argentinas S.A.,Aerolineas Argentinas S.a.,exact_key
+Aerolineas Argentinas S.A.,Aerolineas Argentinas S.A.,exact_key
 Iredei Enterprises,Iredei Enterprises,canonical
 "Mateba, S.A. de C.V.","Mateba, S.A. de C.V.",canonical
 Irem Kag Ve San Tic Ltd,Irem Kag Ve San Tic Ltd,canonical
@@ -3920,7 +3920,7 @@ Partil SA,Partil SA,canonical
 Grafica Cometa Ltda.,Grafica Cometa Ltda.,canonical
 Food Source International LLC,Food Source International LLC,canonical
 11-16 Construction,11-16 Construction,canonical
-Radiologia Diagnostica Argentina S. A.,Radiologia Diagnostica Argentina S. A.,canonical
+Radiologia Diagnostica Argentina S. A.,Radiologia Diagnostica Argentina S.A.,suffix_std
 Tecnica Avicola S.A.,Tecnica Avicola S.A.,canonical
 "Joint stock Company Commercial Bank ""Center-Invest""","Joint stock Company Commercial Bank ""Center-Invest""",canonical
 "Maderas La Mision, Sa De Cv","Maderas La Mision, Sa De Cv",canonical
@@ -4101,7 +4101,7 @@ Gunler Sa De Cv,Gunler Sa De Cv,canonical
 "D&J Biz, Inc","D&J Biz Co., Ltd.",exact_key
 Bank St. Petersburg Ojsc Bank,Bank St. Petersburg Ojsc Bank,canonical
 "Korean Air Line Co., Ltd","Korean Air Line Co., Ltd",canonical
-N.V. Sedac - Mecobel S.A.,N.v. Sedac - Mecobel S. A.,exact_key
+N.V. Sedac - Mecobel S.A.,N.v. Sedac - Mecobel S.A.,exact_key
 Ceagro Agrícola Ltda.,Ceagro Agrícola Ltda.,canonical
 CDN Products,CDN Products,canonical
 "Ingenieros Civiles Asociados, S.A. de C.V.","Ingenieros Civiles Asociados, S.A. de C.V.",canonical
@@ -4113,7 +4113,7 @@ Electrozad Suppply Company Limited,Electrozad Supply Company Limited,fuzzy_auto
 "Polifort Industria, Comercio, Importacao, Exportacao De Perfis E Pecas Plasticas Ltds","Polifort Industria, Comercio, Importacao, Exportacao De Perfis E Pecas Plasticas Ltds",canonical
 A.m.p. Industria E Comercio De Embalagens Ltda,A.m.p. Industria E Comercio De Embalagens Ltda,canonical
 "Owens Corning Nanjing Building Materials Co., Ltd.","Owens Corning Nanjing Building Materials Co., Ltd.",canonical
-"Constructora Raasa, S.a.","Constructora Raasa, S.a.",canonical
+"Constructora Raasa, S.a.","Constructora Raasa, S.A.",suffix_std
 Scotia Group Inc,Scotia Group Inc.,suffix_std
 "Innovari, Inc.","Innovari, Inc.",canonical
 "Controlled Semiconductor, Inc.","Controlled Semiconductor, Inc.",canonical
@@ -4159,7 +4159,7 @@ Baca International Inc,Baca International Inc.,suffix_std
 Tradeconnex Comercio Impotacao E Exportacao Ltda. Dba Tradeconnex,Tradeconnex Comercio Impotacao E Exportacao Ltda. Dba Tradeconnex,canonical
 "Tarimas Y Maderas De La Frontera, S.a. De C.v.","Tarimas Y Maderas De La Frontera, S.a. De C.v.",canonical
 Decarta Inc.,Decarta Inc.,canonical
-Industria Cartonera Palmar S. A.,Industria Cartonera Palmar S. A.,canonical
+Industria Cartonera Palmar S. A.,Industria Cartonera Palmar S.A.,suffix_std
 Associacao Hospitalar Moinhos De Vento,Associacao Hospitalar Moinhos De Vento,canonical
 "Grupo Accionario Attie, S.A. De C.V.","Grupo Accionario Attie, S.A. De C.V.",canonical
 Mtm Ltda. Musica Talento Y Mercadeo Ltda.,Mtm Ltda. Musica Talento Y Mercadeo Ltda.,canonical
@@ -4233,7 +4233,7 @@ Nextgames,Nextgames,canonical
 Excel Plast SRL,Excel Plast SRL,canonical
 Almar Kagit San Ve Tic Ltd Sti,Almar Kagit San Ve Tic Ltd Sti,canonical
 Distribuidora de Tableros y Maderas de Oriente S.A. de C.V.,Distribuidora de Tableros y Maderas de Oriente S.A. de C.V.,canonical
-Tei&C S. A.,Tei&C S. A.,canonical
+Tei&C S. A.,Tei&C S.A.,suffix_std
 "Empaques Santa Ana, S.A.","Empaques Santa Ana, S.A.",canonical
 "Serfora, S.R.L.","Serfora, S.R.L.",canonical
 "Lamina Y Placa De Monterrey, S.A. De C.V","Lamina Y Placa De Monterrey, S.A. De C.V",canonical
@@ -4358,7 +4358,7 @@ Qatar University,Qatar University,canonical
 Minta For Trade & Petroleum Services S.A.E General Free Zone,Minta For Trade & Petroleum Services S.A.E General Free Zone,canonical
 Marubeni Lumber Co.,Marubeni Lumber Co.,canonical
 Medika D.d.,Medika D.d.,canonical
-T & T Ingenieria Y Construccion S.a.,T & T Ingenieria Y Construccion S.a.,canonical
+T & T Ingenieria Y Construccion S.a.,T & T Ingenieria Y Construccion S.A.,suffix_std
 Xomox Chihuahua S.A. De C.V.,Xomox Chihuahua S.A. De C.V.,canonical
 "Operadora de Fondos de Inversion Ve por Mas, S.A.","Operadora de Fondos de Inversion Ve por Mas, S.A.",canonical
 Telarmex Sa De Cv,Telarmex Sa De Cv,canonical
@@ -4374,7 +4374,7 @@ Icelandair Group Hf,Icelandair Group Hf,canonical
 Agrisoltec Solucoes Tecnologicas Para Agricultrua Ltda,Agrisoltec Solucoes Tecnologicas Para Agricultrua Ltda,canonical
 Oliver Marketing Ltd.,Oliver Marketing Ltd.,canonical
 Dragonwave Inc.,Dragonwave Inc.,canonical
-Ingenio La Magdalena S.a.,Ingenio La Magdalena S.a.,canonical
+Ingenio La Magdalena S.a.,Ingenio La Magdalena S.A.,suffix_std
 Panel Construction Projects,Panel Construction Projects,canonical
 Cartocor S.A.,Cartocor S.A.,canonical
 Controladora Mabe Sa De Cv,Controladora Mabe Sa De Cv,canonical
@@ -4468,7 +4468,7 @@ Ciencia Y Tecnologia En Sistemas Alimentarios Sa De Cv,Ciencia Y Tecnologia En S
 Don Pollo Tropical Sac,Don Pollo Tropical Sac,canonical
 AGFA Gevaert Columbia Ltd,AGFA Gevaert Columbia Ltd,canonical
 "Adaptive Spectrum & Signal Alignment,Inc","Adaptive Spectrum & Signal Alignment,Inc.",suffix_std
-Plastiempaques S.a.,Plastiempaques S.a.,canonical
+Plastiempaques S.a.,Plastiempaques S.A.,suffix_std
 Carbon Resource Of Florida,Carbon Resource Of Florida,canonical
 Ohyama Co. Ltd.,Ohyama Co. Ltd.,canonical
 Sergio De Jesus Acosta Camacho,Sergio De Jesus Acosta Camacho,canonical
@@ -4491,18 +4491,18 @@ Love Enterprises Ltd.,Love Enterprises Ltd.,canonical
 Everest Valve Co,Everest Valve Company,exact_key
 "Dina Camiones, S.A. De C.V.",Dina Camiones S.A De C.V.,exact_key
 "LLC ""NFM AGRO""","LLC ""NFM AGRO""",canonical
-Ambro S.a.,Ambro S.a.,canonical
+Ambro S.a.,Ambro S.A.,suffix_std
 Agropecuaria Cabeceira Do Ribeirao Da Prata Ltda Me,Agropecuaria Cabeceira Do Ribeirao Da Prata Ltda Me,canonical
 Peru Rail S.A.,Peru Rail S.A.,canonical
 Mr. Edilson Antonio Piaia,Mr. Edilson Antonio Piaia,canonical
 Solismar Luiz Giasson,Solismar Luiz Giasson,canonical
 "Tecno Supplier, S. De R. L.","Tecno Supplier, S. De R. L.",canonical
-Kaba S.A,Kaba S.A,canonical
+Kaba S.A,Kaba S.A.,suffix_std
 "At Work, S.C.","At Work, S.C.",canonical
 "Maderas Y Triplay El Fenix, S.a. De C.v.","Maderas Y Triplay El Fenix, S.a. De C.v.",canonical
 "Jogerlu Usa, Inc.","Jogerlu Usa, Inc.",canonical
 Gabino Celso Correa Compania De Servicios S.R.L.,Gabino Celso Correa Compania De Servicios S.R.L.,canonical
-"IMG-NA, LLC","IMG-NA, LLC",canonical
+"IMG-NA, LLC","IMG-N.A., LLC",suffix_std
 Mexico Parriba SA De CV,Mexico Parriba SA De CV,canonical
 Aldex Co. Ltd.,Aldex Co. Ltd.,canonical
 Aero Monte Aviação Agrícola Ltda.,Aero Monte Aviação Agrícola Ltda.,canonical
@@ -4635,7 +4635,7 @@ Maks Material,Maks Material,canonical
 RIVULIS PLASTRO LTD,RIVULIS PLASTRO LTD,canonical
 Agroinsumos de Valle,Agroinsumos de Valle,canonical
 "Maverick Equipment Manufacturing, Inc.","Maverick Equipment Manufacturing, Inc.",canonical
-Polyproductos De Guatemala S.A.,Polyproductos De Guatemala S. A.,exact_key
+Polyproductos De Guatemala S.A.,Polyproductos De Guatemala S.A.,exact_key
 Z-Seis Corp.,Z-Seis Corp.,canonical
 "Proveedora De Fluidos Mexicanos, S.A. de C.V.","Proveedora De Fluidos Mexicanos, S.A. de C.V.",canonical
 Begay S.A.,Begay S.A.,canonical
@@ -4669,7 +4669,7 @@ DMS Engineering Co Ltd,DMS Engineering Co Ltd,canonical
 "The Boston Group, Inc","The Boston Group, Inc.",suffix_std
 "FirmGreen, Inc.","FirmGreen, Inc.",canonical
 "JD Equipment de México, S. de R.L. de C.V.","Jd Equipment De México, S. De R.L. De C.V.",exact_key
-"Fazenda Terra Santa, S.A","Fazenda Terra Santa, S.A",canonical
+"Fazenda Terra Santa, S.A","Fazenda Terra Santa, S.A.",suffix_std
 "Dalian Mato Furniture And Components Co., Ltd.","Dalian Mato Furniture And Components Co., Ltd.",canonical
 "Lomex Aeronautica, S.A. De C.V.","Lomex Aeronautica, S.A. De C.V.",canonical
 Northland Corporation,Northland Corporation,canonical
@@ -4682,7 +4682,7 @@ Centro De Estudos De Diagnostico Por Imagem Ltda. /Dba/ Cedil,Centro De Estudos 
 "Housing Bank for Trade & Finance, The","Housing Bank for Trade & Finance, The",canonical
 Global Aviation + Piper Parts Gmbh,Global Aviation + Piper Parts Gmbh,canonical
 "Chemlink Specialties, Ltd","Chemlink Specialties, Ltd",canonical
-Clientric S.A,Clientric S.A,canonical
+Clientric S.A,Clientric S.A.,suffix_std
 Resonancia Magnetica S.R.L.,Resonancia Magnetica S.R.L.,canonical
 "Sierra Poucel, Daniel","Sierra Poucel, Daniel",canonical
 Jorge Eduardo Mascareno Gastelum,Jorge Eduardo Mascareno Gastelum,canonical
@@ -4768,7 +4768,7 @@ Oktas Oluklu Mukavva San. Ltd. Sti.,Oktas Oluklu Mukavva San. Ltd. Sti.,canonica
 "Los Belenes y Asociados, S.C.","Los Belenes y Asociados, S.C.",canonical
 Stiler S.A.,Stiler S.A.,canonical
 Dongguan Dalingshan Yingshi Timber Store,Dongguan Dalingshan Yingshi Timber Store,canonical
-"Saret Metalmecanica, S.a.","Saret Metalmecanica, S.a.",canonical
+"Saret Metalmecanica, S.a.","Saret Metalmecanica, S.A.",suffix_std
 A B Da Silva & Cia Ltda,A B Da Silva & Cia Ltda,canonical
 Industria De Hamburguesas S.A.,Industria de Hamburguesas S.A.,exact_key
 Aeroagricola Solo Ltda.,Aeroagricola Solo Ltda.,canonical
@@ -5073,7 +5073,7 @@ Tk Distributors,Tk Distributors,canonical
 Agroindustrial PSF LTDA,Agroindustrial PSF LTDA,canonical
 Mastas Basim Yayin Mat. Kag. Turizm Telekomunikasyon Iletisim Sanayi Ve Ticaret Ltd Sti,Mastas Basim Yayin Mat. Kag. Turizm Telekomunikasyon Iletisim Sanayi Ve Ticaret Ltd Sti,canonical
 "Universal Sporting Goods Co., Ltd.","Universal Sporting Goods Co., Ltd.",canonical
-Tonicomsa S.A,Tonicomsa S.A,canonical
+Tonicomsa S.A,Tonicomsa S.A.,suffix_std
 "Corporacion Santa Fe, S.A. de C.V.","Corporacion Santa Fe, S.A. de C.V.",canonical
 Development Bank Of Ethiopia,Development Bank Of Ethiopia,canonical
 Base Carrier Co. Ltd.,Base Carrier Co. Ltd.,canonical
@@ -5113,7 +5113,7 @@ Vilac Rotulos E Etiquetas Adesivas Ltda,Vilac Rotulos E Etiquetas Adesivas Ltda,
 "Corporacion Pipasa, S.A.","Corporacion Pipasa, S.A.",canonical
 Mi5 Digital Communication,Mi5 Digital Communication,canonical
 Marinsa International Inc.,"Marinsa International, Inc.",exact_key
-"Asfaltos Orosi Xxi, S.a.","Asfaltos Orosi Xxi, S.a.",canonical
+"Asfaltos Orosi Xxi, S.a.","Asfaltos Orosi Xxi, S.A.",suffix_std
 "Produquimica Industria de Comercio, Ltda.","Produquimica Industria de Comercio, Ltda.",canonical
 Joint Stock Company Halyk Savings Bank Of Kazakhstan,Joint Stock Company Halyk Savings Bank Of Kazakhstan,canonical
 "West Hills Construction, Inc","West Hills Construction, Inc.",suffix_std
@@ -5216,7 +5216,7 @@ Sanmina SCI Israel,Sanmina SCI Israel,canonical
 "Crafty Cutter, Ltd.","Crafty Cutter, Ltd.",canonical
 Fama Aviação Agrícola Ltda.,Fama Aviação Agrícola Ltda.,canonical
 Byblos Bank S.A.L.,Byblos Bank S.A.L.,canonical
-Generadora Trasandina S.a.,Generadora Trasandina S.a.,canonical
+Generadora Trasandina S.a.,Generadora Trasandina S.A.,suffix_std
 Diverse Timber Traders CC,Diverse Timber Traders CC,canonical
 Hector  Daniel Zarantonello,Hector  Daniel Zarantonello,canonical
 "Lyon Papier, S.A. De C.V.","Lyon Papier, S.A. De C.V.",canonical
@@ -5238,7 +5238,7 @@ Cargill Japan Limited,Cargill Japan Limited,canonical
 "Gerber (California), Inc.","Gerber (california), Inc.",exact_key
 "VPE THERMAL, LLC","VPE THERMAL, LLC",canonical
 Luis Manuel Cuan Sierra And Paulina Cardenas Arenas,Luis Manuel Cuan Sierra And Paulina Cardenas Arenas,canonical
-Diesa S. A.,Diesa S. A.,canonical
+Diesa S. A.,Diesa S.A.,suffix_std
 "Woori Bank Co., Ltd.",Woori Bank,exact_key
 Motosel Industrial Group Inc.,Motosel Industrial Group Inc.,canonical
 Ministry Of Agriculture Of The Federal Democratic Republic Of Ethiopia,Ministry Of Agriculture Of The Federal Democratic Republic Of Ethiopia,canonical
@@ -5302,7 +5302,7 @@ Scanpro S.A. DE C.V.,Scanpro S.A. DE C.V.,canonical
 Ernesto Sterling Bours,Ernesto Sterling Bours,canonical
 "Seed Company Inc, The","Seed Company Inc., The",suffix_std
 "Maquinaria Unida, S.A. de C.V.","Maquinaria Unida, S.A. de C.V.",canonical
-ECOPACKING CARTONES S.A,ECOPACKING CARTONES S.A,canonical
+ECOPACKING CARTONES S.A,ECOPACKING CARTONES S.A.,suffix_std
 JCA International Corporation,JCA International Corporation,canonical
 A2z Perfumes Inc.,A2z Perfumes Inc.,canonical
 Intertrade Hellas S.A.,Intertrade Hellas S.A.,canonical
@@ -5339,7 +5339,7 @@ Mr. Carlos Webler,Mr. Carlos Webler,canonical
 Eastern & Southern African Trade & Development Bank,Eastern & Southern African Trade and Development Bank Limited,exact_key
 Robustrade DMCC,Robustrade DMCC,canonical
 Phonetime,Phonetime,canonical
-"Fadel, S.a.","Fadel, S.a.",canonical
+"Fadel, S.a.","Fadel, S.A.",suffix_std
 Telefonica Soluciones de Informatica y Communicaciones de Espana SA,Telefonica Soluciones de Informatica y Communicaciones de Espana SA,canonical
 Lordos United Public Ltd.,Lordos United Public Ltd.,canonical
 Corepack S.A. De C.J.,Corepack S.A. De C.J.,canonical
@@ -5539,7 +5539,7 @@ Vant Exgon S.A. De CV,Vant Exgon S.A. De CV,canonical
 Government Of Lagos State Of Nigeria Water Company,Government Of Lagos State Of Nigeria Water Company,canonical
 Toplofikacia Pleven,Toplofikacia Pleven,canonical
 Companhia Siderurgica Nacional - Csn,Companhia Siderurgica Nacional - Csn,canonical
-Comercializadora De Lubricantes De Panama S.a,Comercializadora De Lubricantes De Panama S.a,canonical
+Comercializadora De Lubricantes De Panama S.a,Comercializadora De Lubricantes De Panama S.A.,suffix_std
 LIAG Argentina S.A.,Liag Argentina S.A.,exact_key
 "Foster Wheeler Energia, S.L.U.","Foster Wheeler Energia, S.L.U.",canonical
 Abound Solar Inc,Abound Solar Inc.,suffix_std
@@ -5568,7 +5568,7 @@ Procolor De Occidente S.a. De C.v.,Procolor De Occidente S.a. De C.v.,canonical
 Cassiano Servicos Ltda.,Cassiano Servicos Ltda.,canonical
 Indian Institute Of Technology Madras,Indian Institute Of Technology Madras,canonical
 Cancarb Limited,Cancarb Limited,canonical
-"Fertilizantes De Centroamerica (El Salvador), S.A","Fertilizantes De Centroamerica (El Salvador), S.A",canonical
+"Fertilizantes De Centroamerica (El Salvador), S.A","Fertilizantes De Centroamerica (El Salvador), S.A.",suffix_std
 Utc Engenharia S.A.,Utc Engenharia S.A.,canonical
 "Calidad Textil Gr, S.A. De C.V.","Calidad Textil Gr, S.A. De C.V.",canonical
 Mr. Fernando Roberto Camarda,Mr. Fernando Roberto Camarda,canonical
@@ -5689,7 +5689,7 @@ Panel Construction Projects and Finishing Materials LTD,Panel Construction Proje
 Semiconductor Manufacturing Intl Corp.,Semiconductor Manufacturing Intl Corp.,canonical
 Green Power Ltd,Green Power Ltd,canonical
 "Dixy, S.a.de C.v.","Dixy, S.a.de C.v.",canonical
-Flexografica De Exportacion S.a.,Flexografica De Exportacion S.a.,canonical
+Flexografica De Exportacion S.a.,Flexografica De Exportacion S.A.,suffix_std
 Insol do Brasil Armazens e Cerealista Gerais Ltda.,Insol do Brasil Armazens e Cerealista Gerais Ltda.,canonical
 "Factoría De Arroz San Felipe, C Por A","Factoría De Arroz San Felipe, C Por A",canonical
 Luen Thai Fishing Venture Ltd.,Luen Thai Fishing Venture Ltd.,canonical
@@ -5745,7 +5745,7 @@ Industria De Motores,Industria De Motores,canonical
 Aerospace Support Associates Ltd.,Aerospace Support Associates Ltd.,canonical
 "Carpicentro, S.A. De C.V.","Carpicentro, S.A. de C.V.",exact_key
 Tecnum Sarl,Tecnum Sarl,canonical
-Popeyes Tres Restaurante Curridabat S.a,Popeyes Tres Restaurante Curridabat S.a,canonical
+Popeyes Tres Restaurante Curridabat S.a,Popeyes Tres Restaurante Curridabat S.A.,suffix_std
 "Argenpack Corrugados, S.A.","Argenpack Corrugados, S.A.",canonical
 Fmg Empreendimentos Hospitalares Ltda,Fmg Empreendimentos Hospitalares Ltda,canonical
 Simple Foods Company Inc.,Simple Foods Company Inc.,canonical
@@ -5792,7 +5792,7 @@ Pablo  Barbosa Lopez,Pablo  Barbosa Lopez,canonical
 "Performance Boats, S.A. de C.V.","Performance Boats, S.A. de C.V.",canonical
 Porto Dias Diagnostico Por Imagem Ltda,Porto Dias Diagnostico Por Imagem Ltda,canonical
 Esp Completion Technologies Llc,Esp Completion Technologies LLC,suffix_std
-Metalurgica Schwarz S.A,Metalurgica Schwarz S.A,canonical
+Metalurgica Schwarz S.A,Metalurgica Schwarz S.A.,suffix_std
 "New Logic Research, Inc.","New Logic Research, Inc.",canonical
 "CTV Redes & Telecomunicaciones, S.A.","CTV Redes & Telecomunicaciones, S.A.",canonical
 Trans Arabia International Trading WLL,Trans Arabia International Trading WLL,canonical
@@ -6006,7 +6006,7 @@ Comptoir Sfaxien Du Plastique,Comptoir Sfaxien Du Plastique,canonical
 Magic B.M. Trading Co. Ltd,Magic B.M. Trading Co. Ltd,canonical
 Hany Wadie And Partner,Hany Wadie And Partner,canonical
 Arbaza Alimentos Ltda,Arbaza Alimentos Ltda,canonical
-"Transportes Grant, S.a.","Transportes Grant, S.a.",canonical
+"Transportes Grant, S.a.","Transportes Grant, S.A.",suffix_std
 Blanca Sonia Paz Castillo /DBA/ Audio Paz,Blanca Sonia Paz Castillo /DBA/ Audio Paz,canonical
 Wallace & Carey Inc.,Wallace & Carey Inc.,canonical
 Lidl Stiftung & Co. KG,Lidl Stiftung & Co. KG,canonical
@@ -6081,7 +6081,7 @@ Hewa Bora Airways SPRL,Hewa Bora Airways SPRL,canonical
 "Caudales,S.A.","Caudales,S.A.",canonical
 "Visceras Ornelas, S.A. De C.V.","Visceras Ornelas, S.A. de C.V.",exact_key
 Privatbank Commerical Bank Closed Joint,Privatbank Commerical Bank Closed Joint,canonical
-Timbro Trading S.A.,"Timbro Trading, S. A.",exact_key
+Timbro Trading S.A.,"Timbro Trading, S.A.",exact_key
 "Kousa International, Llc","Kousa International, LLC",suffix_std
 "AGUILAR MEXICANA, S.A. DE C.V.","AGUILAR MEXICANA, S.A. DE C.V.",canonical
 Pt Siantar Top Tbk.,Pt Siantar Top Tbk.,canonical
@@ -6093,7 +6093,7 @@ Comercializadora Internacional Manufacturas Y Procesos Industriales Limitada - C
 Fluid Quip Inc,"Fluid Quip, Inc.",exact_key
 "Humic Growth Solutions, LLC","Humic Growth Solutions, LLC",canonical
 SILOPI ELEKTRIK URETIM ANONIM SIRKETI,SILOPI ELEKTRIK URETIM ANONIM SIRKETI,canonical
-Yebila S.a.,Yebila S.a.,canonical
+Yebila S.a.,Yebila S.A.,suffix_std
 Internacional Maderera y Triplayera SA de CV,Internacional Maderera y Triplayera SA de CV,canonical
 Neumaticos Muevetierra S.A. de C.V.,"Neumaticos Muevetierra, S.A. de C.V.",exact_key
 "Pemex, S.A. De C.V.","Pemex, S.A. De C.V.",canonical
@@ -6148,7 +6148,7 @@ Whooshh Innovations Llc,Whooshh Innovations LLC,exact_key
 Paul Henri Madelaine Maria Aernoudts,Paul Henri Madelaine Maria Aernoudts,canonical
 IRISE India Private Limited,IRISE India Private Limited,canonical
 Graham Business Trust,Graham Business Trust,canonical
-Orodelti S.a.,Orodelti S.a.,canonical
+Orodelti S.a.,Orodelti S.A.,suffix_std
 Mr. Marco Antonio Mattana Sebben,Mr. Marco Antonio Mattana Sebben,canonical
 OPP Film S.A.C,OPP Film S.A.C,canonical
 DeepWell AS,DeepWell AS,canonical
@@ -6233,7 +6233,7 @@ Liebherr Brasil Industria E Comercio De Maquinas E Equipamentos Eireli,Liebherr 
 "Grupo Electrico Dominicano, S.R.L.","Grupo Electrico Dominicano, S.R.L.",canonical
 "Yanber, S.A.","Yanber, S.A.",canonical
 "Industrias De Culiacán, S.A. De C.V.","Industrias De Culiacán, S.A. De C.V.",canonical
-Itaueira Agropecuaria S.a.,Itaueira Agropecuaria S.a.,canonical
+Itaueira Agropecuaria S.a.,Itaueira Agropecuaria S.A.,suffix_std
 "Cremeria San Jose, S.A. de C.V.","Cremeria San Jose, S.A. de C.V.",canonical
 Construtora Andrade Gutierrez S.A.,Construtora Andrade Gutierrez S.A.,canonical
 "L Y A Group, Inc.","L Y A Group, Inc.",canonical
@@ -6326,7 +6326,7 @@ Norwegian Air Shuttle,Norwegian Air Shuttle,canonical
 "CONSTRUCCIONES Y PROMOCIONES DE LA LAGUNA, S.A. DE C.V.","CONSTRUCCIONES Y PROMOCIONES DE LA LAGUNA, S.A. DE C.V.",canonical
 "COMBUSTIBLES Y SERVICIOS LOMAS LA SALLE, S.A. DE C.V.","COMBUSTIBLES Y SERVICIOS LOMAS LA SALLE, S.A. DE C.V.",canonical
 Mr. Miguel Angel Malmoris,Mr. Miguel Angel Malmoris,canonical
-Ci Prodeco S.a.,Ci Prodeco S.a.,canonical
+Ci Prodeco S.a.,Ci Prodeco S.A.,suffix_std
 Yusuf Bin Ahmed Kanoo,Yusuf Bin Ahmed Kanoo,canonical
 Fatami S.a. De C.v.,Fatami S.A. De C.V.,exact_key
 Bakrifil S.A.R.L.,Bakrifil S.A.R.L.,canonical
@@ -6347,7 +6347,7 @@ Fundacao Instituto de Pesquisa E Estudo de Diagnostico Por Imagem,Fundacao Insti
 International Economic & Trading Corp. Wugang Group,International Economic & Trading Corp. Wugang Group,canonical
 Spc/Air Lease Corporation,Spc/Air Lease Corporation,canonical
 WEIDINGER GESELLSCHAFT,WEIDINGER GESELLSCHAFT,canonical
-Krah America Latina S.a.,Krah America Latina S.a.,canonical
+Krah America Latina S.a.,Krah America Latina S.A.,suffix_std
 Medisoft Piotr Walerjan,Medisoft Piotr Walerjan,canonical
 "Insumos y Servicios Agricolas de Occidente, S.A. de C.V.","Insumos y Servicios Agricolas de Occidente, S.A. de C.V.",canonical
 "Viasat, Inc","Viasat, Inc.",suffix_std
@@ -6362,7 +6362,7 @@ Sonatrach Spa,Sonatrach Spa,canonical
 Xin Hui Northman,Xin Hui Northman,canonical
 India Glycols Limited,India Glycols Limited,canonical
 "Workforce, S.A.","Workforce, S.A.",canonical
-Redes de Comunicacion y Cableado Estructurado S.A (REDECOMSA),Redes de Comunicacion y Cableado Estructurado S.A (REDECOMSA),canonical
+Redes de Comunicacion y Cableado Estructurado S.A (REDECOMSA),Redes de Comunicacion y Cableado Estructurado S.A. (REDECOMSA),suffix_std
 "Telecentro, S.A.","Telecentro, S.A.",canonical
 "Kume Importaciones, S.A. De C.V.","Kume Importaciones, S.A. De C.V.",canonical
 Alpha Bank Ae,Alpha Bank Ae,canonical
@@ -6390,7 +6390,7 @@ Global Fertilizer (Singapore) Pte. Ltd.,Global Fertilizer (Singapore) Pte. Ltd.,
 Mr. Celso Carlos Roquetto,Mr. Celso Carlos Roquetto,canonical
 Harbor Green Recycling Limited Liability Co,Harbor Green Recycling Limited Liability Co,canonical
 Ooo Ekoniva-Technika,Ooo Ekoniva-Technika,canonical
-Ecodyma Empresa Constructora S.a.,Ecodyma Empresa Constructora S.a.,canonical
+Ecodyma Empresa Constructora S.a.,Ecodyma Empresa Constructora S.A.,suffix_std
 Hana Microelectronics Public,Hana Microelectronics Public,canonical
 "Sociedad Cooperativa De Consumo Lic. Alfredo V. Bonfil, S.C.L.","Sociedad Cooperativa De Consumo Lic. Alfredo V. Bonfil, S.C.L.",canonical
 Kreditprombank Open Joint Stock Company,Kreditprombank Open Joint Stock Company,canonical
@@ -6420,7 +6420,7 @@ Buk Truck Parts Limited,Buk Truck Parts Limited,canonical
 "Clinica Medica Sur, S.A De C.V.","Clinica Medica Sur, S.A De C.V.",canonical
 Snz Trading Inc.,Snz Trading Inc.,canonical
 Clarios Advance Solutions GmbH,Clarios Advance Solutions GmbH,canonical
-Diagnostico Maipu Por Imagenes S. A.,Diagnostico Maipu Por Imagenes S. A.,canonical
+Diagnostico Maipu Por Imagenes S. A.,Diagnostico Maipu Por Imagenes S.A.,suffix_std
 Kinio S.A.,Kinio S.A.,canonical
 "Transportes Terrestres Sanchez Sanchez, S. De R.L.","Transportes Terrestres Sanchez Sanchez, S. De R.L.",canonical
 Inversiones Estrategicas S.A. De C.V.,Inversiones Estrategicas S.A. de C.V.,exact_key
@@ -6432,7 +6432,7 @@ Polinoa S.A.,Polinoa S.A.,canonical
 Interagua-Tecnologia e Gest o da Agua Lda.,Interagua-Tecnologia e Gest o da Agua Lda.,canonical
 Hi Rel Electronics PVT Ltd.,Hi Rel Electronics PVT Ltd.,canonical
 "KBA Latina, S.A.P.I. De C.V.","KBA Latina, S.A.P.I. De C.V.",canonical
-"Global Protein, S.a.","Global Protein, S.a.",canonical
+"Global Protein, S.a.","Global Protein, S.A.",suffix_std
 Agropecuaria Rio Da Areia Ltda.,Agropecuaria Rio Da Areia Ltda.,canonical
 "Centron Electronics Technology, Ltd","Centron Electronics Technology, Ltd",canonical
 Abdul Hameed A. Al-Mubarak Trading Establishment,Abdul Hameed A. Al-Mubarak Trading Establishment,canonical
@@ -6478,7 +6478,7 @@ Symtech Corporation International,Symtech Corporation International,canonical
 Amanco Del Peru SA,Amanco Del Peru SA,canonical
 Distribuidora de Productos Refrigerados Latitudes S.R.L,Distribuidora De Productos Refrigerados Latitudes S.R.L,exact_key
 "Boga Construcciones, S.A. De C.V.","Boga Construcciones, S.A. De C.V.",canonical
-Vis Containers Mfg Co S.a.,Vis Containers Mfg Co S.a.,canonical
+Vis Containers Mfg Co S.a.,Vis Containers Mfg Co S.A.,suffix_std
 Mr. Marcelo Leomar Kappes,Mr. Marcelo Leomar Kappes,canonical
 Hacienda Mariana C por A,Hacienda Mariana C Por A,exact_key
 Perry Equipment Corporation,Perry Equipment Corporation,canonical
@@ -6609,7 +6609,7 @@ Rotograf S.A De C.V,Rotograf S.A De C.V,canonical
 Dormer Finishing Systems,Dormer Finishing Systems,canonical
 "Cosco (Guangdong) Shipyard Co, Ltd","Cosco (Guangdong) Shipyard Co, Ltd",canonical
 Kommercheskii Bank Sdm-Bank (Oao),Kommercheskii Bank Sdm-Bank (Oao),canonical
-Diagnostico por Imagenes de Alta Complejidad Dr Deragopyan S.A,Diagnostico por Imagenes de Alta Complejidad Dr Deragopyan S.A,canonical
+Diagnostico por Imagenes de Alta Complejidad Dr Deragopyan S.A,Diagnostico por Imagenes de Alta Complejidad Dr Deragopyan S.A.,suffix_std
 Distributed Power Canada Company,Distributed Power Canada Company,canonical
 Ideas para la Salud S.A. de C.V.,Ideas para la Salud S.A. de C.V.,canonical
 Cirurgica Mafra Ltda.,Cirurgica Mafra Ltda.,canonical
@@ -6688,7 +6688,7 @@ Martinrea International Inc.,Martinrea International Inc.,canonical
 Aspect Contracting And Services Ltd.,Aspect Contracting And Services Ltd.,canonical
 Campillay Rojas,Campillay Rojas,canonical
 African Export-Import Bank,African Export-Import Bank,canonical
-"Vale, S.A","Vale, S.A",canonical
+"Vale, S.A","Vale, S.A.",suffix_std
 New Flyer Industries Canada LLC,New Flyer Industries Canada LLC,canonical
 "Iglesia De Cristo Ebenezer, Mision Adulam","Iglesia De Cristo Ebenezer, Mision Adulam",canonical
 "Shanghai Wanbo Int'l Trading Co., Ltd","Shanghai Wanbo Int'l Trading Co., Ltd",canonical
@@ -6788,7 +6788,7 @@ Radiometrics Corporation,Radiometrics Corporation,canonical
 "Jacinto Marques De Oliveira, Sucessores Lda","Jacinto Marques De Oliveira, Sucessores Lda",canonical
 Redex Aeroagricola Ltda.,Redex Aeroagricola Ltda.,canonical
 "Motive, Inc.","Motive, Inc.",canonical
-Bank of America NA,Bank of America NA,canonical
+Bank of America NA,Bank of America N.A.,suffix_std
 Aro Art For Import & Trading Co,Aro Art For Import & Trading Company,exact_key
 Regio Laminas Progreso S.A. de C.V.,Regio Laminas Progreso S.A. de C.V.,canonical
 Insumos Agropecuarios Fronterizos S.A. de C.V.,Insumos Agropecuarios Fronterizos S.A. de C.V.,canonical
@@ -7020,7 +7020,7 @@ Indus International Fzc,Indus International FZC,exact_key
 C.M.C. The Food Company Gmbh,C.M.C. The Food Company Gmbh,canonical
 Mauricio  Salinas Reveles,Mauricio  Salinas Reveles,canonical
 Joint Stock Commercial Bank Moscow Industrial Bank,Joint Stock Commercial Bank Moscow Industrial Bank,canonical
-"Productos Lux, S. A.","Productos Lux, S. A.",canonical
+"Productos Lux, S. A.","Productos Lux, S.A.",suffix_std
 Alimac Tecnologica Srl,Alimac Tecnologica Srl,canonical
 Ip Specialities Llc,Ip Specialities LLC,suffix_std
 Big Dutchman Inc,"Big Dutchman, Inc.",exact_key
@@ -7052,7 +7052,7 @@ SPC/OMNI HELICOPTERS INTERNATIONAL SA,SPC/OMNI HELICOPTERS INTERNATIONAL SA,cano
 Tegmen Plasticos S.A.,Tegmen Plasticos S.A.,canonical
 Katec Importacao Ltda,Katec Importacao Ltda,canonical
 Camilo Kafati Nosthas,Camilo Kafati Nosthas,canonical
-"Power Gen, S.A.",Power Gen S.a.,exact_key
+"Power Gen, S.A.",Power Gen S.A.,exact_key
 "Robinson Pharma, Inc.","Robinson Pharma, Inc.",canonical
 Ministry of Health,Ministry of Health,canonical
 Iceland Air,Iceland Air,canonical
@@ -7109,7 +7109,7 @@ Kotram Nigeria Limited,Kotram Nigeria Limited,canonical
 Industrias Estra S.A.,Industrias Estra S.A.,canonical
 Oncotech Oncologia S/C Ltda.,Oncotech Oncologia S/C Ltda.,canonical
 "Equipos Industriales Del Golfo, S.A. de C.V.","Equipos Industriales Del Golfo, S.A. de C.V.",canonical
-"Servicios De Obras Civiles Del Este, S.a.","Servicios De Obras Civiles Del Este, S.a.",canonical
+"Servicios De Obras Civiles Del Este, S.a.","Servicios De Obras Civiles Del Este, S.A.",suffix_std
 Grupo Beta SA de CV,Grupo Beta SA de CV,canonical
 Alimentos San Mateo S.A De C.V.,"Alimentos San Mateo, S.A. de C.V.",exact_key
 Cdpi Clinica De Diagnostico Por Imagem Ltda.,Cdpi Clinica De Diagnostico Por Imagem Ltda.,canonical
@@ -7120,7 +7120,7 @@ Archirodon Construction (Overseas) Co. S.A.,Archirodon Construction (Overseas) C
 Frigorificos De Guatemala S.A.,Frigorificos De Guatemala S.A.,canonical
 Lincoln Manufacturing Inc.,Lincoln Manufacturing Inc.,canonical
 "Basa Distribuciones, S.A. De","Basa Distribuciones, S.A. De",canonical
-Cablevision S. A.,Cablevision S. A.,canonical
+Cablevision S. A.,Cablevision S.A.,suffix_std
 Industrias ERPLA S.A.,Industrias ERPLA S.A.,canonical
 Vidrios Panamenos S.A.,Vidrios Panamenos S.A.,canonical
 Ooo Balt Trade,Ooo Balt Trade,canonical
@@ -7260,7 +7260,7 @@ Mandarin Airlines,Mandarin Airlines,canonical
 "Industria De Plasticos Solidos, S.A. De C.V.","Industria De Plasticos Solidos, S.A. De C.V.",canonical
 "CIVision, LLC","CIVision, LLC",canonical
 Nexant Inc,Nexant Inc.,suffix_std
-"Asfaltos Orosi Siglo Xxi, S.a.","Asfaltos Orosi Siglo Xxi, S.a.",canonical
+"Asfaltos Orosi Siglo Xxi, S.a.","Asfaltos Orosi Siglo Xxi, S.A.",suffix_std
 Onyx Trade And Consultancy Llc,Onyx Trade And Consultancy LLC,suffix_std
 Grupo Cometa S.A.S.,Grupo Cometa S.A.S.,canonical
 Danper Trujillo S.A.C.,Danper Trujillo S.A.C.,canonical
@@ -7285,9 +7285,9 @@ Northrock Enterprises Llc,Northrock Enterprises LLC,suffix_std
 G.M.  Sudan River Group Dba Sudan River Fodder Stall,G.M.  Sudan River Group Dba Sudan River Fodder Stall,canonical
 Ministry Of Finance Of The Republic Of Indonesia,Ministry Of Finance of the Republic of India,fuzzy_auto
 Tecnica Salgar S.A. De C.V.,Tecnica Salgar S.A. De C.V.,canonical
-Rottio S.a.,Rottio S.a.,canonical
+Rottio S.a.,Rottio S.A.,suffix_std
 Riyad Bank,Riyad Bank,canonical
-N. V. Sedac - Mecobel S. A.,N.v. Sedac - Mecobel S. A.,exact_key
+N. V. Sedac - Mecobel S. A.,N.v. Sedac - Mecobel S.A.,exact_key
 Oyempaques C.A.,Oyempaques C.A.,canonical
 A. Marshall Moffat,A. Marshall Moffat,canonical
 "Heca, S.A.","Heca, S.A.",canonical
@@ -7409,7 +7409,7 @@ Industrial Maderera Ramon Santacruz S.A. de C.V.,Industrial Maderera Ramon Santa
 Prime International Llc,"Prime International, LLC",exact_key
 Societe Africaine De Fabrication De Plastique /dba/ Saftplast,Societe Africaine De Fabrication De Plastique /dba/ Saftplast,canonical
 Mohamed Sadeq Ruyan General Trading Est.,Mohamed Sadeq Ruyan General Trading Est.,canonical
-"Autoventa Raymi, S. A.","Autoventa Raymi, S. A.",canonical
+"Autoventa Raymi, S. A.","Autoventa Raymi, S.A.",suffix_std
 "McGuire Investments, Inc.","McGuire Investments, Inc.",canonical
 Zimmermann & Jansen Inc,Zimmermann & Jansen Inc.,suffix_std
 "Tiago, S.A. de C.V.","Tiago, S.A. de C.V.",canonical
@@ -7448,7 +7448,7 @@ Bahamas LNG Partner Ltd.,Bahamas LNG Partner Ltd.,canonical
 Mr. Itacir Jose Picinin,Mr. Itacir José Picinin,fuzzy_auto
 Benjabi Ventures Corporation,Benjabi Ventures Corporation,canonical
 "W.C. Smith Wholesale Distributor, Inc.","W.C. Smith Wholesale Distributor, Inc.",canonical
-"Fraccionadora de Occidente, S.A","Fraccionadora de Occidente, S.A",canonical
+"Fraccionadora de Occidente, S.A","Fraccionadora de Occidente, S.A.",suffix_std
 "Moto Diesel Mexicana, S.A. De C.V.","Moto Diesel Mexicana, S.A. De C.V.",canonical
 TOSL Engineering Limited,TOSL Engineering Limited,canonical
 "Integrity International, Inc.","Integrity International, Inc.",canonical
@@ -7495,10 +7495,10 @@ Medical.com Hospitalares Ltda,Medical.com Hospitalares Ltda,canonical
 "Essex Laboratories, Inc","Essex Laboratories, Inc.",suffix_std
 Indubolsas Contreras J&T SAS,Indubolsas Contreras J&T SAS,canonical
 "Sierra Monolithics, Inc.","Sierra Monolithics, Inc.",canonical
-"Inversiones Susin, S. A.","Inversiones Susin, S. A.",canonical
+"Inversiones Susin, S. A.","Inversiones Susin, S.A.",suffix_std
 Procesadora Monte Azul Sa,Procesadora Monte Azul Sa,canonical
 Punjab Milk Foods,Punjab Milk Foods,canonical
-Importaciones Y Exportaciones Rahue S.a.,Importaciones Y Exportaciones Rahue S.a.,canonical
+Importaciones Y Exportaciones Rahue S.a.,Importaciones Y Exportaciones Rahue S.A.,suffix_std
 Rizhao Foremost Landbridge Wood Manufacturing Co Ltd,Rizhao Foremost Landbridge Wood Manufacturing Co Ltd,canonical
 Proyectos Arquitectonicos Y De,Proyectos Arquitectonicos Y De,canonical
 Japaul Oil & Maritime Services Plc,Japaul Oil & Maritime Services PLC,suffix_std
@@ -7522,7 +7522,7 @@ Regional Tractor Sales Ltd,Regional Tractor Sales Ltd,canonical
 "Mexicana De Aviacion, S.A. De C.V.","Mexicana De Aviacion, S.A. De C.V.",canonical
 "Consultoria y Servicios Petroleros, SA de CV","Consultoria y Servicios Petroleros, SA de CV",canonical
 Eduardo Enrique Mosimann,Eduardo Enrique Mosimann,canonical
-"Wind Power Energia, S.a.","Wind Power Energia, S.a.",canonical
+"Wind Power Energia, S.a.","Wind Power Energia, S.A.",suffix_std
 "Franquicias Rechorcholis Recorcholis, S.A. De C.V.","Franquicias Rechorcholis Recorcholis, S.A. De C.V.",canonical
 "Rhino Baseball Bats, S.A. de C.V.","Rhino Baseball Bats, S.A. de C.V.",canonical
 Depo DIY SIA,Depo DIY SIA,canonical
@@ -7833,8 +7833,8 @@ Sharina Motors C. por A,Sharina Motors C. por A,canonical
 Vse Dlya Bara Kompaniya OOO /DBA/ Everything for the Bar,Vse Dlya Bara Kompaniya OOO /DBA/ Everything for the Bar,canonical
 Fertica S.A.,Fertica S.A.,canonical
 Optimus Corporation,Optimus Corporation,canonical
-"El Granjero, S.A.","El Granjero, S.a.",exact_key
-"Transportes Orosi Siglo Xxi, S.a.","Transportes Orosi Siglo Xxi, S.a.",canonical
+"El Granjero, S.A.","El Granjero, S.A.",exact_key
+"Transportes Orosi Siglo Xxi, S.a.","Transportes Orosi Siglo Xxi, S.A.",suffix_std
 "Micronet de Mexico, S.A. de C.V.","Micronet de Mexico, S.A. de C.V.",canonical
 Erpap Kagitcilik Amb,Erpap Kagitcilik Amb,canonical
 Schroth Corporacion Papelera S.A.C.,Schroth Corporacion Papelera S.A.C.,canonical
@@ -8002,7 +8002,7 @@ Industrial Rubber S.A. de C.V.,Industrial Rubber S.A. de C.V.,canonical
 Cable Operadores Y Telecomunicaciones Corporativas,Cable Operadores Y Telecomunicaciones Corporativas,canonical
 Revestimientos Sinteticos S.A.,Revestimientos Sinteticos S.A.,canonical
 Productos Paraíso Del Ecuador C.L.,Productos Paraíso Del Ecuador C.L.,canonical
-"Wsk ""pzl-rzeszow"" S.a.","Wsk ""pzl-rzeszow"" S.a.",canonical
+"Wsk ""pzl-rzeszow"" S.a.","Wsk ""pzl-rzeszow"" S.A.",suffix_std
 Pooch Treats Pty Ltd,Pooch Treats Pty Ltd,canonical
 Skye Bank PLC,Skye Bank PLC,canonical
 Sedare Anestesiologia Ltda.,Sedare Anestesiologia Ltda.,canonical
@@ -8101,7 +8101,7 @@ Banca Intesa Ad Beograd,Banca Intesa Ad Beograd,canonical
 Tov Premiori,Tov Premiori,canonical
 "Teaford Company, Inc., The","Teaford Company, Inc., The",canonical
 Arrocera El Porvenir Sa,Arrocera El Porvenir Sa,canonical
-Qsr Developers Costa Rica S.a,Qsr Developers Costa Rica S.a,canonical
+Qsr Developers Costa Rica S.a,Qsr Developers Costa Rica S.A.,suffix_std
 Kolda Corporation,Kolda Corporation,canonical
 "LMG Group, Inc.","LMG Group, Inc.",canonical
 Unicredit Bank ZAO,Unicredit Bank ZAO,canonical
