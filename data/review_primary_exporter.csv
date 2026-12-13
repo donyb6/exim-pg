@@ -1,202 +1,251 @@
 total_rows,variants
-75,Kelly Foods Corporation (66) ; Kelley Manufacturing Co. (9)
-53,"International Paper Company (32) ; Paper Systems, Inc. (21)"
-47,"American Trading International, Inc (35) ; American Products Corporation (12)"
-39,"Phoenix Manufacturing, Inc. (20) ; Phenix Technology Corporation (11) ; Phoenix Services Llc (4) ; Phoenix Products, LLC (3) ; Phoenix Services Group, Llc (1)"
-39,"Broco, Inc. (36) ; Broncho Company (2) ; Bronco Manufacturing Inc (1)"
-38,"Pacific Limited Corporation (37) ; Pacifica, Inc. (1)"
-36,"Aquatech International Corporation (25) ; Aquatec International, Inc. (11)"
-35,"Polymer Technology Systems, Inc. (23) ; Polymer Corporation (12)"
-34,R & M International Sales Corporation (32) ; C & R International Sales (2)
-34,"New Source Technology, Llc (31) ; One Source Aerospace, Inc. (3)"
-32,"Superior Manufacturing Group, Inc (12) ; Superior Holdings, Llc (9) ; Superior Industries, Inc. (7) ; Superior Manufacturing LLC (4)"
-30,"Pace Products International, Inc. (20) ; Pace Incorporated (10)"
-30,"Enercon Industries Corporation (15) ; Enecon Corporation (14) ; Encon, Inc. (1)"
-28,"Sartori Company (13) ; Isatori Technologies, Inc. (12) ; Satori Llc (3)"
-28,"Grove Services, Inc. (16) ; Grover Corporation (12)"
-27,"W.H. International, Inc (25) ; W H Industries (2)"
+98,"LPI, Inc. (65) ; LDPI, Inc. (20) ; Psi Industries Inc (4) ; Upi International Inc (3) ; P.I., Inc. (2) ; Lp International, Inc. (2) ; Lsp Industries, Inc. (1) ; Pai Industries, Inc. (1)"
+87,"Andes Global Trading, LLC (84) ; Cade Global LLC (3)"
+39,"Pace Products International, Inc. (20) ; Pace Incorporated (10) ; Pce International Inc (9)"
+38,"Retech Systems Llc (24) ; Reftec International Systems, LLC (14)"
+37,"Broco, Inc. (36) ; Bronco Manufacturing Inc (1)"
+33,"Rjm Manufacturing, Inc. (10) ; M.D. Manufacturing, Inc. (8) ; Rm International, Inc. (4) ; M International, Inc. (3) ; Ram Industries Inc. (3) ; Rmo, Inc. (3) ; Trm Usa, Inc. (1) ; Jrm, Inc. (1)"
+33,"Ritec, Inc. (21) ; Puretec International, Inc. (6) ; Ricetec, Inc. (5) ; Puritec Usa Inc (1)"
+32,"R & M International Sales Corporation (25) ; R & M International Sales Corp, Inc. (7)"
+29,Enercon Industries Corporation (15) ; Enecon Corporation (14)
+28,"Systems Inc (9) ; Aerospace Products International, Inc. (6) ; International Trading Group, Inc. (4) ; Manufacturing Services, Inc. (3) ; Systems Technology Inc (3) ; International Services, Inc (2) ; Foods U.s.a., Inc. (1)"
+28,"One World, Inc (24) ; New World Group, Inc. (4)"
 27,Omni Industries LLC (23) ; Omni International LLC (4)
 27,"Cooley, Incorporated (25) ; Cooley Industries, Inc. (2)"
 26,"Western Forms, Inc. (17) ; Western Forms International, Inc. (9)"
-26,"Strong Industries, Inc. (17) ; Strong Company, Inc., The (9)"
-25,Terex Corporation (24) ; Terex Usa (1)
-23,"Omega Industries LLC (16) ; Omega Technologies, Inc. (5) ; Omega Products, Inc. (2)"
+26,"Block Engineering, LLC (14) ; Blockwise Engineering Llc (12)"
+25,"Protec, Inc. (21) ; Prolitec Inc. (4)"
+24,"Webster Industries Inc (14) ; Weber Industries Inc (5) ; Western Technologies, Inc. (5)"
+24,"ESL Power Systems, Inc. (21) ; Ets Power Group, Inc. (3)"
+23,North American Trade Corporation (12) ; North American Trade Corporati (11)
+23,"Gruber Systems, Inc. (14) ; Gerber (california), Inc. (8) ; Gerber Technology, Inc. (1)"
 23,"Global Plastics, Lp (16) ; Global Plastics, LLC (7)"
-23,"Atlas Trading International LLC (18) ; Atlas Technologies, Inc. (5)"
 22,"Westex Group, Inc. (19) ; Westex, Inc. (3)"
-22,"Ranpak Corporation (19) ; Tranpak, Inc. (3)"
+22,"Stellar Industries, Inc. (21) ; Sellari Enterprises, Inc. (1)"
+22,"Novak Technologies LLC (12) ; Nova Foods, LLC (7) ; Nova Aerospace Llc (3)"
+22,"Medical Illumination International, Inc. (21) ; Medical Illumination International (1)"
 22,"Great Plains Manufacturing, Incorporated (21) ; Great Plains Industries, Inc. (1)"
+22,Globex International Inc (19) ; Glotex Inc (3)
 21,Worldwide Supply Llc (20) ; Worldwide Supply Sa Llc (1)
-21,"U.S. International Trading Corporation (11) ; U. S. Group, Inc. (6) ; U.s. International Foods, Llc (4)"
-21,"General Electric Transportation Parts, Llc (20) ; General Electric Transportation (1)"
+21,Sharco International Corporation (15) ; Harsco Corporation (6)
+21,"Dascor, Inc. (10) ; Davisco Foods International, Inc. (6) ; Dasco Incorporated (5)"
 21,"Ashburn International, Inc. (15) ; Ashburn Industries Inc. (6)"
-20,"Ruelco, Inc. (19) ; Relco Llc (1)"
-20,"Charta Group, Inc. (18) ; Chart Inc. (2)"
-20,"Calnetix Technologies, Llc (16) ; Calnetix, Inc (4)"
+21,Apex Engineering Products Corporation (20) ; Az Engineering Corp (1)
+20,"Powell Fabrication & Manufacturing, LLC (11) ; Powell Fabrication & Manufacturing Inc (9)"
+20,Elevator Safety Co Inc (13) ; The Elevator Safety Company (7)
+20,"Diversified Aero Services, Inc. (18) ; Bear Diversified Inc. (1) ; Diversified Aero Services, LLC. (1)"
+20,"Decoart, Inc. (19) ; Decarta Inc. (1)"
+20,Crossfield Products Corp. International (14) ; Crossfield Products Corp. (6)
 20,"Calaway Trading Inc (18) ; Calway Foods, Inc (2)"
-19,"Western Services Corporation (14) ; Western Technologies, Inc. (5)"
-19,"Western Gage Corporation (17) ; Western Ag Enterprises, Inc (2)"
-19,"Profile Products LLC (17) ; Profile Industries, Inc. (2)"
+20,"Ar-tech International, Inc. (17) ; Tec-Air Inc (3)"
+19,"Superior Manufacturing Group, Inc (12) ; Superior Industries, Inc. (7)"
+19,Omega Industries LLC (16) ; Mega Industries LLC (3)
 19,"Northern Air Systems, Inc. (18) ; Northern Air, Inc. (1)"
-19,"Compass International Company, Inc. (14) ; Compass Technology Group, LLC (3) ; Compas International Company Inc (2)"
+19,"Innova Technologies Inc. (15) ; Pinova Inc (3) ; Innovari, Inc. (1)"
+19,"First Class Air Support, Inc. (12) ; First Class Air Support, LLC (7)"
 19,"Clp Group, Llc (16) ; CLP Group, International LLC (3)"
-18,"Tioga Hardwoods, Inc. (17) ; Tioga Hardwoods Manufacturing, Llc (1)"
+19,"C/K International, LLC (18) ; Cgk Industries, L.L.C. (1)"
+19,Brooks Equipment Company LLC (10) ; Brooks Equipment Company Inc (9)
+19,"A B C Industries, Inc. (14) ; A.B.C. International, Inc. (3) ; Abec Inc (2)"
 18,"Thompson International, Inc. (12) ; Thompson Industries, Inc. (6)"
+18,"Special Nutrients, Inc (14) ; Special Nutrients, LLC (4)"
 18,"Ridley, Inc. (11) ; Ridley USA Inc. (7)"
-18,H. Sattler Plastics Company (15) ; Sattler Plastics Company (3)
-18,"Gridsmart Technologies, Inc. (10) ; Smart Grid Products LLC (8)"
+18,"H.J. Baker & Bro., LLC (10) ; H.j. Baker & Bro., Inc. (8)"
 18,"Fiberlok Technologies, Inc. (11) ; Fiberlok, Inc. (7)"
-17,"TC Communications, Inc. (16) ; International Communications Corporation (1)"
+18,"BTE Technologies, LLC (10) ; Bex International LLC (7) ; Be, Llc (1)"
+18,"Aviation, Power & Marine, LLC. (13) ; Aviation, Power & Marine, Inc. (5)"
+18,"American Plastic Toys, Inc. (14) ; American Plastics Technologies Inc. (4)"
+17,"Sabia, Incorporated (14) ; Saba, Inc. (3)"
 17,"Probe Technology Services, Inc. (15) ; Probe Holdings, Inc. (2)"
-17,"Maxxess Systems, Inc. (16) ; Maxxes Systems, Inc (1)"
-17,"Innova Technologies Inc. (15) ; Innovae Group, Llc (2)"
-17,Haltec Corporation (10) ; Alltec Corporation (6) ; Altec Inc (1)
-17,"A B C Industries, Inc. (14) ; A.B.C. International, Inc. (3)"
-16,"Vogue International Llc (9) ; Vogue Enterprises, Inc. (7)"
-16,"Reagan Power & Compression, Inc. (12) ; Regent Power & Compression, Llc (4)"
-16,"Pulp & Paper, Llc (14) ; U.s. Pulp & Paper (2)"
-16,"Paneltech International, LLC (10) ; Paneltech Products, Inc. (6)"
-16,"General Technologies, Inc. (12) ; General Trading Co., Inc. (4)"
+17,L & J Engineering Inc. (14) ; Mjc Engineering And Technology Inc. (3)
+17,"House Of Cheatham LLC (11) ; House Of Cheatham, Inc. (6)"
+17,"American Botanicals (11) ; American Botanicals, LLC (6)"
+17,A C C I Inc (16) ; ACI Inc. (1)
+16,"Vector Usa, Inc. (9) ; Vectra International Inc. (7)"
+16,"Mallard Creek Polymers, Inc. (13) ; Mallard Creek Polymers, LLC (3)"
+16,"Frontier Spinning Mills, Inc. (14) ; Frontier Spinning Mills (2)"
+16,"Cst Industries, Inc. (14) ; Cast Industries Inc (2)"
+16,"Confluence Outdoor, Llc (11) ; Confluence Outdoor, Inc. (5)"
 16,Commercial Aviation (10) ; Commercial Aviation International Llc (6)
 16,"Chooljian Brothers Packing Co, Inc. (13) ; Chooljian Bros. Packing Co., Inc. (3)"
+16,"Chapin International, Inc. (10) ; Chapin Manufacturing Inc. (5) ; Champion Manufacturing Inc. (1)"
+16,"C.H.I. Overhead Doors, LLC (12) ; C.h.i. Overhead Doors, Inc. (4)"
+15,"Tensor Group, Inc. (11) ; Tescor, Inc. (2) ; Telsco Industries, Inc. (2)"
+15,"Skyline Displays, LLC (8) ; Skyline Displays, Inc. (7)"
 15,"Rutland Plastics, Inc. (8) ; Rutland Plastic Technologies Inc. (7)"
-15,"International Export Sales L.l.c. (13) ; Eximport International Sales, Inc. (2)"
-15,"H2O, LLC (12) ; H2o International, Inc. (3)"
-15,"Dascor, Inc. (10) ; Dasco Incorporated (5)"
-15,Commercial Lynks Inc. (10) ; Commerical Lynks Inc. (5)
-15,"Chapin International, Inc. (10) ; Chapin Manufacturing Inc. (5)"
+15,Overseas Supply Agency Inc (12) ; Overseas Supply Agency (3)
+15,"Hpi, Llc (12) ; Hi Foods, Llc (3)"
+15,"Coastal Construction Products, Inc. (9) ; Coastal Construction Products LLC (6)"
 14,"Williams Sound, Llc (11) ; Williams Sound Holdings II, LLC (3)"
-14,"Vector Usa, Inc. (9) ; Vector Technologies, Ltd (5)"
-14,"Mountain Corporation, The (13) ; Mountain Foods, Inc. (1)"
-14,Martco L.L.C (12) ; Marco Group International Inc. (1) ; Marco Technology Corporation (1)
-14,"American Changer Corp. (12) ; American Exchanger Services, Inc. (2)"
-14,"Agrinova Co. (12) ; Agrinova Foods, Llc (2)"
-14,Agri International LLC (11) ; Agri Trading Corp (3)
-13,Wenger Corporation (10) ; Wenger Manufacturing Inc. (3)
+14,"Paragon Industries, Inc (10) ; Paragon Enterprise's, Inc. (2) ; Panagon Systems, Inc. (2)"
+14,Maresco International Corp (13) ; Marco Technology Corporation (1)
+14,"Mango Enterprises, LLC (12) ; Mago International, Llc (2)"
+14,Ecore International Inc (9) ; Core Systems Incorporated (5)
+14,"Charta Group, Inc. (12) ; Chart Inc. (2)"
+14,"Card Usa, Inc. (7) ; C.a.r. Products, Inc. (5) ; Care Systems, Inc. (2)"
+14,Auburn Leather Company (12) ; Auburn Leather Comp (2)
+14,"American General Supplies (11) ; American General Supplies, Inc. (3)"
+14,"ASI Technologies, Inc (13) ; Atsi Holdings Inc. (1)"
+13,"Texon, Inc. (12) ; Textron Inc. (1)"
+13,"Superior Holdings, Llc (9) ; Superior Manufacturing Llc (4)"
 13,"Superb Industries, Inc. (9) ; Super Foods Incorporated (4)"
-13,"Premier Trading, Llc (9) ; Premier International, Inc. (3) ; Premiere, Inc (1)"
-13,"Orion Industries Incorporated (6) ; Orion International, Llc (5) ; Orion Group International Inc. (2)"
-13,"North American Manufacturing Enterprises, Inc. (6) ; North American Trading Group Inc. (5) ; North American Trading Corporation (2)"
+13,"Multicom, Inc. (9) ; Multicam, Inc. (4)"
+13,"Master Products Corporation (9) ; Master Products Company,The (4)"
 13,"Excel Products, Inc. (12) ; Excel Industries, Inc. (1)"
-13,Chemex Inc (7) ; Chemtex International Inc (6)
-12,"Paragon Industries, Inc (10) ; Paragon Enterprise's, Inc. (2)"
+13,Downhole & Design International Corporation (11) ; Downhole Design International Corp (2)
+13,"Certified Slings, Inc (7) ; Certified Slings, LLC (6)"
+13,"Ampac Usa, Inc (12) ; Amac Enterprises, Inc. (1)"
+13,"Aerotec International, Inc. (9) ; Agrotech Inc (2) ; Aerotech Holdings, Inc. (1) ; Aerotech, Inc (1)"
+12,"Xcoal Energy & Resources (8) ; Xcoal Energy & Resources, Llc (4)"
+12,Tekra Corporation (8) ; Terra Foods Trading Corp. (4)
 12,"Mogas International, Inc. (9) ; Mogas Industries Inc (3)"
+12,"Larson Irrigation, Inc. (11) ; Laredo Irrigation, Inc. (1)"
+12,"Imaging Specialists Group Llc (7) ; Imaging Specialists Group, The (5)"
+12,"Hill Electric Supply Co., Inc. (7) ; Hill Electric Supply Co (5)"
+12,"H. Q. J. Plumbing Supplies, Inc. (10) ; H. Q. J. Plumbing Supplies, LLC (2)"
 12,"Grace Management Group, Llc (11) ; Grace Management Services, Inc. (1)"
 12,"Filtration Technologies, Llc (9) ; Filtration Technology Systems, Llc (3)"
 12,"Eagle Technology Inc. (9) ; EAgile, Inc. (3)"
+12,Diversatek Healthcare Inc (6) ; Diversatek Healthcare (6)
+12,"Custom Agronomics, Inc. (9) ; Custom Agronomics LLC (3)"
 12,"Boeing Satellite Systems International, Inc. (8) ; Boeing Satellite Systems, Inc. (4)"
-12,"A.f.c. Industries, Inc. (9) ; AFC Trading Corp (3)"
-11,Xpel Technologies Corp. (6) ; Xpel Inc. (5)
 11,"Stewart Industries, Inc. (8) ; Stewart Systems, Inc. (3)"
-11,"S B S Corporation (10) ; Sbs International, Inc (1)"
-11,Mathews Company (9) ; Matthews International Corporation (2)
-11,Cmp Industries Llc (10) ; C M P Corporation (1)
-11,Cbi Americas Limited (10) ; Jcb Americas (1)
+11,"Pacific Commerce Inc. (7) ; Pacific Commerce Company, Inc. (4)"
+11,"North American Manufacturing Enterprises, Inc. (6) ; North American Trading Group Inc. (5)"
+11,"Banner Aerospace, Inc. (9) ; Braner Usa, Inc. (2)"
 11,"Astec Industries, Inc. (10) ; Astec, Inc. (1)"
-11,"Aries Industries, Inc. (10) ; Ariens Company (1)"
 11,Akrion Systems Llc (10) ; Akrion Llc (1)
-11,"Aerotec International, Inc. (9) ; Aerotech, Inc (1) ; Aerotech Holdings, Inc. (1)"
+10,U.s. Export Direct L.l.c. (6) ; U.S. Export Direct Inc. (4)
 10,"Technical Air Systems, Inc. (7) ; Air Technical Industries, Inc. (3)"
-10,System Solding Usa Ltd (6) ; System Solding (Usa) Inc. (4)
+10,"Tamu, Inc. (7) ; Tam Industries Inc. (3)"
 10,"Swarco Industries, Inc. (9) ; Warco Products Inc. (1)"
-10,"Steelsource International, Inc (7) ; Steelsource, Llc (3)"
+10,Stewart & Stevenson (5) ; Stewart & Stevenson Llc (5)
 10,Solar Turbines Incorporated (7) ; Solar Turbines International Company (3)
 10,"Shape Dynamics, Inc (7) ; Shape Dynamics International Inc (3)"
-10,"Prime International, Llc (6) ; Prime Enterprises, Inc. (2) ; Prime Technology LLC (2)"
+10,"Sensible Foods Llc (9) ; Scentsible, LLC (1)"
+10,"Redefine Nutrition, Inc. (7) ; Redefine Nutrition (3)"
 10,"Precision Industries, Inc. (8) ; Precision, Inc. (1) ; Precision Technology, Inc. (1)"
-10,"Nova Foods, LLC (7) ; NOVA AEROSPACE LLC (3)"
+10,"Performance Enhancing Supplements (7) ; Performance Enhancing Supplements, LLC (3)"
+10,"Membrane Technology & Research (5) ; Membrane Technology & Research, Inc. (5)"
 10,"Headworks Inc. (8) ; Headworks International, Inc. (2)"
-10,"Harter Industries, Inc. (8) ; Charter Trading Corporation (2)"
 10,"Global Commodities Group, Llc (5) ; Global Commodities Trading Group, Inc. (5)"
+10,"Ft Worldwide, Llc (8) ; Atg Worldwide Llc (2)"
+10,"Filtco, Inc. (9) ; Filcon, Inc (1)"
+10,"Concept II Cosmetics, LLC (6) ; Concept Ii Cosmetics, Inc. (4)"
+10,Chemtex International Inc (6) ; Chemex Inc (4)
 10,"C.I.T.C. U S A, Inc. (9) ; CITC Group Inc (1)"
+10,"C W Products International, Inc. (9) ; CAW Industries, Inc. (1)"
 10,"American Tube Products, Inc. (5) ; Tube America, Inc. (5)"
+10,3D International LLC (6) ; 3-d International Llc (4)
 9,"Usa Scientific, Inc. (7) ; Scientific Industries, Inc. (2)"
-9,"Romex, Llc (8) ; Promex Industries, Inc. (1)"
-9,"Performance Aerospace, Inc (6) ; PERFORMANCE MANUFACTURING LLC (3)"
-9,Information Systems Labs (6) ; LAB Information Technology Inc (3)
-9,"Gerber (california), Inc. (8) ; Gerber Technology, Inc. (1)"
-9,Franklin Corporation (7) ; Franklin Manufacturing Inc. (2)
+9,"The Gorilla Glue Company LLC (6) ; Gorilla Glue, LLC (3)"
+9,"Saltex Group, Corp., The (6) ; Santex Corporation (3)"
+9,Princeton Tectonics Inc (7) ; Princeton Tectonics (2)
+9,"Nd Electronics, Inc. (5) ; Sun Electronics, Inc. (2) ; Sun Electronics International, Inc. (2)"
+9,"Mcri, Inc. (7) ; Mcr Group, Inc. (2)"
+9,Independent Electric Supply Corp. (8) ; Independent Electric Supply (1)
 9,"Colwell Industries, Inc. (8) ; Colwell, Inc. (1)"
-9,"Caldwell Group, Inc. (5) ; Caldwell Manufacturing Company, The (4)"
-8,"Terra Exports USA, Inc. (7) ; Terra Exports Llc (1)"
+9,"Biolog, Inc. (8) ; Biolok International Inc. (1)"
+9,"Belton Industries, Inc. (8) ; Betson Enterprises Inc. (1)"
+9,Arco International Trading Corp. (6) ; Arc International Corp. (3)
+9,"Alliance Winding Equipment, Inc. (6) ; Alliance Winding Equipment (3)"
+8,"Sb International Inc (6) ; Sbs International, Inc (1) ; S B E, Inc. (1)"
 8,"SNRA Commodities, INC (5) ; Sun Commodities, Inc. (3)"
-8,"Resintech, Inc. (6) ; Resintech International, Llc (2)"
-8,"Meg Company Inc. (5) ; Meg Technologies, Inc. (3)"
-8,Intraco Corporation (5) ; International Intranco Inc. (3)
+8,"Ross International, Inc. (6) ; O.s.s. Trading Inc. (2)"
+8,"Qbex Electronics Corporation (7) ; Qbex Electronics Corporation, Inc. (1)"
+8,"Prime International, Llc (6) ; Prime Technology LLC (2)"
+8,"Phoenix Services Llc (4) ; Phoenix Products, LLC (3) ; Phoenix Services Group, Llc (1)"
+8,Orion Industries Incorporated (6) ; Orion Group International Inc. (2)
+8,"Motorsports Fuel & Equipment, Inc. (7) ; Motorsports Fuel And Equipment (1)"
+8,"Mgi Electronics, Llc (5) ; Mitas Electronics, Llc (3)"
+8,"Loroco Industries, Inc. (7) ; Orozco International Inc (1)"
+8,Lamex Foods Inc. (6) ; Talamex Foods Inc (2)
 8,Intermetro Industries Corp (7) ; Intermetra Corporation (1)
+8,"Igc Technologies, Llc (4) ; Ic Products Llc (4)"
+8,"Halliburton Energy Services, Inc. (7) ; Halliburton Energy Services (1)"
 8,"Greenparts International, Inc. (6) ; Greenparts Inc (2)"
+8,"Fluoron Inc. (6) ; Fluor Enterprises, Inc. (2)"
+8,Exportec Llc (6) ; Export Services Llc (1) ; International Export Group LLC (1)
 8,"Easy Automation Inc (7) ; Easom Automation Systems, Inc. (1)"
-8,"Card Usa, Inc. (7) ; Card Technology Corporation (1)"
-7,"Wilkinson Manufacturing Company (6) ; J. Wilkinson, Inc. (1)"
-7,"W.L. Plastics Corporation (6) ; W. M. Plastics, Inc. (1)"
-7,"Temple International Group Llc (4) ; Temple, Inc. (3)"
-7,"Sorrento Networks, Inc. (4) ; Sorrento Networks I, Inc. (3)"
-7,"Npower Corp (4) ; Power Technology, Inc. (3)"
-7,"Merichem Company (3) ; Merichem Technologies, LLC (3) ; Americhem, Inc. (1)"
-7,J & B International Sales Corp (4) ; H & J Sales (3)
-7,Harsco Corporation (6) ; Harmsco Inc (1)
-7,Harris Corporation (6) ; The Harris Products Group (1)
-7,Global Aerospace Technology Corporation (4) ; Global Systems Inc (2) ; Global Industries Inc (1)
-7,"General Electric International, Inc. (5) ; General Electric Company (2)"
-7,"Gds International Llc (6) ; Gds Group, Inc. (1)"
-7,"Buffalo International, Inc. (4) ; Buffalo Industries Llc (3)"
-7,"Avtron Holdings, Llc (5) ; Avtron Aerospace, Inc (2)"
-6,World Aerospace LLC (5) ; World Technology Corporation (1)
+8,"Cybastion Institute Of Technology, LLC (6) ; CYBASTION INSTITUTE OF TECHNOLOGY (2)"
+8,"C.U.E. Inc (6) ; Cues, Inc. (2)"
+8,"Avante International Technology, Inc. (5) ; Avantech, Inc. (3)"
+8,American Crane & Equipment Corporation (6) ; American Crane & Eqp Corp (2)
+7,"Starz, Inc. (4) ; Star Industries, Inc. (3)"
+7,"Omega Technologies, Inc. (5) ; Omega Products, Inc. (2)"
+7,"International Marine Industries, Inc. (6) ; Marion Manufacturing, Inc. (1)"
+7,"H2o, Inc. (4) ; H2o International, Inc. (3)"
+7,"Ames International, Inc. (4) ; Amsa International Inc. (2) ; Ams, Inc. (1)"
 6,"United Products International, Inc. (4) ; United Industries, Inc. (2)"
-6,"R&D Equipment Company, Inc. (4) ; J&D Equipment Corp. (2)"
-6,Outback Power Technologies Inc. (4) ; Outback Power Systems (2)
-6,"Lion Apparel, Inc. (3) ; Icon Apparel Group Llc (3)"
-6,"International Satellite Company Incorporated (5) ; Satellite Industries, Inc (1)"
-6,International Commodity Trading Inc. (5) ; UpCommodity LLC (1)
-6,"Education Technology Consultants International, Inc. (3) ; Educational Technology Consultants, Inc. (3)"
-6,"B&E Manufacturing Co., Inc. (3) ; E&b International Trading, Llc. (3)"
-5,"Watson Enterprises International, Inc. (4) ; WATSON INDUSTRIES, INC. (1)"
-5,Vb Cosmetics Inc. (3) ; YB Cosmetics LLC (2)
-5,Technosystems Llc (3) ; International Technisystems Inc. (2)
-5,"Navistar, Inc. (3) ; Navistar International Corp (2)"
-5,Kenco (4) ; Kenco International Inc (1)
-5,"Flow Systems, Inc (3) ; Flow International Corporation (2)"
+6,"International Construction Equipment Inc (4) ; International Construction Equipment, Llc (2)"
+6,"GVM Associates, Inc (5) ; GS Associates, Inc. (1)"
+6,"Energy Metals Inc (5) ; Tas Energy, Inc. (1)"
+6,"EnCom, Inc (5) ; Ecom Usa, Inc. (1)"
+6,"Educational Technology Consultants, Inc. (3) ; Education Technology Consultants International, Inc. (3)"
+6,Eagon Usa Corp. (4) ; Eaton Corporation (2)
+5,Water-Land Manufacturing & Supply LLC (4) ; Water-Land Manufacturing & Supply (1)
+5,"Tps, Llc (3) ; Ps International Llc (2)"
+5,"Monty's Plant Food Co., Inc. (4) ; Montys Plant Food Co (1)"
+5,"Miller Family Wine Company, LLC (3) ; Miller Family Wine Co (2)"
+5,"M&n International Group, Llc (3) ; M&M International, LLC (2)"
+5,Johnston Int'l Corporation (4) ; Johnston Int'L Corporation Dba (1)
+5,"Automotive International, Inc. (3) ; Us Automotive International Inc (2)"
+5,Agri-Industrial Plastics Company (4) ; G R Industrial Plastics Inc (1)
+5,"Advanced Sunflower (4) ; Advanced Sunflower, LLC (1)"
 5,"A R Recycling, LLC (3) ; Ars Recycling Systems Llc (2)"
-4,"Sun Electronics International, Inc. (2) ; Sun Electronics, Inc. (2)"
+4,"World Traders International, Inc. (3) ; Wood Traders International, Inc. (1)"
+4,"West Coast Steel & Processing, Llc (3) ; West Coast Steel & Processing (1)"
+4,"Watson Enterprises International, Inc. (3) ; WATSON INDUSTRIES, INC. (1)"
+4,"Telkonet, Inc. (3) ; International Telnet Inc (1)"
 4,"Sheldon Manufacturing, Inc. (3) ; Seldon Systems, Inc. (1)"
-4,"Sapphire Group LLC, The (3) ; Sapphire Technologies, Inc. (1)"
 4,"Rockland, Inc (3) ; Rockland Industries Inc (1)"
-4,"Lucky Foods, LLC (3) ; Lucky Trading Inc. (1)"
+4,R & W International Inc (2) ; R & T Technologies Inc (2)
+4,"Premier International, Inc. (3) ; Premiere, Inc (1)"
+4,"Polysat, Inc. (3) ; Polysty, Inc. (1)"
+4,Nupro Industries Corporation (2) ; Inpro Corporation (2)
+4,"Meditech International, Inc (3) ; Medtec, Inc. (1)"
 4,Life Industries Corporation (3) ; Life Technologies Corporation (1)
-4,"Kord Industrial, Inc. (3) ; Kysor Industrial Corporation (1)"
-4,"Kelly & Hayes Electrical Supply (2) ; Kelly & Hayes Electrical Supply Of L.I., Inc. (2)"
-4,"Kamiini, LLC (2) ; Kamini LLC (2)"
-4,"International Brand Services, Inc (3) ; Brandt Manufacturing, Llc (1)"
+4,La Mer Collections Llc (3) ; La Mer Collections (1)
+4,Intergrated Industrial Systems Inc. (2) ; Intergrated Industrial Systems (2)
+4,"Gradall Industries, Inc. (2) ; Gadal Enterprises Inc (2)"
+4,"Geneva Manufacturing Inc. (3) ; Genova Products, Inc. (1)"
+4,"Forms Manufacturers Equipment International,inc. (3) ; Equipment Manufacturers International, Inc. (1)"
 4,"Fiber Glass Industries, Inc. (3) ; Fiber Glass Systems Inc (1)"
-4,"Cosmetic Solutions Llc (3) ; Comet Solutions, Inc. (1)"
-4,"Concord Group Usa (3) ; Concord International, Inc (1)"
-4,"Cloeren Incorporated (3) ; Cloeren Industries, Llc (1)"
-4,Chemco Corp. (3) ; Hemco Corporation (1)
-4,"Alltech Communications, L.L.C. (3) ; Allot Communications, Inc. (1)"
+4,"Export Computer Exchange, Inc (3) ; Export Computer Exchange (1)"
+4,Emersys Inc (3) ; Enersys Inc (1)
+4,"E&b International Trading, Llc. (3) ; B&G Products Llc (1)"
+4,Diversified Imports Div Company Inc (3) ; Diversified Imports Div Co (1)
+4,"David H. Sutherland & Co., Inc. (3) ; David H. Sutherland & Co. (1)"
+4,"Csa Holdings, Inc. (3) ; Casa Systems, Inc. (1)"
+4,"Automated Solutions, Llc (2) ; Automated Solutions, Inc. (2)"
+4,"Arizona Electrical Apparatus (3) ; Arizona Electrical Apparatus, Inc. (1)"
+4,"Acme Cosmetic Components (3) ; Acme Cosmetic Components, LLC (1)"
 3,Vermeer Corporation (2) ; Vermeer Manufacturing Company (1)
-3,UFP Industries Inc. (2) ; UFP International (1)
-3,Texas Wireline Manufacturing Llc (2) ; Texas Wireline (1)
+3,"Solaris Technologies, Inc. (2) ; Polaris Industries Inc (1)"
+3,"Sencorp Systems Inc. (2) ; Sencore, Inc. (1)"
 3,"SAS - Steel Alloys & Services - Texas, LLC (2) ; SAS STEEL ALLOYS SERVICES TEXAS LLC (1)"
-3,"Rushmore Enterprises, Inc (2) ; Rushmore Trading, Llc (1)"
 3,"Redwood Group, LLC, The (2) ; Redwood Trading Group Llc (1)"
-3,New Page Corporation (2) ; Newpage Group Inc. (1)
+3,Nick's International Commercial Kitchen Inc (2) ; Nick's International Commercial Kitchen (1)
 3,"Jealco International, Inc. (West) (2) ; Jalco, Inc. (1)"
-3,"ICC Chemical Corporation (2) ; Kcc Chemical, Inc. (1)"
-3,"G A R Company, The (2) ; Gar Products (1)"
+3,"GDB International Inc (2) ; GB International, Inc. (1)"
+3,"CoverTec Products LLC (2) ; Cortec, LLC (1)"
+3,"Com-pac International, Inc. (2) ; Pack Manufacturing Co, Inc (1)"
 3,Columbia Technologies L.L.C. (2) ; Columbia Industries Llc (1)
-3,"Cold Jet Technologies (2) ; Cold Jet, Llc (1)"
-3,"C & C International Trading Company (2) ; C & C Group, Inc. (1)"
 3,"Beena Vision Systems, Inc. (2) ; Beena Vision Services, Inc. (1)"
+3,"BE Plastics, Inc. (2) ; Berry Plastics Usa Inc. (1)"
 3,"Americaribe Inc (2) ; Americarb, Inc. (1)"
-3,"AmeriGlobe, LLC (2) ; Ameriglobe Enterprises Corp. (1)"
-2,"Tarmac, Inc. (1) ; Tarmac International, Inc. (1)"
-2,"Sepcor, Inc. (1) ; Secor Limited (1)"
-2,"Reynolds Services, Inc. (1) ; Reynolds International, Inc. (1)"
+2,"Visicon Technologies, Inc. (1) ; Nvision, Inc. (1)"
+2,"Tarmac International, Inc. (1) ; Tarmac, Inc. (1)"
+2,"Shore International, Inc. (1) ; C-Shore International Inc (1)"
+2,"Sebewaing Tool & Engineering Company, Inc. (1) ; Sebewaing Tool And Engineering Company (1)"
+2,"Reynolds International, Inc. (1) ; Reynolds Services, Inc. (1)"
+2,"National Oilwell Varco (1) ; National Oilwell Varco, Inc. (1)"
+2,"National Beef Packing Company, L.L.C. (1) ; National Beef Packing Co. (1)"
 2,Microfluidics Corporation (1) ; MICROFLUIDICS INTERNATIONAL CORPORATION (1)
-2,Mexlink Corporation (1) ; Melink Corporation (1)
+2,"Machined Metals Manufacturing, Inc. (1) ; MACHINED METALS MFG GROUP, INC (1)"
 2,Louis Padnos Iron And Steel Metal Company (1) ; Louis Padnos Iron & Metal Co (1)
-2,International Export Group LLC (1) ; Export Services Llc (1)
+2,Global Industries Inc (1) ; Global Systems Inc (1)
 2,"Gavilon, Llc (1) ; Gavilon Group, Llc, The (1)"
-2,"Champion Manufacturing Inc. (1) ; Champion, Llc (1)"
-2,"Beta International, Inc. (1) ; Beta Trading International Llc (1)"
-2,"Amtech Systems Inc (1) ; Amtec, Llc (1)"
+2,"Encon, Inc. (1) ; Genicon, Inc (1)"
+2,"Cold Jet, Llc (1) ; Jet International Co., Llc (1)"
+2,Breden Incorporated (1) ; Briede International Inc. (1)
