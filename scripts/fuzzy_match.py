@@ -38,7 +38,6 @@ def norm(v):
     v = re.sub(r"^THE | THE$", "", v)
     for k, s in SUFFIXES.items():
         v = re.sub(rf"\b{k}\b", s, v)
-    v = re.sub(r"( (INC|NA|CORP|CO|LTD|LLC))+$", "", v)  # trailing legal suffixes
     return v
 
 
@@ -57,6 +56,23 @@ def std_suffix(v):
     v = re.sub(r"\bS\.\s?A\b\.?(?=\s*(?:$|[,(]))", "S.A.", v, flags=re.I)
     return re.sub(r"\b(llc|llp|lp|lllp|pllc|plc)\b", lambda m: m.group(1).upper(), v, flags=re.I)
 
+ACRO_SKIP = {"LLC", "LLP", "LP", "LLLP", "PLLC", "PLC", "INC", "CO", "LTD", "NA", "AND", "OF", "THE", "DBA",
+             "CORP", "BANK", "GROUP", "TRUST", "FUND", "CAPITAL"}
+
+
+def build_acronyms(values):
+    acr = set()
+    for v in values:
+        if v.isupper() or v.islower():
+            continue
+        acr |= set(re.findall(r"\b[A-Z]{2,5}\b", v)) - ACRO_SKIP
+    return acr
+
+
+def fix_acronyms(v, acr):
+    return re.sub(r"\b[A-Za-z]{2,5}\b",
+                  lambda m: m.group(0).upper() if m.group(0).upper() in acr else m.group(0), v)
+
 def find(p, i):
     while p[i] != i:
         p[i] = p[p[i]]
@@ -71,10 +87,13 @@ def clean_column(column, auto, review_cut):
         f"FROM bronze.raw_exim_fy26q3 "
         f"WHERE NULLIF(TRIM({column}), '') IS NOT NULL GROUP BY 1"), session.connection())
     session.close()
+
     df["key"] = df.raw_value.map(norm)
+    acr = build_acronyms(df.raw_value)
 
     # Step 1: exact merge on normalized key
-    df = df.sort_values("n", ascending=False)
+    df["mixed"] = ~df.raw_value.str.isupper()
+    df = df.sort_values(["mixed", "n"], ascending=False)
     g = df.groupby("key", sort=False).agg(canonical=("raw_value", "first"), n=("n", "sum")).reset_index()
 
     # Step 2: fuzzy merge on the distinctive part of each name
@@ -95,7 +114,8 @@ def clean_column(column, auto, review_cut):
 
     g["group"] = [find(parent, i) for i in range(len(g))]
     gn = g.groupby("group").n.sum()
-    canon = g.loc[g.groupby("group").n.idxmax()].set_index("group").canonical
+    g["mixed"] = ~g.canonical.str.isupper()
+    canon = g.sort_values(["mixed", "n"], ascending=False).groupby("group").first().canonical
 
     # Mapping table: raw -> canonical
     df = df.merge(g[["key", "group"]], on="key")
@@ -103,6 +123,7 @@ def clean_column(column, auto, review_cut):
     df["method"] = np.where(df.raw_value == df.canonical_value, "canonical",
                    np.where(df.key == df.canonical_value.map(norm), "exact_key", "fuzzy_auto"))
 
+    # Reviewed overrides first: their from_value matches the unstandardized canonical name
     ov_path = DATA_DIR / f"overrides_{column}.csv"
     n_over = 0
     if ov_path.exists():
@@ -113,9 +134,10 @@ def clean_column(column, auto, review_cut):
         df.loc[mask, "method"] = "reviewed"
         n_over = int(mask.sum())
 
-    df["canonical_value"] = df.canonical_value.map(std_suffix)
+    # Then standardize casing, acronyms and legal suffixes
+    df["canonical_value"] = df.canonical_value.map(lambda v: fix_acronyms(v, acr)).map(std_suffix)
     changed = (df.method == "canonical") & (df.raw_value != df.canonical_value)
-    df.loc[changed, "method"] = "suffix_std"
+    df.loc[changed, "method"] = "standardized"
     df[["raw_value", "canonical_value", "method"]].to_csv(DATA_DIR / f"map_{column}.csv", index=False)
 
     # Review queue: middle-band clusters, ranked by row count
