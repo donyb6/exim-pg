@@ -8,3 +8,4 @@ logging
 psycopg2-binary
 sqlalchemy
 rapidfuzz
+openpyxl
