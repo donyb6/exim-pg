@@ -1850,7 +1850,7 @@ One Source Wholesale Distributors,One Source Wholesale Distributors,canonical
 "Marian Heath Greeting Cards, Llc","Marian Heath Greeting Cards, LLC",suffix_std
 Amscoglobal Llc,Amscoglobal LLC,suffix_std
 "Halliburton Energy Services, Inc.","Halliburton Energy Services, Inc.",canonical
-"Avon Milk-rite U.s.a., Inc.","Avon Milk-rite U.s.a., Inc.",canonical
+"Avon Milk-rite U.s.a., Inc.","Avon Milk-rite U.S.A., Inc.",suffix_std
 "Professional Plastics, Inc.","Professional Plastics, Inc.",canonical
 "Imtec Acculine, Llc","Imtec Acculine, LLC",suffix_std
 "Seattle Safety, LLC","Seattle Safety, LLC",canonical
@@ -3565,7 +3565,7 @@ Commerical Lynks Inc.,Commerical Lynks Inc.,canonical
 Tradepro,Tradepro,canonical
 Sturdy Corporation,Sturdy Corporation,canonical
 America Chung Nam Holdings,America Chung Nam Holdings,canonical
-"Alaso U.s.a., Corp.","Alaso U.s.a., Corp.",canonical
+"Alaso U.s.a., Corp.","Alaso U.S.A., Corp.",suffix_std
 United Dairymen Of Arizona,United Dairymen Of Arizona,canonical
 Pw Power Systems Llc,Pw Power Systems LLC,suffix_std
 "Consolidated Engineering Company, Inc","Consolidated Engineering Company, Inc.",suffix_std
@@ -3780,7 +3780,7 @@ T&M Investments Of Miami Inc.,T&m Investments Of Miami Inc.,exact_key
 Northwestern Corporation,Northwestern Corporation,canonical
 Jarvis Corporation,Jarvis Corporation,canonical
 "Luff Research, Inc","Luff Research, Inc.",suffix_std
-Alaso USA Corp,"Alaso U.s.a., Corp.",exact_key
+Alaso USA Corp,"Alaso U.S.A., Corp.",exact_key
 "Sub-Technologies, Inc. /Dba/ Sub-Tech Usa","Sub-Technologies, Inc. /Dba/ Sub-Tech Usa",canonical
 Telstar Engineering Inc,Telstar Engineering Inc.,suffix_std
 "Stang Industries, Inc.","Stang Industries, Inc.",canonical
@@ -5930,7 +5930,7 @@ Ben Kaufman Sales Co Inc,"Ben Kaufman Sales Co., Inc.",exact_key
 "Anco-eaglin, Inc.","Anco-eaglin, Inc.",canonical
 Latrobe Foundry Machine & Supply Co,Latrobe Foundry Machine & Supply Co,canonical
 "Printing Technology, Inc","Printing Technology, Inc.",suffix_std
-Alaso U.S.A. Corp.,"Alaso U.s.a., Corp.",exact_key
+Alaso U.S.A. Corp.,"Alaso U.S.A., Corp.",exact_key
 "Anton-Argires, Inc.","Anton-Argires, Inc.",canonical
 Gainspan Corporation,Gainspan Corporation,canonical
 Ips Of Louisiana Corporation,IPS Of Louisiana Corporation,exact_key
@@ -6436,7 +6436,7 @@ An Phat International Inc.,An Phat International Inc.,canonical
 Kelly & Hayes Electrical Supply,Kelly & Hayes Electrical Supply,canonical
 "Whitehall Specialties, Inc.","Whitehall Specialties, Inc.",canonical
 Ysi Incorporated,Ysi Inc.,suffix_std
-"Zions Artemia, L.c.","Zions Artemia, L.c.",canonical
+"Zions Artemia, L.c.","Zions Artemia, L.C.",suffix_std
 "Bone Doctors' Bbq, Llc","Bone Doctors' Bbq, LLC",suffix_std
 "God, Family, Country, LLC","God, Family, Country, LLC",canonical
 "Perry Pacific Lumber, Llc","Perry Pacific Lumber, LLC",exact_key
@@ -6539,7 +6539,7 @@ Total Resources International Inc.,Total Resources International Inc.,canonical
 "Brassland International, Llc","Brassland International, LLC",suffix_std
 Vermeer Corporation,Vermeer Corporation,canonical
 Samy Holding Company,Samy Holding Company,canonical
-"Everglow Na, Inc.","Everglow Na, Inc.",canonical
+"Everglow Na, Inc.","Everglow N.A., Inc.",suffix_std
 "Otis McAllister, Inc.","Otis McAllister, Inc.",canonical
 "Mcr Group, Inc.","Mcr Group, Inc.",canonical
 T&B Enterprise Llc,T&B Enterprise LLC,suffix_std
@@ -7663,7 +7663,7 @@ Erecycling Corp.,Erecycling Corp.,canonical
 Parr Instrument Company,Parr Instrument Company,canonical
 Holland Pump Company,Holland Pump Company,canonical
 "Jogerlu Usa, Inc.","Jogerlu Usa, Inc.",canonical
-"Connexa, L.C","Connexa, L.C",canonical
+"Connexa, L.C","Connexa, L.C.",suffix_std
 "MM Gourmet, LLC","MM Gourmet, LLC",canonical
 "Crystal Kayak Company Llc, The","Crystal Kayak Company LLC, The",suffix_std
 Gold Coast Yachts Inc,Gold Coast Yachts Inc.,suffix_std
@@ -9085,7 +9085,7 @@ RWI Manufacturing Inc.,"Rwi Manufacturing, Inc.",exact_key
 "Omni Sulphur, Inc.","Omni Sulphur, Inc.",canonical
 Jack's Bean Company Llc,Jack's Bean Company LLC,suffix_std
 "Franklin Of Miami, Inc.","Franklin Of Miami, Inc.",canonical
-"IMG-NA, LLC","IMG-NA, LLC",canonical
+"IMG-NA, LLC","IMG-N.A., LLC",suffix_std
 Morrison Supply Company,Morrison Supply Company,canonical
 Vilter Manufacturing Llc,Vilter Manufacturing LLC,suffix_std
 "Total Building Needs, Inc.","Total Building Needs, Inc.",canonical
@@ -9269,7 +9269,7 @@ Bronco Manufacturing Inc,Bronco Manufacturing Inc.,suffix_std
 "Sencore, Inc.","Sencore, Inc.",canonical
 Nick's International Commercial Kitchen,Nick's International Commercial Kitchen Inc.,exact_key
 "Rob Company, The","Rob, Inc.",exact_key
-"Foods U.s.a., Inc.","Foods U.s.a., Inc.",canonical
+"Foods U.s.a., Inc.","Foods U.S.A., Inc.",suffix_std
 "Cedar Creek Lumber Of Texas, Inc.","Cedar Creek Lumber Of Texas, Inc.",canonical
 Spura Corp,Spura Corp,canonical
 "New Carbon Company, Llc","New Carbon Company, LLC",suffix_std
@@ -9452,7 +9452,7 @@ Bollag International Corporation,Bollag International Corporation,canonical
 Inloso Llc,Inloso LLC,suffix_std
 "Creative Beauty Group, Llc","Creative Beauty Group, LLC",exact_key
 Upwing Energy Inc,Upwing Energy Inc.,suffix_std
-"Mex-quip, U.s.a., Inc.","Mex-quip, U.s.a., Inc.",canonical
+"Mex-quip, U.s.a., Inc.","Mex-quip, U.S.A., Inc.",suffix_std
 "Joseph Walker And Company, Inc","Joseph Walker And Company, Inc.",suffix_std
 Basf Corporation,Basf Corporation,canonical
 West Coast Steel & Processing,"West Coast Steel & Processing, LLC",exact_key
@@ -10677,7 +10677,7 @@ New Century Picture Corp.,New Century Picture Corp.,canonical
 Master Chemical Corporation,Master Chemical Corporation,canonical
 "Grassland Dairy Products, Inc.","Grassland Dairy Products, Inc.",canonical
 Key Performance Petroleum Company,Key Performance Petroleum Company,canonical
-"Mex-quip, U.S.A., Inc.","Mex-quip, U.s.a., Inc.",exact_key
+"Mex-quip, U.S.A., Inc.","Mex-quip, U.S.A., Inc.",exact_key
 Biomassters Incorporated,Biomassters Inc.,suffix_std
 "Kenai River Seafoods, Inc","Kenai River Seafoods, Inc.",suffix_std
 "Vintage Wine Estates, Inc.","Vintage Wine Estates, Inc.",canonical
