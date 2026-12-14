@@ -44,8 +44,11 @@ def std_suffix(v):
     v = re.sub(r"\bL\.\s?L\.\s?C\b\.?", "LLC", v, flags=re.I)
     v = re.sub(r"\bL\.\s?L\.\s?P\b\.?", "LLP", v, flags=re.I)
     v = re.sub(r"\bL\.\s?P\b\.?", "LP", v, flags=re.I)
+    v = re.sub(r"\bL\.\s?C\b\.?", "L.C.", v, flags=re.I)
     v = re.sub(r"\bincorporated\b\.?", "Inc.", v, flags=re.I)
     v = re.sub(r"\binc\b\.?", "Inc.", v, flags=re.I)
+    v = re.sub(r"\bN\.?\s?A\b\.?(?=\s*(?:$|[,(]))", "N.A.", v, flags=re.I)
+    v = re.sub(r"\bS\.\s?A\b\.?(?=\s*(?:$|[,(]))", "S.A.", v, flags=re.I)
     return re.sub(r"\b(llc|llp|lp|lllp|pllc|plc)\b", lambda m: m.group(1).upper(), v, flags=re.I)
 
 def find(p, i):
