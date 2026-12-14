@@ -40,6 +40,11 @@ def norm(v):
     v = re.sub(r"( (INC|NA|CORP|CO|LTD|LLC))+$", "", v)  # trailing legal suffixes
     return v
 
+def std_suffix(v):
+    v = re.sub(r"\bL\.\s?L\.\s?C\b\.?", "LLC", v, flags=re.I)
+    v = re.sub(r"\bL\.\s?L\.\s?P\b\.?", "LLP", v, flags=re.I)
+    v = re.sub(r"\bL\.\s?P\b\.?", "LP", v, flags=re.I)
+    return re.sub(r"\b(llc|llp|lp|lllp|pllc|plc)\b", lambda m: m.group(1).upper(), v, flags=re.I)
 
 def find(p, i):
     while p[i] != i:
@@ -62,7 +67,6 @@ df = df.sort_values("n", ascending=False)
 g = df.groupby("key", sort=False).agg(canonical=("raw_value", "first"), n=("n", "sum")).reset_index()
 
 # Step 2: fuzzy merge on distinct keys
-# Step 2: fuzzy merge on the distinctive part of each name
 g["core"] = g.key.map(core)
 sim = process.cdist(g.core, g.core, scorer=fuzz.token_sort_ratio, workers=-1, score_cutoff=REVIEW)
 digits = [tuple(re.findall(r"\d+", k)) for k in g.key]
@@ -87,6 +91,7 @@ df = df.merge(g[["key", "group"]], on="key")
 df["canonical_value"] = df.group.map(canon)
 df["method"] = np.where(df.raw_value == df.canonical_value, "canonical",
                np.where(df.key == df.canonical_value.map(norm), "exact_key", "fuzzy_auto"))
+
 ov_path = DATA_DIR / f"overrides_{COLUMN}.csv"
 if ov_path.exists():
     ov = pd.read_csv(ov_path)
@@ -95,6 +100,11 @@ if ov_path.exists():
     df.loc[mask, "canonical_value"] = df.loc[mask, "canonical_value"].map(mapping)
     df.loc[mask, "method"] = "reviewed"
     print(f"overrides applied to {mask.sum()} raw values")
+
+df["canonical_value"] = df.canonical_value.map(std_suffix)
+changed = (df.method == "canonical") & (df.raw_value != df.canonical_value)
+df.loc[changed, "method"] = "suffix_std"
+
 df[["raw_value", "canonical_value", "method"]].to_csv(DATA_DIR / f"map_{COLUMN}.csv", index=False)
 
 # Review queue: middle-band clusters, ranked by row count
