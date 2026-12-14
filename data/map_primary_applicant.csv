@@ -4,23 +4,23 @@ Gbc International Bank,Gbc International Bank,canonical
 "Air Tractor, Inc.","Air Tractor, Inc.",canonical
 "Air Tractor Capital, LLC","Air Tractor Capital, LLC",canonical
 Concannon Corporation,Concannon Corporation,canonical
-"Pnc Bank, N.a.","Pnc Bank, N.a.",canonical
+"Pnc Bank, N.a.","Pnc Bank, N.A.",suffix_std
 Silicon Valley Bank,Silicon Valley Bank,canonical
 "Montachem International, Inc.","Montachem International, Inc.",canonical
 Comerica Bank,Comerica Bank,canonical
 Ups Capital Business Credit,Ups Capital Business Credit,canonical
 East West Bank,East West Bank,canonical
-PNC Bank N.A.,"Pnc Bank, N.a.",exact_key
+PNC Bank N.A.,"Pnc Bank, N.A.",exact_key
 Regions Bank,Regions Bank,canonical
 Plus International Bank,Plus International Bank,canonical
 Comerica Incorporated,Comerica Inc.,suffix_std
 Atrafin LLC,Atrafin LLC,canonical
-"PNC Bank, N.A.","Pnc Bank, N.a.",exact_key
-Wells Fargo Bank Minnesota Na,Wells Fargo Bank Minnesota Na,canonical
+"PNC Bank, N.A.","Pnc Bank, N.A.",exact_key
+Wells Fargo Bank Minnesota Na,Wells Fargo Bank Minnesota N.A.,suffix_std
 Silicon Valley Bancshares,Silicon Valley Bancshares,canonical
 "Bank Of America, National Association","Bank Of America, National Association",canonical
-"PNC BANK, NATIONAL ASSOCIATION","Pnc Bank, N.a.",exact_key
-"Pnc Bank, National Association","Pnc Bank, N.a.",exact_key
+"PNC BANK, NATIONAL ASSOCIATION","Pnc Bank, N.A.",exact_key
+"Pnc Bank, National Association","Pnc Bank, N.A.",exact_key
 "Eagle Paper International, Inc.","Eagle Paper International, Inc.",canonical
 Branch Banking And Trust Company,Branch Banking And Trust Company,canonical
 GBC International Bank,Gbc International Bank,exact_key
@@ -35,7 +35,7 @@ Wells Fargo Bank N.A.,"Wells Fargo Bank, N.A.",exact_key
 "Centre Merchant Finance, Inc.","Centre Merchant Finance, Inc.",canonical
 M&T Bank,M&T Bank,canonical
 1st United Bank,1st United Bank,canonical
-"Pnc Bank, N.A.","Pnc Bank, N.a.",exact_key
+"Pnc Bank, N.A.","Pnc Bank, N.A.",exact_key
 "Case Paper Co., Inc.","Case Paper Co., Inc.",canonical
 Huntington National Bank,Huntington National Bank,canonical
 "Aventure International Aviation Services, LLC","Aventure International Aviation Services, LLC",canonical
@@ -55,7 +55,7 @@ Deere Credit Inc.,Deere Credit Inc.,canonical
 "Hencorp Becstone, L.C.","Hencorp Becstone, L.C.",canonical
 Western Alliance Bank,Western Alliance Bank,canonical
 MORIDGE MANUFACTURING INC,MORIDGE MANUFACTURING Inc.,suffix_std
-PNC Bank National Association,"Pnc Bank, N.a.",exact_key
+PNC Bank National Association,"Pnc Bank, N.A.",exact_key
 Kelly Foods Corporation,Kelly Foods Corporation,canonical
 City National Bank,City National Bank,canonical
 "TD Bank, N.A.","TD Bank, N.A.",canonical
@@ -66,19 +66,19 @@ Manufacturers And Traders Trust Company,Manufacturers And Traders Trust Company,
 Northstar Trade Finance Inc.,Northstar Trade Finance Inc.,canonical
 "Zions Bancorporation, N.A.","Zions Bancorporation, N.A.",canonical
 Valley National Bank,Valley National Bank,canonical
-Pnc Bank N.A.,"Pnc Bank, N.a.",exact_key
-"Hencorp Becstone Capital, L.c.","Hencorp Becstone Capital, L.c.",canonical
+Pnc Bank N.A.,"Pnc Bank, N.A.",exact_key
+"Hencorp Becstone Capital, L.c.","Hencorp Becstone Capital, L.C.",suffix_std
 Bank Of The West,Bank Of The West,canonical
 Airfinance Leasing,Airfinance Leasing,canonical
 General Electric Capital Corporation,General Electric Capital Corporation,canonical
-"Hencorp Becstone Capital, L.C.","Hencorp Becstone Capital, L.c.",exact_key
+"Hencorp Becstone Capital, L.C.","Hencorp Becstone Capital, L.C.",exact_key
 "Tricon Dry Chemicals, LLC","Tricon Dry Chemicals, LLC",canonical
 "LPI, Inc.","LPI, Inc.",canonical
 Jpmorgan Chase Bank N.A.,"JPMorgan Chase Bank, N.A.",exact_key
 Midwest Hardwood Corporation,Midwest Hardwood Corporation,canonical
-"Intercam Banco, S.a., Institucion De Banca Multiple","Intercam Banco, S.a., Institucion De Banca Multiple",canonical
+"Intercam Banco, S.a., Institucion De Banca Multiple","Intercam Banco, S.A., Institucion De Banca Multiple",suffix_std
 Svb Financial Group,Svb Financial Group,canonical
-"PNC Bank, National Association","Pnc Bank, N.a.",exact_key
+"PNC Bank, National Association","Pnc Bank, N.A.",exact_key
 "Citibank, National Association","Citibank, N.A.",exact_key
 "Connell Company, The","Connell Company, The",canonical
 Private Export Funding Corporation,Private Export Funding Corporation,canonical
@@ -106,7 +106,7 @@ Truist Financial Corporation,Truist Financial Corporation,canonical
 "LOH Enterprises, LLC","LOH Enterprises, LLC",canonical
 "Kahn Industries, Inc.","Kahn Industries, Inc.",canonical
 Unionbancal Corporation,Unionbancal Corporation,canonical
-Td Banknorth Na,Td Banknorth Na,canonical
+Td Banknorth Na,Td Banknorth N.A.,suffix_std
 Umpqua Bank,Umpqua Bank,canonical
 "Banco De Sabadell, S.A.","Banco De Sabadell, S.A.",canonical
 "Robinson Lumber Company, Inc.","Robinson Lumber Company, Inc.",canonical
@@ -258,7 +258,7 @@ Marcdan Corporation,Marcdan Corporation,canonical
 "Stellar Industries, Inc.","Stellar Industries, Inc.",canonical
 R & B Cellars,R & B Cellars,canonical
 "Export Trade Of America, Inc.","Export Trade Of America, Inc.",canonical
-"Cadence Bank, N.a.","Cadence Bank, N.a.",canonical
+"Cadence Bank, N.a.","Cadence Bank, N.A.",suffix_std
 "Westar Seeds International, Inc.","Westar Seeds International, Inc.",canonical
 "Macdonald & Owen Veneer And Lumber Co., Inc.","Macdonald & Owen Veneer And Lumber Co., Inc.",canonical
 "Global Filtration, Inc.","Global Filtration, Inc.",canonical
@@ -358,7 +358,7 @@ Hye Precision Products LLC,Hye Precision Products LLC,canonical
 Raynor Mfg. Co.,Raynor Mfg. Co.,canonical
 "Reliable Industries, Inc. Of New Orleans","Reliable Industries, Inc. Of New Orleans",canonical
 AIRFINANCE LEASING LLC,Airfinance Leasing,exact_key
-Inter Banco S.A. Institucion de Banca Multiple,"Intercam Banco, S.a., Institucion De Banca Multiple",fuzzy_auto
+Inter Banco S.A. Institucion de Banca Multiple,"Intercam Banco, S.A., Institucion De Banca Multiple",fuzzy_auto
 Ocean Export Inc.,Ocean Export Inc.,canonical
 "United Agricultural Services Of America, Inc.","United Agricultural Services Of America, Inc.",canonical
 Allen Engineering Corporation,Allen Engineering Corporation,canonical
@@ -612,14 +612,14 @@ Labsphere,Labsphere,canonical
 "Pacific Ltd., Corp.","Pacific Ltd., Corp.",canonical
 "Asphalt Research Technology, Inc","Asphalt Research Technology, Inc.",suffix_std
 "Transtech Systems, Inc.","Transtech Systems, Inc.",canonical
-"Rbs Citizens, Na","Rbs Citizens, Na",canonical
+"Rbs Citizens, Na","Rbs Citizens, N.A.",suffix_std
 "Ferguson Enterprises, Inc.","Ferguson Enterprises, Inc.",canonical
 Kurt J. Lesker Company,Kurt J. Lesker Company,canonical
 "Lpi, Inc.","LPI, Inc.",exact_key
 Fireaway Inc.,Fireaway Inc.,canonical
 "Breathing Color, Inc.","Breathing Color, Inc.",canonical
 Overseas Supply Agency Inc,Overseas Supply Agency Inc.,suffix_std
-"Intercredit Bank, N.a.","Intercredit Bank, N.a.",canonical
+"Intercredit Bank, N.a.","Intercredit Bank, N.A.",suffix_std
 "Collection 2000 Cosmetics, Inc.","Collection 2000 Cosmetics, Inc.",canonical
 "Vinatoru Enterprises, Inc.","Vinatoru Enterprises, Inc.",canonical
 Virgin Australia International Airlines Pty Ltd,Virgin Australia International Airlines Pty Ltd,canonical
@@ -636,7 +636,7 @@ Arg Energie S.R.L.,Arg Energie S.R.L.,canonical
 Bioelectronics Corporation,Bioelectronics Corporation,canonical
 "Westech Seal, Ltd","Westech Seal, Ltd",canonical
 Modular Services Company,Modular Services Company,canonical
-"Intercam Banco, S.A., Institucion De Banca Multiple","Intercam Banco, S.a., Institucion De Banca Multiple",exact_key
+"Intercam Banco, S.A., Institucion De Banca Multiple","Intercam Banco, S.A., Institucion De Banca Multiple",exact_key
 "Crary Industries, Inc.","Crary Industries, Inc.",canonical
 Master Products Corporation,Master Products Corporation,canonical
 "Special Nutrients, Inc","Special Nutrients, Inc.",suffix_std
@@ -767,7 +767,7 @@ Super Market Promotions Inc,Super Market Promotions Inc.,suffix_std
 Wintrust Financial Corporation,Wintrust Financial Corporation,canonical
 "360 Labs, Inc.","360 Labs, Inc.",canonical
 Societe Generale S.A.,Societe Generale S.A.,canonical
-"Firstmerit Bank, N.a.","Firstmerit Bank, N.a.",canonical
+"Firstmerit Bank, N.a.","Firstmerit Bank, N.A.",suffix_std
 "Berryman Products, Inc.","Berryman Products, Inc.",canonical
 Global Technik Corporation,Global Technik Corporation,canonical
 Jeco Plastic Products LLC,Jeco Plastic Products LLC,canonical
@@ -936,7 +936,7 @@ BAILLIE LUMBER CO LP,BAILLIE LUMBER CO LP,canonical
 Worldwide Supply LLC,Worldwide Supply LLC,canonical
 "Gochang Solar Park, Co., Ltd.","Gochang Solar Park, Co., Ltd.",canonical
 "Willacoochee Industrial Fabrics, Inc.","Willacoochee Industrial Fabrics, Inc.",canonical
-"Rbs Citizens, N.A.","Rbs Citizens, Na",exact_key
+"Rbs Citizens, N.A.","Rbs Citizens, N.A.",exact_key
 Accu Labs Inc.,Accu Labs Inc.,canonical
 Sealstrip Corporation,Sealstrip Corporation,canonical
 Sensorlink Corporation,Sensorlink Corporation,canonical
@@ -1825,7 +1825,7 @@ CITY NATIONAL BANK,City National Bank,exact_key
 "Louroe Electronics, Inc.","Louroe Electronics, Inc.",canonical
 Adhesive Services Company,Adhesive Services Company,canonical
 Nutrex Research Inc.,Nutrex Research Inc.,canonical
-Wells Fargo Bank Texas Na,Wells Fargo Bank Texas Na,canonical
+Wells Fargo Bank Texas Na,Wells Fargo Bank Texas N.A.,suffix_std
 Pet Food International Llc,Pet Food International LLC,exact_key
 SBA Window Film Inc.,Sba Window Film Inc.,exact_key
 Standard Chartered Bank New York Branch,Standard Chartered Bank New York Branch,canonical
@@ -2097,7 +2097,7 @@ Amscoglobal Llc,Amscoglobal LLC,suffix_std
 "Tesco South, Inc.","Tesco South, Inc.",exact_key
 Fulton Bank,Fulton Bank,canonical
 Advanced Drainage Systems Inc,Advanced Drainage Systems Inc.,suffix_std
-"Cadence Bank, N.A.","Cadence Bank, N.a.",exact_key
+"Cadence Bank, N.A.","Cadence Bank, N.A.",exact_key
 SSCOR Inc,SSCOR Inc.,suffix_std
 "Foto Fantasy, Inc.","Foto Fantasy, Inc.",canonical
 "Peru Lng, S.R.L.","Peru Lng, S.R.L.",canonical
@@ -2606,7 +2606,7 @@ Amerisource Group LLC,Amerisource Group LLC,canonical
 Cirko Engineering International Llc,Cirko Engineering International LLC,suffix_std
 "Amatrol, Inc.","Amatrol, Inc.",canonical
 J D R Research & Development LLC,J D R Research & Development LLC,canonical
-Rbs Citizens N.A.,"Rbs Citizens, Na",exact_key
+Rbs Citizens N.A.,"Rbs Citizens, N.A.",exact_key
 International Commodity Trading Inc.,International Commodity Trading Inc.,canonical
 "J.R.D. Exports, Inc.","J.R.D. Exports, Inc.",canonical
 Elnora Farms Inc,Elnora Farms Inc.,suffix_std
@@ -3867,7 +3867,7 @@ Coneqtec Corp.,Coneqtec Corp.,canonical
 Avanti Corp.,Avanti Corp.,canonical
 "Latin American Polymers, Llc","Latin American Polymers, LLC",suffix_std
 JD Walker Trading LLC,JD Walker Trading LLC,canonical
-"Intercredit Bank, N.A.","Intercredit Bank, N.a.",exact_key
+"Intercredit Bank, N.A.","Intercredit Bank, N.A.",exact_key
 Telstar Engineering Inc,Telstar Engineering Inc.,suffix_std
 "M.D. Manufacturing, Inc.","M.D. Manufacturing, Inc.",canonical
 "Premier Trading Company, LLC","Premier Trading, LLC",exact_key
@@ -3936,7 +3936,7 @@ F & M Bank & Trust Company,F & M Bank & Trust Company,canonical
 "Pixalate, Inc.","Pixalate, Inc.",canonical
 "Bioclimatic Air Systems, Llc","Bioclimatic Air Systems, LLC",exact_key
 Ashburn Industries Inc.,Ashburn Industries Inc.,exact_key
-"Avon Milk-rite U.s.a., Inc.","Avon Milk-rite U.s.a., Inc.",canonical
+"Avon Milk-rite U.s.a., Inc.","Avon Milk-rite U.S.A., Inc.",suffix_std
 "Innovative Technology, Inc.","Innovative Technology, Inc.",canonical
 "Service Steel Warehouse Co., L.p.","Service Steel Warehouse Co., LP",exact_key
 "Staging Concepts, Inc.","Staging Concepts, Inc.",canonical
@@ -4716,7 +4716,7 @@ Compu Aire Inc.,Compu Aire Inc.,canonical
 "RiceTec, Inc.","RiceTec, Inc.",canonical
 Carolina First Bank,Carolina First Bank,canonical
 HORNER INTERNATIONAL CO,Horner International Company,exact_key
-Td Banknorth N.A.,Td Banknorth Na,exact_key
+Td Banknorth N.A.,Td Banknorth N.A.,exact_key
 "Hyspan Precision Products, Inc.","Hyspan Precision Products, Inc.",canonical
 Capital River Group LLC DBA Capital Feed,Capital River Group LLC Dba Capital Feed,exact_key
 Electrical & Electronic Supplies Inc,Electrical & Electronic Supplies Inc.,suffix_std
@@ -5483,7 +5483,7 @@ Health And Natural Beauty USA Corp.,Health And Natural Beauty USA Corp.,canonica
 "Savvy Merchant, LLC, The","Savvy Merchant LLC, The",exact_key
 "Paska, Inc. /DBA/ Tire Bargain Center","Paska, Inc. /DBA/ Tire Bargain Center",canonical
 "Aabaco Holdings, Ltd.","Aabaco Holdings, Ltd.",canonical
-"Banco Santander Mexico, S. A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico","Banco Santander Mexico, S. A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico",canonical
+"Banco Santander Mexico, S. A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico","Banco Santander Mexico, S.A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico",suffix_std
 "Central Valley Ag Exports, Inc.","Central Valley Ag Exports, Inc.",canonical
 "BACA International, Inc.","Baca International, Inc.",exact_key
 "Worthington Avia Parts, Inc","Worthington Avia Parts, Inc.",suffix_std
@@ -5877,7 +5877,7 @@ Cromer Company,Cromer Company,canonical
 "American Medical Link, Inc.","American Medical Link, Inc.",canonical
 "L & J. Diesel Service, Inc.","L & J. Diesel Service, Inc.",canonical
 "Pfm Manufacturing, Inc.","Pfm Manufacturing, Inc.",canonical
-"Zions Artemia, L.c.","Zions Artemia, L.c.",canonical
+"Zions Artemia, L.c.","Zions Artemia, L.C.",suffix_std
 "God, Family, Country, LLC","God, Family, Country, LLC",canonical
 "Perry Pacific Lumber, Llc","Perry Pacific Lumber, LLC",exact_key
 "Genmar Holdings, Inc.","Genmar Holdings, Inc.",canonical
@@ -7053,7 +7053,7 @@ TLC Millimeter Wave Products Services And Solutions Inc.,TLC Millimeter Wave Pro
 Wheaton Grain Inc,Wheaton Grain Inc.,exact_key
 "M & M Imports/Exports, Inc.","M & M Imports/Exports, Inc.",canonical
 Implant Sciences Corporation,Implant Sciences Corporation,canonical
-"Firstmerit Bank, N.A.","Firstmerit Bank, N.a.",exact_key
+"Firstmerit Bank, N.A.","Firstmerit Bank, N.A.",exact_key
 "Medfix International, Llc","Medfix International, LLC",suffix_std
 Ecotech LLC,ECOTECH LLC,exact_key
 "Alpha Rental Tools, Inc.","Alpha Rental Tools, Inc.",canonical
@@ -7211,9 +7211,9 @@ The R.J. Marshall Company,"R. J. Marshall Company, The",exact_key
 Parr Instrument Company,Parr Instrument Company,canonical
 BekkTech LLC,BekkTech LLC,canonical
 "Chem-free System, Inc.","Chem-free System, Inc.",canonical
-Firstmerit Bank,"Firstmerit Bank, N.a.",exact_key
+Firstmerit Bank,"Firstmerit Bank, N.A.",exact_key
 Prostuff LLC,Prostuff LLC,canonical
-"Connexa, L.C","Connexa, L.C",canonical
+"Connexa, L.C","Connexa, L.C.",suffix_std
 "MM Gourmet, LLC","MM Gourmet, LLC",canonical
 Export Trade of America Inc,"Export Trade Of America, Inc.",exact_key
 Arroyo Process Equipment Inc,Arroyo Process Equipment Inc.,suffix_std
@@ -7281,7 +7281,7 @@ Banco Atlantida Sa,Banco Atlantida Sa,canonical
 "Fisk Industries, Inc.","Fisk Industries, Inc.",canonical
 "Drilling Equipment Locator International And Supplies, LLC","Drilling Equipment Locator International And Supplies, LLC",canonical
 "Unisert Multi Wall Systems, Inc.","Unisert Multi Wall Systems, Inc.",canonical
-"Avon Milk-Rite U.S.A., Inc.","Avon Milk-rite U.s.a., Inc.",exact_key
+"Avon Milk-Rite U.S.A., Inc.","Avon Milk-rite U.S.A., Inc.",exact_key
 "TCI, LLC","TCI, LLC",canonical
 Alin Machining Co.,Alin Machining Co.,canonical
 Vnesheconombank Leasing Jsc,Vnesheconombank Leasing Jsc,canonical
@@ -7645,7 +7645,7 @@ MI Industries,MI Industries,canonical
 Ataco Steel Products Corp,Ataco Steel Products Corp,canonical
 Lejeune Commercial Holding Inc,Lejeune Commercial Holding Inc.,suffix_std
 "Northern Equipment Supply International, Llc","Northern Equipment Supply International, LLC",suffix_std
-"Caixa Geral De Depositos, S.a.","Caixa Geral De Depositos, S.a.",canonical
+"Caixa Geral De Depositos, S.a.","Caixa Geral De Depositos, S.A.",suffix_std
 "Automated Industrial Machinery, Inc.","Automated Industrial Machinery, Inc.",canonical
 Superior Partners LLC,Superior Partners LLC,canonical
 "Gastineau Log Homes, Inc","Gastineau Log Homes, Inc.",suffix_std
@@ -7832,7 +7832,7 @@ Lafrance Equipment Corp,LaFrance Equipment Corp,exact_key
 "Flexsteel USA, LLC","Flexsteel USA, LLC",canonical
 Amegy Bank,Amegy Bank National Association,exact_key
 "AST Sports Science, Inc.","Ast Sports Science, Inc.",exact_key
-"First Niagara Bank, N.a.","First Niagara Bank, N.a.",canonical
+"First Niagara Bank, N.a.","First Niagara Bank, N.A.",suffix_std
 "Mago International, Llc","Mago International, LLC",suffix_std
 "Centak Enterprises, Inc.","Centak Enterprises, Inc.",canonical
 Drench-mate,Drench-mate,canonical
@@ -8045,7 +8045,7 @@ Columbia Forest Products,Columbia Forest Products Inc.,exact_key
 Process Engineering Corporation,Process Engineering Corporation,canonical
 It-Straps-On Inc,It-straps-on Inc.,exact_key
 "Rise Global Products, Llc","Rise Global Products, LLC",suffix_std
-"Everglow Na, Inc.","Everglow Na, Inc.",canonical
+"Everglow Na, Inc.","Everglow N.A., Inc.",suffix_std
 "Coulee Region Hardwoods, Inc.","Coulee Region Hardwoods, Inc.",canonical
 "G.R. Wood, Inc. Dba American Timbex","G.R. Wood, Inc. dba American Timbex",exact_key
 Torg Corporation /dba/ Texas Type Company,Torg Corporation /dba/ Texas Type Company,canonical
@@ -8198,7 +8198,7 @@ Pelican Rope Works,Pelican Rope Works,canonical
 Hml Export/Import Usa Inc,Hml Export/Import Usa Inc.,suffix_std
 McCormick Piling & Lumber Co.,McCormick Piling & Lumber Co.,canonical
 Nexthermal Corp,Nexthermal Corporation,exact_key
-"Union Bank, N.a.","Union Bank, N.a.",canonical
+"Union Bank, N.a.","Union Bank, N.A.",suffix_std
 "Liquid Waste Technology, LLC","Liquid Waste Technology, LLC",canonical
 Flowers Timber Inc,Flowers Timber Inc.,suffix_std
 Gtx Technologies Llc,Gtx Technologies LLC,suffix_std
@@ -8456,7 +8456,7 @@ Brassland International Llc,"Brassland International, LLC",exact_key
 T And B Enterprise Llc,T And B Enterprise LLC,suffix_std
 International Telnet Inc,International Telnet Inc.,suffix_std
 Raag LLC,Raag LLC,exact_key
-"Caixa Geral De Depositos, S.A.","Caixa Geral De Depositos, S.a.",exact_key
+"Caixa Geral De Depositos, S.A.","Caixa Geral De Depositos, S.A.",exact_key
 "Blood Cell Storage, Inc.","Blood Cell Storage, Inc.",canonical
 Legs 4 Life LLC,"Legs 4 Life, LLC",exact_key
 "Fpl Food, Llc","Fpl Food, LLC",suffix_std
@@ -8598,7 +8598,7 @@ John Deere International Gmbh,John Deere International Gmbh,canonical
 "Globalmedia Group, LLC",GlobalMedia Group LLC,exact_key
 Spray Enclosure Technologies Inc.,"Spray Enclosure Technologies, Inc.",exact_key
 Amrapur Overseas Incorporated,Amrapur Overseas Inc.,suffix_std
-Wachovia Bank N.A,Wachovia Bank N.A,canonical
+Wachovia Bank N.A,Wachovia Bank N.A.,suffix_std
 Sunset Chemicals Llc,Sunset Chemicals LLC,exact_key
 "KD Sales, Inc.","KD Sales, Inc.",canonical
 "Fleet Street Remarketing, LLC","Fleet Street Remarketing, LLC",canonical
@@ -8746,7 +8746,7 @@ G & W Electric Company,G & W Electric Company,canonical
 Epic Equipment & Engineering Inc,Epic Equipment & Engineering Inc.,suffix_std
 "Kingston & Associates Marketing, LLC","Kingston & Associates Marketing, LLC",canonical
 Nick's International Commercial Kitchen,Nick's International Commercial Kitchen Inc.,exact_key
-"Foods U.s.a., Inc.","Foods U.s.a., Inc.",canonical
+"Foods U.s.a., Inc.","Foods U.S.A., Inc.",suffix_std
 "X Body Equipment, Inc.","X Body Equipment, Inc.",canonical
 Ameriglobe Enterprises Corp.,Ameriglobe Enterprises Corp.,canonical
 Chembio Diagnostic Systems Inc.,Chembio Diagnostic Systems Inc.,canonical
@@ -8772,10 +8772,10 @@ Pacific Steamex Cleaning Systems Inc. D/b/a Pacific Floorcare,Pacific Steamex Cl
 "Industrial Material & Equipment, Inc.","Industrial Material & Equipment, Inc.",canonical
 "ETS Power Group, Inc.","Ets Power Group, Inc.",exact_key
 Cedar Rapids Bank & Trust Company,Cedar Rapids Bank & Trust Company,canonical
-"Avon Milk-rite Usa, Inc","Avon Milk-rite U.s.a., Inc.",exact_key
+"Avon Milk-rite Usa, Inc","Avon Milk-rite U.S.A., Inc.",exact_key
 "Sumtech, Inc.","Sumtech, Inc.",canonical
 Precision Die Technologies Llc,Precision Die Technologies LLC,exact_key
-"RBS Citizens, N.A.","Rbs Citizens, Na",exact_key
+"RBS Citizens, N.A.","Rbs Citizens, N.A.",exact_key
 Insta-Lettering Machine Co Inc,Insta-Lettering Machine Co Inc.,suffix_std
 Eva Franco Llc,Eva Franco LLC,suffix_std
 Advanced Broadband Supply,Advanced Broadband Supply,canonical
@@ -9898,7 +9898,7 @@ Texas United Chemical Company LLC,Texas United Chemical Company LLC,canonical
 JAM Global Solutions LLC,JAM Global Solutions LLC,canonical
 "Kanzam International, Llc",Kanzam International LLC,exact_key
 "Process Efficiency Products of the Carolinas, Inc.","Process Efficiency Products of the Carolinas, Inc.",canonical
-"Union Bank, N.A.","Union Bank, N.a.",exact_key
+"Union Bank, N.A.","Union Bank, N.A.",exact_key
 Incoco Products Llc,Incoco Products LLC,exact_key
 Consumer Exports Group Inc,Consumer Exports Group Inc.,suffix_std
 Gehring L.P. Limited Partnership,Gehring LP Limited Partnership,suffix_std
@@ -10499,7 +10499,7 @@ Andes Global Trading LLC,"Andes Global Trading, LLC",exact_key
 ALFAPHARMA L.L.C.,ALFAPHARMA LLC,suffix_std
 Alpha Construction And Engineering Corporation,Alpha Construction And Engineering Corporation,canonical
 "TyloHelo, Inc.","Tylohelo, Inc.",exact_key
-Cadence Bank N.A.,"Cadence Bank, N.a.",exact_key
+Cadence Bank N.A.,"Cadence Bank, N.A.",exact_key
 D. O. Weaver And Company,D. O. Weaver and Company,exact_key
 "Lewis Chemical Company, The",The Lewis Chemical Company,exact_key
 "Sunshine Paper Company, LLC","Sunshine Paper Company, LLC",exact_key
