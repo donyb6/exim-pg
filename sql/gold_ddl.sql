@@ -7,14 +7,14 @@ CREATE TABLE gold.dim_date (
     calendar_month INTEGER NOT NULL,
     month_name TEXT NOT NULL,
     fiscal_year INTEGER NOT NULL,
-    fiscal_quarter INTEGER NOT NULL,
-)
+    fiscal_quarter INTEGER NOT NULL
+);
 
 CREATE TABLE gold.dim_country (
     country_key INTEGER PRIMARY KEY,
     country_name TEXT NOT NULL UNIQUE,
     echarts_name TEXT
-)
+);
 
 CREATE TABLE gold.dim_program (
     program_key INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
