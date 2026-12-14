@@ -36,7 +36,7 @@ SET policy_type_description = EXCLUDED.policy_type_description;
 INSERT INTO silver.exim_deals (
     unique_identifier, fiscal_year, deal_number, decision, decision_date, effective_date, expiration_date,
     is_brokered, is_deal_cancelled, country, program, policy_type, decision_authority, naics_sic_code,
-    product_description_raw, product_description, term,
+    product_description_raw, product_description, naics_match_status, term,
     primary_applicant_raw, primary_applicant, primary_lender_raw, primary_lender,
     primary_exporter_raw, primary_exporter, primary_exporter_city, primary_exporter_state_code,
     primary_exporter_state_name, primary_borrower_raw, primary_borrower,
@@ -65,6 +65,12 @@ SELECT
         WHEN b.pd_raw IS NOT NULL AND t.naics_title IS NOT NULL AND UPPER(LEFT(t.naics_title, LENGTH(b.pd_raw))) = UPPER(b.pd_raw)
         THEN t.naics_title
         ELSE b.pd_raw
+    END,
+    CASE
+        WHEN b.pd_raw IS NULL AND NULLIF(TRIM(b.primary_export_product_naics_sic_code), '') IS NULL THEN 'no_code'
+        WHEN t.naics_code IS NULL THEN 'not_found_in_naics_2022'
+        WHEN b.pd_raw IS NOT NULL AND UPPER(LEFT(t.naics_title, LENGTH(b.pd_raw))) <> UPPER(b.pd_raw) THEN 'description_mismatch'
+        ELSE 'matched'
     END,
     NULLIF(TRIM(b.term), ''),
     b.applicant_raw,
