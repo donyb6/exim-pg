@@ -6,19 +6,19 @@ Ex-Im Bank,Ex-Im Bank,canonical
 "Export-Import Bank Of The United States, The","Export-Import Bank Of The United States, The",canonical
 Regions Bank,Regions Bank,canonical
 "Bank Of America, National Association","Bank Of America, National Association",canonical
-"Pnc Bank, N.a.","Pnc Bank, N.a.",canonical
+"Pnc Bank, N.a.","Pnc Bank, N.A.",suffix_std
 "Air Tractor Capital, LLC","Air Tractor Capital, LLC",canonical
 GBC International Bank,Gbc International Bank,exact_key
 Silicon Valley Bank,Silicon Valley Bank,canonical
 "JPMorgan Chase Bank, N.A.","JPMorgan Chase Bank, N.A.",canonical
 "Drake Finance Group, Inc.","Drake Finance Group, Inc.",canonical
-PNC Bank N.A.,"Pnc Bank, N.a.",exact_key
+PNC Bank N.A.,"Pnc Bank, N.A.",exact_key
 East West Bank,East West Bank,canonical
 JPMORGAN CHASE BANK NA,"JPMorgan Chase Bank, N.A.",exact_key
-"PNC BANK, NATIONAL ASSOCIATION","Pnc Bank, N.a.",exact_key
+"PNC BANK, NATIONAL ASSOCIATION","Pnc Bank, N.A.",exact_key
 Private Export Funding Corporation,Private Export Funding Corporation,canonical
 Ups Capital Business Credit,Ups Capital Business Credit,canonical
-"PNC Bank, N.A.","Pnc Bank, N.a.",exact_key
+"PNC Bank, N.A.","Pnc Bank, N.A.",exact_key
 "TD Bank, N.A.","TD Bank, N.A.",canonical
 Plus International Bank,Plus International Bank,canonical
 "Citibank, N.A.","Citibank, N.A.",canonical
@@ -29,12 +29,12 @@ Espirito Santo Bank,Espirito Santo Bank,canonical
 Branch Banking And Trust Company,Branch Banking And Trust Company,canonical
 M&T Bank,M&T Bank,canonical
 Silicon Valley Bancshares,Silicon Valley Bancshares,canonical
-"Pnc Bank, National Association","Pnc Bank, N.a.",exact_key
+"Pnc Bank, National Association","Pnc Bank, N.A.",exact_key
 Amegy Bank National Association,Amegy Bank National Association,canonical
 Fifth Third Bancorp,Fifth Third Bancorp,canonical
 "Jpmorgan Chase Bank, National Association","JPMorgan Chase Bank, N.A.",exact_key
 "Banco Monex, S.A., Institucion de Banca Multiple, Monex Grupo Financiero","Banco Monex, S.A., Institucion de Banca Multiple, Monex Grupo Financiero",canonical
-"Pnc Bank, N.A.","Pnc Bank, N.a.",exact_key
+"Pnc Bank, N.A.","Pnc Bank, N.A.",exact_key
 "Citibank, National Association","Citibank, N.A.",exact_key
 1st United Bank,1st United Bank,canonical
 Western Alliance Bank,Western Alliance Bank,canonical
@@ -48,7 +48,7 @@ CFS International Capital Corporation,CFS International Capital Corporation,cano
 Cfs International Capital Corporation,CFS International Capital Corporation,exact_key
 Ocean Bank,Ocean Bank,canonical
 Bank Of America N.A.,"Bank Of America, National Association",exact_key
-PNC Bank National Association,"Pnc Bank, N.a.",exact_key
+PNC Bank National Association,"Pnc Bank, N.A.",exact_key
 UPS Capital Business Credit,Ups Capital Business Credit,exact_key
 Bank Of The West,Bank Of The West,canonical
 New Continent Finance Inc,"New Continent Finance, Inc.",exact_key
@@ -71,15 +71,15 @@ General Electric Capital Corporation,General Electric Capital Corporation,canoni
 First National Bank Of Pennsylvania,First National Bank Of Pennsylvania,canonical
 Bank of America NA,"Bank Of America, National Association",exact_key
 Apple Bank,Apple Bank,canonical
-"PNC Bank, National Association","Pnc Bank, N.a.",exact_key
+"PNC Bank, National Association","Pnc Bank, N.A.",exact_key
 Umpqua Bank,Umpqua Bank,canonical
 Northstar Trade Finance Inc.,Northstar Trade Finance Inc.,canonical
 Wells Fargo Capital Finance,Wells Fargo Capital Finance,canonical
-"Hencorp Becstone Capital, L.c.","Hencorp Becstone Capital, L.c.",canonical
+"Hencorp Becstone Capital, L.c.","Hencorp Becstone Capital, L.C.",suffix_std
 Sterling Bank (Inc),Sterling Bank (Inc.),suffix_std
 "ZB, National Association","ZB, National Association",canonical
 Sovereign Bank,Sovereign Bank,canonical
-"Hencorp Becstone Capital, L.C.","Hencorp Becstone Capital, L.c.",exact_key
+"Hencorp Becstone Capital, L.C.","Hencorp Becstone Capital, L.C.",exact_key
 Jpmorgan Chase Bank N.A.,"JPMorgan Chase Bank, N.A.",exact_key
 BNP Paribas,BNP Paribas,canonical
 Commerce Bank,Commerce Bank,canonical
@@ -87,10 +87,10 @@ Bnp Paribas,BNP Paribas,exact_key
 BankUnited Financial Corporation (Coral Gables),BankUnited Financial Corporation (Coral Gables),canonical
 "MB Financial Bank, N.A.","MB Financial Bank, N.A.",canonical
 Apple Bank For Savings,Apple Bank For Savings,canonical
-Pnc Bank N.A.,"Pnc Bank, N.a.",exact_key
+Pnc Bank N.A.,"Pnc Bank, N.A.",exact_key
 Svb Financial Group,Svb Financial Group,canonical
 "BB&T Corporation, The","BB&T Corporation, The",canonical
-"Intercam Banco, S.a., Institucion De Banca Multiple","Intercam Banco, S.a., Institucion De Banca Multiple",canonical
+"Intercam Banco, S.a., Institucion De Banca Multiple","Intercam Banco, S.A., Institucion De Banca Multiple",suffix_std
 "Keybank, N.A.","Keybank, N.A.",canonical
 Compass Bank,Compass Bank,canonical
 "Zions Bancorporation, National Association","Zions Bancorporation, N.A.",exact_key
@@ -115,7 +115,7 @@ Florida Export Finance Corporation,Florida Export Finance Corporation,canonical
 Crestmark Financial Corporation,Crestmark Financial Corporation,canonical
 "Suntrust Banks, Inc.","Suntrust Banks, Inc.",canonical
 G B C Holdings Inc,G B C Holdings Inc.,suffix_std
-"Cadence Bank, N.a.","Cadence Bank, N.a.",canonical
+"Cadence Bank, N.a.","Cadence Bank, N.A.",suffix_std
 Zions First National Bank,Zions First National Bank,canonical
 "Capital One, N.A.","Capital One, N.A.",canonical
 "Crestmark, A Division Of Meta Bank","Crestmark, A Division Of Meta Bank",canonical
@@ -128,7 +128,7 @@ Mercantil Bank,Mercantil Bank,canonical
 Synovus,Synovus,canonical
 "Banco De Sabadell, S.A.","Banco De Sabadell, S.A.",canonical
 "Citizens Bank, N.A.","Citizens Bank, N.A.",canonical
-Td Banknorth Na,Td Banknorth Na,canonical
+Td Banknorth Na,Td Banknorth N.A.,suffix_std
 Suntrust Bank,"Suntrust Banks, Inc.",fuzzy_auto
 Intl Fcstone Inc,Intl Fcstone Inc.,suffix_std
 "Banco Monex, S.a., Institucion De Banca Multiple Monex Grupo Financiero","Banco Monex, S.A., Institucion de Banca Multiple, Monex Grupo Financiero",exact_key
@@ -170,7 +170,7 @@ People's Bank,People's Bank,canonical
 "Bokf, N.A.","Bokf, N.A.",canonical
 "Gestiona Capital Soluciones, Sapi De C.V., Sofom, E.N.R.","Gestiona Capital Soluciones, Sapi De C.V., Sofom, E.N.R.",canonical
 "Bb&t Corporation, The","BB&T Corporation, The",exact_key
-"Firstmerit Bank, N.a.","Firstmerit Bank, N.a.",canonical
+"Firstmerit Bank, N.a.","Firstmerit Bank, N.A.",suffix_std
 "Green Bancorp, Inc.","Green Bancorp, Inc.",canonical
 "Rbs Citizens, N.A.","Rbs Citizens, N.A.",canonical
 "Atrafin, LLC",Atrafin LLC,exact_key
@@ -193,7 +193,7 @@ Great Western Bank N.A.,Great Western Bank N.A.,canonical
 "Gestiona Capital Soluciones, Sapi De C.v., Sofom, E.n.r.","Gestiona Capital Soluciones, Sapi De C.V., Sofom, E.N.R.",exact_key
 BankProv,BankProv,canonical
 "Wells Fargo Credit, Inc.","Wells Fargo Credit, Inc.",canonical
-"First Merit Bank, N.a.","Firstmerit Bank, N.a.",fuzzy_auto
+"First Merit Bank, N.a.","Firstmerit Bank, N.A.",fuzzy_auto
 "Interfinanciera, S.A. De C.V., Sofom, E.N.R.","Interfinanciera, S.A. de C.V., Sofom, E.N.R.",exact_key
 "Omnibank, N.A.","Omnibank, N.A.",canonical
 "Sallyport Commercial Finance, LLC","Sallyport Commercial Finance, LLC",canonical
@@ -225,7 +225,7 @@ Societe Generale S.A.,Societe Generale S.A.,canonical
 KeyBank National Association,"Keybank, N.A.",exact_key
 Expocredit LLC,Expocredit LLC,canonical
 Cathay Bank,Cathay Bank,canonical
-Wells Fargo Bank Texas Na,Wells Fargo Bank Texas Na,canonical
+Wells Fargo Bank Texas Na,Wells Fargo Bank Texas N.A.,suffix_std
 Natixis,Natixis,canonical
 "GE Capital EFS Financing, Inc.","GE Capital EFS Financing, Inc.",canonical
 Societe Generale Financial,Societe Generale Financial,canonical
@@ -239,7 +239,7 @@ Fidelity Bank,Fidelity Bank,canonical
 Union Bank Of California,Union Bank Of California,canonical
 "Brookline Bancorp, Inc.","Brookline Bancorp, Inc.",canonical
 "London Forfaiting Americas, Inc.","London Forfaiting Americas, Inc.",canonical
-Inter Banco S.A. Institucion de Banca Multiple,"Intercam Banco, S.a., Institucion De Banca Multiple",fuzzy_auto
+Inter Banco S.A. Institucion de Banca Multiple,"Intercam Banco, S.A., Institucion De Banca Multiple",fuzzy_auto
 Independent Bank,Independent Bank,canonical
 "Transportation Alliance Bank, Inc.","Transportation Alliance Bank, Inc.",canonical
 "Integrity Bank, Ssb","Integrity Bank, Ssb",canonical
@@ -271,7 +271,7 @@ Deutsche Bank,Deutsche Bank Ag,reviewed
 Woodforest National Bank,Woodforest National Bank,canonical
 "BBVA USA Bancshares, Inc.","BBVA USA Bancshares, Inc.",canonical
 RBC Bank (USA),RBC Bank (USA),canonical
-"Cadence Bank, N.A.","Cadence Bank, N.a.",exact_key
+"Cadence Bank, N.A.","Cadence Bank, N.A.",exact_key
 "Associated Receivables Funding, Inc.","Associated Receivables Funding, Inc.",canonical
 Mashreqbank PSC,Mashreqbank PSC,canonical
 First Merchants Bank N.A.,First Merchants Bank N.A.,canonical
@@ -279,7 +279,7 @@ First Merchants Bank N.A.,First Merchants Bank N.A.,canonical
 Genesee Regional Bank,Genesee Regional Bank,canonical
 "Centre Merchant Finance, Inc","Centre Merchant Finance, Inc.",exact_key
 FIRST HORIZON BANK,First Horizon Bank,exact_key
-"Intercredit Bank, N.a.","Intercredit Bank, N.a.",canonical
+"Intercredit Bank, N.a.","Intercredit Bank, N.A.",suffix_std
 Bank Of North Georgia Division Of Synovus Bank,Bank Of North Georgia Division Of Synovus Bank,canonical
 First Bank & Trust,First Bank & Trust,canonical
 "Greenfield Commercial Credit L.L.C. (Bloomfield Hills, Mi.)","Greenfield Commercial Credit LLC (Bloomfield Hills, Mi.)",suffix_std
@@ -294,7 +294,7 @@ Chemical Bank And Trust,Chemical Bank And Trust,canonical
 "Barrett Trade And Finance Group, LLC","Barrett Trade And Finance Group, LLC",canonical
 Union Bank California Na,Union Bank Of California,reviewed
 "Rbs Citizens, Na","Rbs Citizens, N.A.",exact_key
-"Intercam Banco, S.A., Institucion De Banca Multiple","Intercam Banco, S.a., Institucion De Banca Multiple",exact_key
+"Intercam Banco, S.A., Institucion De Banca Multiple","Intercam Banco, S.A., Institucion De Banca Multiple",exact_key
 CITY NATIONAL BANK,City National Bank,exact_key
 Barclays Bank Plc,Barclays Bank PLC,suffix_std
 Banco Santander (México) S.A.,"Banco Santander, S.A.",exact_key
@@ -381,7 +381,7 @@ Peoples Bank,People's Bank,exact_key
 Austin Financial Services Inc,Austin Financial Services Inc.,suffix_std
 Baylake Bank,Baylake Bank,canonical
 "First Bank Of Littleton, Inc.","First Bank Of Littleton, Inc.",canonical
-"Intercam Banco, S.A., Institucion De Banca Multiple, Intercam Grupo Financiero","Intercam Banco, S.a., Institucion De Banca Multiple",reviewed
+"Intercam Banco, S.A., Institucion De Banca Multiple, Intercam Grupo Financiero","Intercam Banco, S.A., Institucion De Banca Multiple",reviewed
 "M&I Marshall & Ilsley Bank, Inc.","M&I Marshall & Ilsley Bank, Inc.",canonical
 "Banco De Sabadell, S.a.","Banco De Sabadell, S.A.",exact_key
 Comerica Bank (Fresno CA),Comerica Bank,exact_key
@@ -452,7 +452,7 @@ NBH Bank,NBH Bank,canonical
 LaSalle Business Credit  (Philadelphia),LaSalle Business Credit  (Philadelphia),canonical
 Comerica Incorporated,Comerica Inc.,suffix_std
 Wells Fargo Business Credit (NY),Wells Fargo Business Credit Inc.,exact_key
-"Vectra Bank Colorado, Na","Vectra Bank Colorado, Na",canonical
+"Vectra Bank Colorado, Na","Vectra Bank Colorado, N.A.",suffix_std
 Standard Chartered Bank New York Branch,Standard Chartered Bank New York Branch,canonical
 "Bay Bank, Fsb","Bay Bank, Fsb",canonical
 Bank Of America Corporation,"Bank Of America, National Association",exact_key
@@ -523,7 +523,7 @@ Yadkin Valley Bank & Trust Company,Yadkin Valley Bank & Trust Company,canonical
 Univest Bank And Trust Co.,Univest Bank And Trust Co.,canonical
 Allegiance Bank Of Texas,Allegiance Bank Of Texas,canonical
 First Bank And Trust,First Bank & Trust,exact_key
-"Greater Bay Bank, N.A","Greater Bay Bank, N.A",canonical
+"Greater Bay Bank, N.A","Greater Bay Bank, N.A.",suffix_std
 Financial Institution Acceptable To EIB,Financial Institution Acceptable To Eib,exact_key
 "First Coast Community Bank, A Division Of Synovus Bank","First Coast Community Bank, A Division Of Synovus Bank",canonical
 Citibank N A,"Citibank, N.A.",exact_key
@@ -555,7 +555,7 @@ Philips Medical Systems HSG,Philips Medical Systems HSG,canonical
 "Citizens Bank, National Association","Citizens Bank, N.A.",exact_key
 Comerica Bank (San Diego),Comerica Bank,exact_key
 "Southeastern Commercial Finance, LLC","Southeastern Commercial Finance, LLC",canonical
-"Vectra Bank Colorado, NA","Vectra Bank Colorado, Na",exact_key
+"Vectra Bank Colorado, NA","Vectra Bank Colorado, N.A.",exact_key
 Cole Taylor Bank,Cole Taylor Bank,canonical
 "Union Bank, N.A.","Union Bank, N.A.",canonical
 "Hsbc North America Holdings, Inc","Hsbc North America Holdings, Inc.",suffix_std
@@ -609,7 +609,7 @@ East West Bank (Monterey Park),East West Bank,exact_key
 First National Bank,First National Bank*,exact_key
 "Bridge Bank, N. A.","Bridge Bank, N.A.",exact_key
 "General Electric International, Inc.","General Electric International, Inc.",canonical
-Td Banknorth N.A.,Td Banknorth Na,exact_key
+Td Banknorth N.A.,Td Banknorth N.A.,exact_key
 Bnp-Paribas,BNP Paribas,exact_key
 B1 Bank,B1 Bank,canonical
 Spectra Bank,Spectra Bank,canonical
@@ -679,7 +679,7 @@ Pnc Financial Services Group Inc.,"PNC Financial Services Group, Inc.",exact_key
 Marquette Business Credit,Marquette Business Credit,canonical
 K Bank,K Bank,canonical
 Business Alliance Capital Co. a division of Sovereign Bank,Business Alliance Capital Co. a division of Sovereign Bank,canonical
-"Intercredit Bank, N.A.","Intercredit Bank, N.a.",exact_key
+"Intercredit Bank, N.A.","Intercredit Bank, N.A.",exact_key
 "JPMORGAN CHASE BANK, N.A LONDON","JPMORGAN CHASE BANK, N.A LONDON",canonical
 "Amerant Bank, National Association","Amerant Bank, N.A.",exact_key
 "Bremer Bank, National Association","Bremer Bank, N.A.",exact_key
@@ -710,7 +710,7 @@ Franklin National Bank Of Minneapolis,Franklin National Bank Of Minneapolis,cano
 "Bank Of America, N.A.","Bank Of America, National Association",exact_key
 BFI Business Finance,BFI Business Finance,canonical
 "Wells Fargo Equipment Finance, Inc.","Wells Fargo Equipment Finance, Inc.",canonical
-"Intercredit Bank, NA","Intercredit Bank, N.a.",exact_key
+"Intercredit Bank, NA","Intercredit Bank, N.A.",exact_key
 Bfi Business Finance,BFI Business Finance,exact_key
 "Banco Internacional De Costa Rica, S.A. (USA)","Banco Internacional de Costa Rica, S.A. (Inc.)",exact_key
 Associated Commercial Finance,Associated Commercial Finance,canonical
@@ -727,8 +727,8 @@ Bank of America Corporation,"Bank Of America, National Association",exact_key
 Bank Of Franklin County,Bank Of Franklin County,canonical
 "Jefferson & Monroe, LLC (Chicago, IL)","Jefferson & Monroe, LLC (Chicago, IL)",canonical
 Highlands State Bank,Highlands State Bank,canonical
-PNC Bank N.A,"Pnc Bank, N.a.",exact_key
-"Merchants Bank of California, NA","Merchants Bank of California, NA",canonical
+PNC Bank N.A,"Pnc Bank, N.A.",exact_key
+"Merchants Bank of California, NA","Merchants Bank of California, N.A.",suffix_std
 Bank 1st,Bank 1st,canonical
 Southern Community Bank and Trust,Southern Community Bank and Trust,canonical
 California Bank Of Commerce,California Bank Of Commerce,canonical
@@ -754,7 +754,7 @@ Northrim Funding Services,Northrim Funding Services,canonical
 Kraft Foods Group Exports LLC,Kraft Foods Group Exports LLC,canonical
 Landesbank Berlin Ag,Landesbank Berlin Ag,canonical
 Presidio Bank,Presidio Bank,canonical
-Merchants Bank Of California N.A.,"Merchants Bank of California, NA",exact_key
+Merchants Bank Of California N.A.,"Merchants Bank of California, N.A.",exact_key
 First Merchants Bank Na,First Merchants Bank N.A.,exact_key
 National Bank Of Arizona,National Bank Of Arizona,canonical
 "Textron Financial Corporation (Lake Oswego, Or.)","Textron Financial Corporation (Lake Oswego, Or.)",canonical
@@ -785,7 +785,7 @@ UniCredit Bank AG,UniCredit Bank AG,canonical
 Intesa Sanpaolo Spa,Intesa Sanpaolo Spa,canonical
 Deutsche Bank AG New York Branch,Deutsche Bank AG New York Branch,canonical
 Bank United Fsb,Bank United Fsb,canonical
-"Centerstate Bank Of Florida, N.a.","Centerstate Bank Of Florida, N.a.",canonical
+"Centerstate Bank Of Florida, N.a.","Centerstate Bank Of Florida, N.A.",suffix_std
 FIRST BANK AND TRUST COMPANY,First Bank & Trust,exact_key
 Wilmington Savings Fund Society Bank,Wilmington Savings Fund Society Bank,canonical
 Eagle Business Credit LLC,Eagle Business Credit LLC,canonical
@@ -851,7 +851,7 @@ RMB Asset Finance LTD,RMB Asset Finance LTD,canonical
 Colorado State Bank And Trust,Colorado State Bank and Trust,exact_key
 The First Bank,First Bank,exact_key
 Leaders Bank,"Leader Bank, N.A.",fuzzy_auto
-"Banco Santander Mexico, S. A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico","Banco Santander Mexico, S. A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico",canonical
+"Banco Santander Mexico, S. A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico","Banco Santander Mexico, S.A., Institucion De Banca Multiple, Grupo Financiero Santander Mexico",suffix_std
 Lighthouse Financial Corp.,Lighthouse Financial Corp.,canonical
 Credit Agricole SA,Credit Agricole SA,canonical
 Landesbank Baden-Wurttemberg,Landesbank Baden-Wurttemberg,canonical
@@ -889,7 +889,7 @@ Bank Of Tucson,Bank Of Tucson,canonical
 Deere Credit Services Inc.,Deere Credit Services Inc.,canonical
 "JPMorgan Chase Bank, N.A. (Rockford, IL)","JPMorgan Chase Bank, N.A.",exact_key
 Tradex International Finance LLC,Tradex International Finance LLC,exact_key
-"First Merit Bank, N.A.","Firstmerit Bank, N.a.",fuzzy_auto
+"First Merit Bank, N.A.","Firstmerit Bank, N.A.",fuzzy_auto
 "Associated Bank, N.A. (St. Paul, MN)","Associated Bank, N.A.",exact_key
 JPMorgan Chase & Co.,JPMorgan Chase & Co.,canonical
 BB&T,"BB&T Corporation, The",exact_key
@@ -972,7 +972,7 @@ Community National Bank,Community National Bank,canonical
 Eagle Business Credit Llc,Eagle Business Credit LLC,exact_key
 LiftFund Inc.,LiftFund Inc.,canonical
 "Rosenthal & Rosenthal, Inc.","Rosenthal & Rosenthal, Inc.",canonical
-"Caixa Geral De Depositos, S.a.","Caixa Geral De Depositos, S.a.",canonical
+"Caixa Geral De Depositos, S.a.","Caixa Geral De Depositos, S.A.",suffix_std
 M & I Marshall & Ilsley Bank Inc.,"M&I Marshall & Ilsley Bank, Inc.",exact_key
 Kbc Bank Nv,Kbc Bank Nv,canonical
 Isabella Bank And Trust,Isabella Bank And Trust,canonical
@@ -992,9 +992,9 @@ Goldman Sachs Group Inc.,Goldman Sachs Group Inc.,canonical
 The Commerce Bank of Washington,The Commerce Bank of Washington,canonical
 "FCC, LLC /dba/First Capital","Fcc, LLC /Dba/First Capital",exact_key
 JP MORGAN SEOUL,JP MORGAN SEOUL,canonical
-International City Bank N A,International City Bank N A,canonical
+International City Bank N A,International City Bank N.A.,suffix_std
 "Midcap Financial, LLC","Midcap Financial, LLC",exact_key
-"Firstmerit Bank, N.A.","Firstmerit Bank, N.a.",exact_key
+"Firstmerit Bank, N.A.","Firstmerit Bank, N.A.",exact_key
 Hillcrest Bank,Hillcrest Bank,canonical
 "Great Lakes Business Credit, Llc","Great Lakes Business Credit, LLC",exact_key
 Washington Trust Bank,Washington Trust Bank,canonical
@@ -1016,14 +1016,14 @@ BNB Bank,BNB Bank,canonical
 Citibank International Plc,Citibank International PLC,suffix_std
 "Allied Affiliated Funding, L.P.","Allied Affiliated Funding, LP",suffix_std
 Ally Bank,Ally Bank,canonical
-Firstmerit Bank,"Firstmerit Bank, N.a.",exact_key
+Firstmerit Bank,"Firstmerit Bank, N.A.",exact_key
 Border State Bank,Border State Bank,canonical
 Privatbank,Privatbank,canonical
 "HSBC Bank USA, NA","HSBC Bank USA, N.A.",exact_key
 Provident Bank,The Provident Bank,exact_key
 "Business Credit Partners, LP","Business Credit Partners, LP",canonical
 Integra Bank,Integra Bank,canonical
-Inter Banco S.A. Institución de Banca Múltiple,"Intercam Banco, S.a., Institucion De Banca Multiple",reviewed
+Inter Banco S.A. Institución de Banca Múltiple,"Intercam Banco, S.A., Institucion De Banca Multiple",reviewed
 Green Bank,Green Bank,canonical
 "Bank Of Tokyo Mitsubishi Ufj, Ltd","Bank Of Tokyo-Mitsubishi Ufj Ltd., The",exact_key
 Independence Bank,Independence Bank,canonical
@@ -1037,7 +1037,7 @@ PNC Business Credit,P N C Business Credit,exact_key
 BANCO MERCANTIL DEL NORTE SA INSTITUCION DE BANCA MULTIPLE GRUPO FINANCIERO BANORTE,BANCO MERCANTIL DEL NORTE SA INSTITUCION DE BANCA MULTIPLE GRUPO FINANCIERO BANORTE,canonical
 "Mb Financial Bank, Na","MB Financial Bank, N.A.",exact_key
 Gerber Finance,Gerber Finance,canonical
-"Vectra Bank Colorado, N.A.","Vectra Bank Colorado, Na",exact_key
+"Vectra Bank Colorado, N.A.","Vectra Bank Colorado, N.A.",exact_key
 "First State Bank (Lynnville, IA)","First State Bank (Lynnville, IA)",canonical
 "Palm Beach, County Of","Palm Beach, County Of",canonical
 Susquehanna Bank,Susquehanna Bank,canonical
@@ -1107,7 +1107,7 @@ First Home Bank,First Home Bank,canonical
 Hancock Bank Of Louisiana,Hancock Bank of Louisiana,exact_key
 Arrow Adhesives Company,Arrow Adhesives Company,canonical
 Transweb LLC,Transweb LLC,canonical
-Wachovia Bank N.A,Wachovia Bank N.A,canonical
+Wachovia Bank N.A,Wachovia Bank N.A.,suffix_std
 Cooperatieve Centrale Raiffeisen-boerenleenbank B.a.,Cooperatieve Centrale Raiffeisen-Boerenleenbank B.A.,exact_key
 "Camel Financial, Inc.","Camel Financial, Inc.",canonical
 "Agri-Mark, Inc.","Agri-Mark, Inc.",canonical
@@ -1180,11 +1180,11 @@ Branch Banking & Trust Co,Branch Banking And Trust Company,exact_key
 Lloyds TSB Bank PLC,Lloyds TSB Bank PLC,canonical
 Minnstar Bank Na,Minnstar Bank N.A.,exact_key
 NIBCO Inc.,NIBCO Inc.,canonical
-"Caixa Geral De Depositos, S.A.","Caixa Geral De Depositos, S.a.",exact_key
+"Caixa Geral De Depositos, S.A.","Caixa Geral De Depositos, S.A.",exact_key
 "Green Bank, N.A.",Green Bank,exact_key
 Forest Capital LlC,Forest Capital LLC,suffix_std
 Mercantil Commercebank,"Mercantil Commercebank, N.A.",exact_key
-First Merit Bank,"Firstmerit Bank, N.a.",fuzzy_auto
+First Merit Bank,"Firstmerit Bank, N.A.",fuzzy_auto
 "Ing (Us) Capital, Llc",ING Capital LLC,exact_key
 "KVR Trade Finance, Ltd.","Kvr Trade Finance, Ltd.",exact_key
 "Curtis Instruments, Inc.","Curtis Instruments, Inc.",canonical
@@ -1276,7 +1276,7 @@ Citizens Financial Bank,Citizens Financial Bank,canonical
 Financial Institution Acceptable to EIB,Financial Institution Acceptable To Eib,exact_key
 "Bank Of New York Mellon Corporation, The","Bank of New York Mellon Corporation, The",exact_key
 "CIT Group/Commercial Services Inc., The",CIT Group/Commercial Services Inc.,exact_key
-"Wells Fargo Bank Texas, N.A.",Wells Fargo Bank Texas Na,exact_key
+"Wells Fargo Bank Texas, N.A.",Wells Fargo Bank Texas N.A.,exact_key
 Metropolitan Bank & Trust Company,Metropolitan Bank & Trust Co.,exact_key
 "First Mutual Bank (Bellevue, WA)","First Mutual Bank (Bellevue, WA)",canonical
 World Trade Finance Inc.,World Trade Finance Inc.,exact_key
@@ -1293,7 +1293,7 @@ Citizens Business Credit Corp.,Citizens Business Credit,exact_key
 Transformer Engineering LLC,Transformer Engineering LLC,canonical
 Heartland Bank,Heartland Bank,canonical
 "First State Bank, Inc","First State Bank (Lynnville, IA)",exact_key
-Cadence Bank N.A.,"Cadence Bank, N.a.",exact_key
+Cadence Bank N.A.,"Cadence Bank, N.A.",exact_key
 "Harpo Investment, Inc.","Harpo Investment, Inc.",canonical
 "Cofine, S.A.","Cofine, S.A.",canonical
 "Export Capital Funding, Inc.","Export Capital Funding, Inc.",canonical
