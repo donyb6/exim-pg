@@ -67,7 +67,8 @@ SELECT
         ELSE b.pd_raw
     END,
     CASE
-        WHEN b.pd_raw IS NULL AND NULLIF(TRIM(b.primary_export_product_naics_sic_code), '') IS NULL THEN 'no_code'
+        WHEN NULLIF(TRIM(b.primary_export_product_naics_sic_code), '') IS NULL THEN 'no_code'
+        WHEN LENGTH(TRIM(b.primary_export_product_naics_sic_code)) = 4 THEN 'sic_code'
         WHEN t.naics_code IS NULL THEN 'not_found_in_naics_2022'
         WHEN b.pd_raw IS NOT NULL AND UPPER(LEFT(t.naics_title, LENGTH(b.pd_raw))) <> UPPER(b.pd_raw) THEN 'description_mismatch'
         ELSE 'matched'
@@ -107,7 +108,7 @@ FROM (
         NULLIF(TRIM(r.primary_source_of_repayment_psor), '') AS psor_raw
     FROM bronze.raw_exim_fy26q3 r
 ) b
-LEFT JOIN silver.naics_titles t ON t.naics_code = TRIM(b.primary_export_product_naics_sic_code)
+LEFT JOIN silver.naics_titles t ON t.naics_code = TRIM(b.primary_export_product_naics_sic_code) AND LENGTH(t.naics_code) = 6
 LEFT JOIN silver.name_mappings ma ON ma.column_name = 'primary_applicant' AND ma.raw_value = b.applicant_raw
 LEFT JOIN silver.name_mappings ml ON ml.column_name = 'primary_lender' AND ml.raw_value = b.lender_raw
 LEFT JOIN silver.name_mappings me ON me.column_name = 'primary_exporter' AND me.raw_value = b.exporter_raw
