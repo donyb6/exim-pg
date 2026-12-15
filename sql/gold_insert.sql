@@ -10,7 +10,7 @@ SELECT
     EXTRACT(MONTH FROM d)::INTEGER,
     TRIM(TO_CHAR(d, 'Month')),
     (CASE WHEN EXTRACT(MONTH FROM d) >= 10 THEN EXTRACT(YEAR FROM d) + 1 ELSE EXTRACT(YEAR FROM d) END)::INTEGER,
-    ((EXTRACT(MONTH FROM d)::INTEGER + 2) % 12) / 3 + 1
+    MOD(EXTRACT(MONTH FROM d)::INTEGER + 2, 12) / 3 + 1
 FROM (SELECT DISTINCT decision_date AS d FROM silver.exim_deals WHERE decision_date IS NOT NULL) x;
 
 INSERT INTO gold.dim_country (country_name, echarts_name)
