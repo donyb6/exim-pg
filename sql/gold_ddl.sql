@@ -11,7 +11,7 @@ CREATE TABLE gold.dim_date (
 );
 
 CREATE TABLE gold.dim_country (
-    country_key INTEGER PRIMARY KEY,
+    country_key INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     country_name TEXT NOT NULL UNIQUE,
     echarts_name TEXT
 );
