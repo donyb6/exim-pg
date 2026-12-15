@@ -17,32 +17,33 @@ OBJECTS = [
 ]
 
 session = get_session()
-conn = session.connection()
+try:
+    conn = session.connection()
 
+    conn.exec_driver_sql("DROP SCHEMA IF EXISTS gold CASCADE")
+    conn.exec_driver_sql((SQL_DIR / "gold_ddl.sql").read_text(encoding="utf-8"))
+    print("gold DDL done")
 
-conn.exec_driver_sql("DROP SCHEMA IF EXISTS gold CASCADE")
-conn.exec_driver_sql((SQL_DIR / "gold_ddl.sql").read_text(encoding="utf-8"))
-print("gold DDL done")
+    conn.exec_driver_sql((SQL_DIR / "gold_insert.sql").read_text(encoding="utf-8"))
+    print("gold load done")
 
-conn.exec_driver_sql(
-    (SQL_DIR / "gold_insert.sql").read_text(encoding="utf-8"),
-    {},
-)
-session.commit()
-print("gold load done")
+    counts = {}
+    for obj in OBJECTS:
+        counts[obj] = conn.execute(text(f"SELECT COUNT(*) FROM gold.{obj}")).scalar()
+        print(f"gold.{obj}: {counts[obj]}")
 
+    silver = conn.execute(text("SELECT COUNT(*) FROM silver.exim_deals")).scalar()
+    print(f"silver.exim_deals: {silver}")
 
-counts = {}
-for obj in OBJECTS:
-    counts[obj] = conn.execute(text(f"SELECT COUNT(*) FROM gold.{obj}")).scalar()
-    print(f"gold.{obj}: {counts[obj]}")
-
-
-silver = conn.execute(text("SELECT COUNT(*) FROM silver.exim_deals")).scalar()
-print(f"silver.exim_deals: {silver}")
-if not counts["fact_deal"] == counts["v_deal_base"] == silver:
-    print("WARNING: silver, fact_deal and v_deal_base row counts do not match")
-else:
-    print("OK: silver, fact_deal and v_deal_base row counts match")
-
-session.close()
+    if counts["fact_deal"] == counts["v_deal_base"] == silver:
+        session.commit()
+        print("OK: row counts match, gold committed")
+    else:
+        session.rollback()
+        print("WARNING: silver, fact_deal and v_deal_base row counts do not match, rolled back")
+except Exception:
+    session.rollback()
+    print("ERROR: rolled back, gold left unchanged")
+    raise
+finally:
+    session.close()
