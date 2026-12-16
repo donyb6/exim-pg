@@ -1,0 +1,34 @@
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+from sqlalchemy import text
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from config.db import get_session
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _run(sql, params=None):
+    session = get_session()
+    try:
+        df = pd.read_sql(text(sql), session.connection(), params=params)
+    finally:
+        session.close()
+    for col in df.columns:
+        if len(df[col]) and isinstance(df[col].iloc[0], Decimal):
+            df[col] = df[col].astype(float)
+    return df
+
+
+def overview_kpis():
+    return _run("SELECT * FROM gold.v_overview_kpis ORDER BY fiscal_year")
+
+
+def year_program():
+    return _run("SELECT * FROM gold.v_year_program ORDER BY fiscal_year")
