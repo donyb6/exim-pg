@@ -3,9 +3,9 @@ font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;70
 codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono&display=swap"
 
 [theme.light]
-primaryColor = "#7c3aed"
-chartCategoricalColors = ["#7c3aed", "#a78bfa", "#2563eb", "#06b6d4", "#14b8a6", "#f59e0b", "#ec4899", "#84cc16", "#f97316", "#64748b"]
+primaryColor = "#5b5bd6"
+chartCategoricalColors = ["#5b5bd6", "#0f9d8a", "#e5590f", "#d6409f", "#0b84e6", "#b97a00", "#7c3aed", "#16a34a", "#dc2626", "#64748b"]
 
 [theme.dark]
-primaryColor = "#a78bfa"
-chartCategoricalColors = ["#a78bfa", "#c4b5fd", "#60a5fa", "#22d3ee", "#2dd4bf", "#fbbf24", "#f472b6", "#a3e635", "#fb923c", "#94a3b8"]
+primaryColor = "#8b8bf0"
+chartCategoricalColors = ["#8b8bf0", "#2dd4bf", "#fb923c", "#f472b6", "#38bdf8", "#fbbf24", "#a78bfa", "#4ade80", "#f87171", "#94a3b8"]
