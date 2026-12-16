@@ -32,3 +32,7 @@ def overview_kpis():
 
 def year_program():
     return _run("SELECT * FROM gold.v_year_program ORDER BY fiscal_year")
+
+
+def overview_program():
+    return _run("SELECT * FROM gold.v_overview_program ORDER BY fiscal_year, program")
