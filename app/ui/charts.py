@@ -1,3 +1,4 @@
+import pandas as pd
 import streamlit as st
 
 
@@ -5,67 +6,84 @@ def _vals(v):
     return v.tolist() if hasattr(v, "tolist") else list(v)
 
 
-def _base(title, legend):
+def _legend(show):
     return {
-        "title": {"text": title or "", "textStyle": {"fontSize": 14}},
-        "tooltip": {"trigger": "axis"},
-        "legend": {
-            "show": legend,
-            "bottom": 0,
-            "icon": "circle",
-            "itemWidth": 8,
-            "itemHeight": 8,
-            "itemGap": 18,
-        },
-        "grid": {"left": 12, "right": 12, "top": 48, "bottom": 44 if legend else 12, "containLabel": True},
-        "animationDuration": 900,
-        "animationEasing": "cubicOut",
+        "show": show,
+        "bottom": 0,
+        "icon": "circle",
+        "itemWidth": 8,
+        "itemHeight": 8,
+        "itemGap": 18,
     }
 
 
-def _axes(opt, categories):
-    opt["xAxis"] = {"type": "category", "data": _vals(categories)}
-    opt["yAxis"] = {"type": "value"}
+def _title(text):
+    return {"text": text or "", "textStyle": {"fontSize": 14}}
 
 
-def line(categories, series, title=None, height=340, key=None):
-    opt = _base(title, len(series) > 1)
-    _axes(opt, categories)
-    opt["series"] = [{"name": n, "type": "line", "smooth": True, "data": _vals(v)} for n, v in series.items()]
-    st.echarts_chart(opt, height=height, key=key, alt=title)
+def _render(opt, title, height, key):
+    with st.container(border=True):
+        st.echarts_chart(opt, height=height, key=key, alt=title)
 
 
-def bar(categories, series, title=None, height=340, key=None):
-    opt = _base(title, len(series) > 1)
-    _axes(opt, categories)
-    opt["series"] = [{"name": n, "type": "bar", "data": _vals(v)} for n, v in series.items()]
-    st.echarts_chart(opt, height=height, key=key, alt=title)
+def _cartesian(kind, categories, series, x_label, title, height, key):
+    data = {x_label: [str(c) for c in categories]}
+    for name, values in series.items():
+        data[name] = _vals(values)
+    df = pd.DataFrame(data)
+    n = len(series)
+    legend = n > 1
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "axis", "valueFormatter": "localized"},
+        "legend": _legend(legend),
+        "grid": {"left": 12, "right": 12, "top": 48, "bottom": 44 if legend else 12, "containLabel": True},
+        "dataset": {"source": df},
+        "xAxis": {"type": "category"},
+        "yAxis": {"type": "value", "axisLabel": {"formatter": "compact"}},
+        "series": [{"type": kind, **({"smooth": True} if kind == "line" else {})} for _ in range(n)],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
 
 
-def donut(labels, values, title=None, center=None, sub=None, height=340, key=None):
-    opt = _base(title, True)
-    del opt["grid"]
-    opt["tooltip"] = {"trigger": "item", "formatter": "{b}: {c} ({d}%)"}
+def line(categories, series, title=None, x_label="Fiscal year", height=340, key=None):
+    _cartesian("line", categories, series, x_label, title, height, key)
+
+
+def bar(categories, series, title=None, x_label="Fiscal year", height=340, key=None):
+    _cartesian("bar", categories, series, x_label, title, height, key)
+
+
+def donut(labels, values, title=None, center=None, sub=None, label="Program", value_label="Value", height=340, key=None):
+    df = pd.DataFrame({label: [str(x) for x in labels], value_label: _vals(values)})
+    titles = [_title(title)]
     if center:
-        opt["title"] = [
-            opt["title"],
-            {
-                "text": center,
-                "subtext": sub or "",
-                "left": "center",
-                "top": int(height * 0.44) - 26,
-                "textStyle": {"fontSize": 22, "fontWeight": "bold"},
-                "subtextStyle": {"fontSize": 12},
-            },
-        ]
-    opt["series"] = [{
-        "type": "pie",
-        "radius": ["52%", "72%"],
-        "center": ["50%", "44%"],
-        "padAngle": 3,
-        "itemStyle": {"borderRadius": 10},
-        "label": {"show": False},
-        "emphasis": {"label": {"show": False}},
-        "data": [{"name": str(n), "value": float(v)} for n, v in zip(labels, values)],
-    }]
-    st.echarts_chart(opt, height=height, key=key, alt=title)
+        titles.append({
+            "text": center,
+            "subtext": sub or "",
+            "left": "center",
+            "top": int(height * 0.52) - 26,
+            "textStyle": {"fontSize": 22, "fontWeight": "bold"},
+            "subtextStyle": {"fontSize": 12},
+        })
+    opt = {
+        "title": titles,
+        "tooltip": {"trigger": "item", "valueFormatter": "localized"},
+        "legend": _legend(True),
+        "dataset": {"source": df},
+        "series": [{
+            "type": "pie",
+            "encode": {"itemName": label, "value": value_label},
+            "radius": ["48%", "66%"],
+            "center": ["50%", "52%"],
+            "padAngle": 3,
+            "itemStyle": {"borderRadius": 10},
+            "label": {"show": False},
+            "emphasis": {"label": {"show": False}},
+        }],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
