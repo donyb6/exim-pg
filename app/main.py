@@ -1,0 +1,19 @@
+from pathlib import Path
+
+import streamlit as st
+
+BASE = Path(__file__).resolve().parent
+
+st.set_page_config(
+    page_title="EXIM Bank Dashboard",
+    page_icon=":material/account_balance:",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+pages = [
+    st.Page(BASE / "views" / "overview.py", title="Overview", icon=":material/dashboard:", default=True),
+    
+]
+
+st.navigation(pages, position="top").run()
