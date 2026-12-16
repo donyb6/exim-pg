@@ -13,7 +13,7 @@ programs = sorted(df["program"].unique().tolist())
 PRESETS = {"Last 3": 3, "Last 5": 5, "Last 10": 10}
 
 f1, f2, _ = st.columns([4, 1.4, 3])
-with f1:
+with st.container(horizontal=True, vertical_alignment="center", gap="small"):
     preset = st.segmented_control(
         "Period",
         ["Last 3", "Last 5", "Last 10", "All", "Custom"],
@@ -21,7 +21,6 @@ with f1:
         label_visibility="collapsed",
         key="ov_preset",
     ) or "All"
-with f2:
     with st.popover("Filters", icon=":material/tune:"):
         custom = st.select_slider(
             "Custom fiscal years",
