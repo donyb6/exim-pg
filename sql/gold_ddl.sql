@@ -138,6 +138,22 @@ FROM gold.v_deal_base
 WHERE fiscal_year IS NOT NULL
 GROUP BY fiscal_year;
 
+CREATE VIEW gold.v_overview_program AS
+SELECT
+    fiscal_year,
+    program,
+    COUNT(*) AS deals_total,
+    COUNT(*) FILTER (WHERE is_active) AS deals_approved,
+    COUNT(*) FILTER (WHERE decision = 'Declined') AS deals_declined,
+    COUNT(*) FILTER (WHERE is_approved AND is_deal_cancelled) AS deals_cancelled,
+    COALESCE(SUM(approved_declined_amount) FILTER (WHERE is_active), 0) AS approved_amount,
+    COALESCE(SUM(disbursed_shipped_amount) FILTER (WHERE is_active), 0) AS disbursed_amount,
+    COALESCE(SUM(undisbursed_exposure_amount) FILTER (WHERE is_active), 0) AS undisbursed_amount,
+    COALESCE(SUM(outstanding_exposure_amount) FILTER (WHERE is_active), 0) AS outstanding_amount
+FROM gold.v_deal_base
+WHERE fiscal_year IS NOT NULL
+GROUP BY fiscal_year, program;
+
 CREATE VIEW gold.v_year_program AS
 SELECT
     fiscal_year,
