@@ -66,9 +66,10 @@ kpi(cols[0], "Approved amount", money(k["approved_amount"].sum()), k["approved_a
     delta_pct(k["approved_amount"]),
     "Total value of approved EXIM authorizations in the selected years. Declined and cancelled deals are excluded.",
     "area")
-kpi(cols[1], "Approved deals", f"{approved:,}", k["deals_approved"],
+total_deals = int(k["deals_total"].sum())
+kpi(cols[1], f"Approved deals :gray[of {total_deals:,}]", f"{approved:,}", k["deals_approved"],
     delta_pct(k["deals_approved"]),
-    "Number of deals that were approved and not cancelled afterwards.",
+    f"Deals that were approved and not cancelled afterwards, out of {total_deals:,} recorded deals (approved, declined and cancelled) in the selected years.",
     "bar")
 kpi(cols[2], "Approval rate", pct(rate), k["rate"],
     delta_pts(k["rate"]),
