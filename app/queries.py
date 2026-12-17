@@ -36,3 +36,6 @@ def year_program():
 
 def overview_program():
     return _run("SELECT * FROM gold.v_overview_program ORDER BY fiscal_year, program")
+
+def program_detail():
+    return _run("SELECT * FROM gold.v_program_detail ORDER BY fiscal_year, program")
