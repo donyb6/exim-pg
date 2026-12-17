@@ -26,25 +26,31 @@ def _render(opt, title, height, key):
         st.echarts_chart(opt, height=height, key=key, alt=title)
 
 
-def _cartesian(kind, categories, series, x_label, title, height, key, stacked=False):
+def _cartesian(kind, categories, series, x_label, title, height, key, stacked=False, area=False, horizontal=False):
     data = {x_label: [str(c) for c in categories]}
     for name, values in series.items():
         data[name] = _vals(values)
     df = pd.DataFrame(data)
     n = len(series)
     legend = n > 1
+    cat = {"type": "category", "inverse": True} if horizontal else {"type": "category"}
+    val = {"type": "value", "axisLabel": {"formatter": "compact"}}
+    spec = {"type": kind}
+    if kind == "line":
+        spec["smooth"] = True
+    if area:
+        spec["areaStyle"] = {"opacity": 0.35}
+    if stacked:
+        spec["stack"] = "total"
     opt = {
         "title": _title(title),
         "tooltip": {"trigger": "axis", "valueFormatter": "localized"},
         "legend": _legend(legend),
         "grid": {"left": 12, "right": 12, "top": 48, "bottom": 44 if legend else 12, "containLabel": True},
         "dataset": {"source": df},
-        "xAxis": {"type": "category"},
-        "yAxis": {"type": "value", "axisLabel": {"formatter": "compact"}},
-        "series": [
-            {"type": kind, **({"smooth": True} if kind == "line" else {}), **({"stack": "total"} if stacked else {})}
-            for _ in range(n)
-        ],
+        "xAxis": val if horizontal else cat,
+        "yAxis": cat if horizontal else val,
+        "series": [dict(spec) for _ in range(n)],
         "animationDuration": 900,
         "animationEasing": "cubicOut",
     }
