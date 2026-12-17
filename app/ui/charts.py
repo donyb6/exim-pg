@@ -26,7 +26,7 @@ def _render(opt, title, height, key):
         st.echarts_chart(opt, height=height, key=key, alt=title)
 
 
-def _cartesian(kind, categories, series, x_label, title, height, key):
+def _cartesian(kind, categories, series, x_label, title, height, key, stacked=False):
     data = {x_label: [str(c) for c in categories]}
     for name, values in series.items():
         data[name] = _vals(values)
@@ -41,7 +41,10 @@ def _cartesian(kind, categories, series, x_label, title, height, key):
         "dataset": {"source": df},
         "xAxis": {"type": "category"},
         "yAxis": {"type": "value", "axisLabel": {"formatter": "compact"}},
-        "series": [{"type": kind, **({"smooth": True} if kind == "line" else {})} for _ in range(n)],
+        "series": [
+            {"type": kind, **({"smooth": True} if kind == "line" else {}), **({"stack": "total"} if stacked else {})}
+            for _ in range(n)
+        ],
         "animationDuration": 900,
         "animationEasing": "cubicOut",
     }
