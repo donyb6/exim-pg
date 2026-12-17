@@ -149,7 +149,10 @@ SELECT
     COALESCE(SUM(approved_declined_amount) FILTER (WHERE is_active), 0) AS approved_amount,
     COALESCE(SUM(disbursed_shipped_amount) FILTER (WHERE is_active), 0) AS disbursed_amount,
     COALESCE(SUM(undisbursed_exposure_amount) FILTER (WHERE is_active), 0) AS undisbursed_amount,
-    COALESCE(SUM(outstanding_exposure_amount) FILTER (WHERE is_active), 0) AS outstanding_amount
+    COALESCE(SUM(outstanding_exposure_amount) FILTER (WHERE is_active), 0) AS outstanding_amount,
+    COALESCE(SUM(small_business_authorized_amount) FILTER (WHERE is_active), 0) AS small_business_amount,
+    COALESCE(SUM(woman_owned_authorized_amount) FILTER (WHERE is_active), 0) AS woman_owned_amount,
+    COALESCE(SUM(minority_owned_authorized_amount) FILTER (WHERE is_active), 0) AS minority_owned_amount
 FROM gold.v_deal_base
 WHERE fiscal_year IS NOT NULL
 GROUP BY fiscal_year, program;
