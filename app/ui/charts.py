@@ -69,7 +69,7 @@ def bar(categories, series, title=None, x_label="Fiscal year", stacked=False, ho
     _cartesian("bar", categories, series, x_label, title, height, key, stacked=stacked, horizontal=horizontal)
 
 
-def donut(labels, values, title=None, center=None, sub=None, label="Program", value_label="Value", height=340, key=None):
+def donut(labels, values, title=None, center=None, sub=None, label="Program", value_label="Value", min_angle=0, height=340, key=None):
     df = pd.DataFrame({label: [str(x) for x in labels], value_label: _vals(values)})
     titles = [_title(title)]
     if center:
@@ -92,6 +92,7 @@ def donut(labels, values, title=None, center=None, sub=None, label="Program", va
             "radius": ["48%", "66%"],
             "center": ["50%", "52%"],
             "padAngle": 3,
+            "minAngle": min_angle,
             "itemStyle": {"borderRadius": 10},
             "label": {"show": False},
             "emphasis": {"label": {"show": False}},
