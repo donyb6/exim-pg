@@ -44,3 +44,40 @@ def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="
         chart_data=data if len(data) > 1 else None,
         chart_type=chart,
     )
+
+
+PRESETS = {"Last 3": 3, "Last 5": 5, "Last 10": 10}
+
+
+def period_filters(prefix, years, programs):
+    k_preset, k_years, k_programs = f"{prefix}_preset", f"{prefix}_years", f"{prefix}_programs"
+    st.session_state.setdefault(k_preset, "All")
+    st.session_state.setdefault(k_programs, programs)
+
+    def apply_preset():
+        p = st.session_state.get(k_preset)
+        if p is None:
+            return
+        window = years if p == "All" else years[-PRESETS[p]:]
+        st.session_state[k_years] = (window[0], window[-1])
+        if p == "All":
+            st.session_state[k_programs] = programs
+
+    def clear_preset():
+        st.session_state[k_preset] = None
+
+    with st.container(horizontal=True, vertical_alignment="center", gap="xsmall"):
+        st.segmented_control(
+            "Period",
+            ["Last 3", "Last 5", "Last 10", "All"],
+            key=k_preset,
+            on_change=apply_preset,
+            label_visibility="collapsed",
+        )
+        with st.popover("Filters", icon=":material/tune:"):
+            st.select_slider("Fiscal years", options=years, value=(years[0], years[-1]), key=k_years, on_change=clear_preset)
+            st.pills("Programs", programs, selection_mode="multi", key=k_programs, on_change=clear_preset)
+
+    y_min, y_max = st.session_state[k_years]
+    selected = st.session_state[k_programs] or programs
+    return y_min, y_max, selected
