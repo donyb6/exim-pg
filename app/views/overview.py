@@ -13,7 +13,6 @@ programs = sorted(df["program"].unique().tolist())
 PRESETS = {"Last 3": 3, "Last 5": 5, "Last 10": 10}
 
 st.session_state.setdefault("ov_preset", "All")
-st.session_state.setdefault("ov_years", (years[0], years[-1]))
 st.session_state.setdefault("ov_programs", programs)
 
 
@@ -40,7 +39,7 @@ with st.container(horizontal=True, vertical_alignment="center", gap="xsmall"):
         label_visibility="collapsed",
     )
     with st.popover("Filters", icon=":material/tune:"):
-        st.select_slider("Fiscal years", options=years, key="ov_years", on_change=clear_preset)
+        st.select_slider("Fiscal years", options=years, value=(years[0], years[-1]), key="ov_years", on_change=clear_preset)
         st.pills("Programs", programs, selection_mode="multi", key="ov_programs", on_change=clear_preset)
 
 y_min, y_max = st.session_state["ov_years"]
