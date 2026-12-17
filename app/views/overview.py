@@ -83,6 +83,46 @@ kpi(cols[4], "Outstanding", money(k["outstanding_amount"].sum()), k["outstanding
     "Part of the disbursed amount that has not been repaid yet, as of the date the dataset was generated.",
     "line", delta_color="inverse")
 
+for c in ("small_business", "woman_owned", "minority_owned"):
+    k[f"{c}_share"] = (k[f"{c}_amount"] / k["approved_amount"].where(k["approved_amount"] > 0) * 100).fillna(0)
+k["avg_deal"] = (k["approved_amount"] / k["deals_approved"].where(k["deals_approved"] > 0)).fillna(0)
+k["repaid_amount"] = (k["disbursed_amount"] - k["outstanding_amount"]).clip(lower=0)
+
+total_amount = k["approved_amount"].sum()
+cancelled = int(k["deals_cancelled"].sum())
+
+
+def share(col):
+    return k[col].sum() / total_amount * 100 if total_amount else 0
+
+
+cols2 = st.columns(6)
+kpi(cols2[0], "Avg deal size", money(total_amount / approved if approved else 0), k["avg_deal"],
+    delta_pct(k["avg_deal"]),
+    "Average approved amount per approved deal in the selected years.",
+    "line")
+kpi(cols2[1], "Small business", f"{share('small_business_amount'):.1f}%", k["small_business_share"],
+    delta_pts(k["small_business_share"]),
+    "Share of the approved amount that supported small businesses.",
+    "line")
+kpi(cols2[2], "Woman-owned", f"{share('woman_owned_amount'):.1f}%", k["woman_owned_share"],
+    delta_pts(k["woman_owned_share"]),
+    "Share of the approved amount that supported woman-owned companies.",
+    "line")
+kpi(cols2[3], "Minority-owned", f"{share('minority_owned_amount'):.1f}%", k["minority_owned_share"],
+    delta_pts(k["minority_owned_share"]),
+    "Share of the approved amount that supported minority-owned companies.",
+    "line")
+kpi(cols2[4], "Undisbursed", money(k["undisbursed_amount"].sum()), k["undisbursed_amount"],
+    delta_pct(k["undisbursed_amount"]),
+    "Approved amount that has not been disbursed yet (approved minus disbursed or shipped), as of the date the dataset was generated.",
+    "area", delta_color="off")
+kpi(cols2[5], "Cancelled", f"{cancelled:,}", k["deals_cancelled"],
+    delta_pct(k["deals_cancelled"]),
+    "Deals that were approved and then cancelled. They are not counted in the approved totals.",
+    "bar", delta_color="inverse")
+
+
 left, right = st.columns([3, 2])
 with left:
     charts.line(
@@ -97,9 +137,35 @@ with right:
         by_program["program"],
         (by_program["approved_amount"] / 1e6).round(1),
         title="Approved amount by program ($M)",
+        value_label="Approved amount ($M)",
         center=money(k["approved_amount"].sum()),
         sub="Approved",
         key="ov_program",
+    )
+
+c1, c2 = st.columns(2)
+with c1:
+    charts.bar(
+        k["fiscal_year"],
+        {
+            "Repaid": (k["repaid_amount"] / 1e6).round(1),
+            "Outstanding": (k["outstanding_amount"] / 1e6).round(1),
+            "Undisbursed": (k["undisbursed_amount"] / 1e6).round(1),
+        },
+        title="Where approved money stands ($M)",
+        stacked=True,
+        key="ov_exposure",
+    )
+with c2:
+    charts.line(
+        k["fiscal_year"],
+        {
+            "Small business": k["small_business_share"].round(1),
+            "Woman-owned": k["woman_owned_share"].round(1),
+            "Minority-owned": k["minority_owned_share"].round(1),
+        },
+        title="Share of approved amount (%)",
+        key="ov_inclusion",
     )
 
 charts.bar(
