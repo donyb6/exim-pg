@@ -12,34 +12,39 @@ years = sorted(df["fiscal_year"].unique().tolist())
 programs = sorted(df["program"].unique().tolist())
 PRESETS = {"Last 3": 3, "Last 5": 5, "Last 10": 10}
 
-f1, f2, _ = st.columns([4, 1.4, 3])
-with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-    preset = st.segmented_control(
-        "Period",
-        ["Last 3", "Last 5", "Last 10", "All", "Custom"],
-        default="All",
-        label_visibility="collapsed",
-        key="ov_preset",
-    ) or "All"
-    with st.popover("Filters", icon=":material/tune:"):
-        custom = st.select_slider(
-            "Custom fiscal years",
-            options=years,
-            value=(years[0], years[-1]),
-            disabled=preset != "Custom",
-            key="ov_years",
-        )
-        chosen = st.pills("Programs", programs, selection_mode="multi", default=programs, key="ov_programs")
-        st.caption('Choose "Custom" in the period bar to use the fiscal-year range.')
+st.session_state.setdefault("ov_preset", "All")
+st.session_state.setdefault("ov_years", (years[0], years[-1]))
+st.session_state.setdefault("ov_programs", programs)
 
-selected = chosen or programs
-if preset in PRESETS:
-    y_min = years[-PRESETS[preset]:][0]
-    y_max = years[-1]
-elif preset == "Custom":
-    y_min, y_max = custom
-else:
-    y_min, y_max = years[0], years[-1]
+
+def apply_preset():
+    p = st.session_state.get("ov_preset")
+    if p is None:
+        return
+    window = years if p == "All" else years[-PRESETS[p]:]
+    st.session_state["ov_years"] = (window[0], window[-1])
+    if p == "All":
+        st.session_state["ov_programs"] = programs
+
+
+def clear_preset():
+    st.session_state["ov_preset"] = None
+
+
+with st.container(horizontal=True, vertical_alignment="center", gap="xsmall"):
+    st.segmented_control(
+        "Period",
+        ["Last 3", "Last 5", "Last 10", "All"],
+        key="ov_preset",
+        on_change=apply_preset,
+        label_visibility="collapsed",
+    )
+    with st.popover("Filters", icon=":material/tune:"):
+        st.select_slider("Fiscal years", options=years, key="ov_years", on_change=clear_preset)
+        st.pills("Programs", programs, selection_mode="multi", key="ov_programs", on_change=clear_preset)
+
+y_min, y_max = st.session_state["ov_years"]
+selected = st.session_state["ov_programs"] or programs
 
 scope = "All programs" if len(selected) == len(programs) else ", ".join(selected)
 subtitle.caption(f"{scope} · FY{y_min}–FY{y_max}")
