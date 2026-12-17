@@ -61,8 +61,8 @@ def line(categories, series, title=None, x_label="Fiscal year", height=340, key=
     _cartesian("line", categories, series, x_label, title, height, key)
 
 
-def bar(categories, series, title=None, x_label="Fiscal year", stacked=False, height=340, key=None):
-    _cartesian("bar", categories, series, x_label, title, height, key, stacked)
+def bar(categories, series, title=None, x_label="Fiscal year", stacked=False, horizontal=False, height=340, key=None):
+    _cartesian("bar", categories, series, x_label, title, height, key, stacked=stacked, horizontal=horizontal)
 
 
 def donut(labels, values, title=None, center=None, sub=None, label="Program", value_label="Value", height=340, key=None):
