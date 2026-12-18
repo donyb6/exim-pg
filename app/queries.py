@@ -42,3 +42,6 @@ def program_detail():
 
 def policy_types():
     return _run("SELECT * FROM gold.v_policy_type ORDER BY fiscal_year, policy_type")
+
+def markets():
+    return _run("SELECT * FROM gold.v_market ORDER BY fiscal_year, country_name")
