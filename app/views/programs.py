@@ -75,11 +75,19 @@ kpi(kc[4], "Short-term share", f"{d[is_short]['approved_amount'].sum() / total_a
     delta_pts(short_series),
     "Share of the approved amount financed on short terms. The rest is medium or long term.",
     "line", delta_color="off")
-kpi(kc[5], "Policy types in use", f"{int(pol['policy_type'].nunique())}", pol_series,
-    delta_pct(pol_series),
-    "Number of different insurance policy types with approved deals in the selected years.",
-    "bar", delta_color="off")
-
+pol_rank = pol.groupby("policy_type")["approved_amount"].sum().sort_values(ascending=False)
+with kc[5]:
+    with st.container(border=True):
+        st.metric(
+            "Policy types in use",
+            f"{len(pol_rank)}",
+            help="Number of different insurance policy types with approved deals in the selected years. Hover over a bar to see which policy type it is and its approved amount. Bars use a log scale so small policy types stay visible, so bar heights are not proportional to amounts.",
+        )
+        charts.spark_bars(
+            pol_rank.index,
+            pol_rank.values,
+            key="pg_pol_spark",
+        )
 c1, c2 = st.columns(2)
 with c1:
     charts.area(
