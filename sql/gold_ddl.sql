@@ -286,3 +286,18 @@ JOIN gold.dim_program p ON p.program_key = f.program_key
 JOIN gold.dim_date dd ON dd.date_key = f.date_key
 WHERE p.policy_type <> 'Not applicable'
 GROUP BY dd.fiscal_year, p.program, p.term, p.policy_type, p.policy_type_description;
+
+
+CREATE VIEW gold.v_market AS
+SELECT
+    fiscal_year,
+    program,
+    country_name,
+    COUNT(*) FILTER (WHERE is_active) AS deals_approved,
+    COUNT(*) FILTER (WHERE decision = 'Declined') AS deals_declined,
+    COALESCE(SUM(approved_declined_amount) FILTER (WHERE is_active), 0) AS approved_amount,
+    COALESCE(SUM(disbursed_shipped_amount) FILTER (WHERE is_active), 0) AS disbursed_amount,
+    COALESCE(SUM(outstanding_exposure_amount) FILTER (WHERE is_active), 0) AS outstanding_amount
+FROM gold.v_deal_base
+WHERE fiscal_year IS NOT NULL
+GROUP BY fiscal_year, program, country_name;
