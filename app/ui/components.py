@@ -60,8 +60,6 @@ def period_filters(prefix, years, programs):
             return
         window = years if p == "All" else years[-PRESETS[p]:]
         st.session_state[k_years] = (window[0], window[-1])
-        if p == "All":
-            st.session_state[k_programs] = programs
 
     def clear_preset():
         st.session_state[k_preset] = None
