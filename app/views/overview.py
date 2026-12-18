@@ -22,8 +22,6 @@ def apply_preset():
         return
     window = years if p == "All" else years[-PRESETS[p]:]
     st.session_state["ov_years"] = (window[0], window[-1])
-    if p == "All":
-        st.session_state["ov_programs"] = programs
 
 
 def clear_preset():
