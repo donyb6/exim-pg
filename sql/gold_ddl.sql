@@ -268,3 +268,21 @@ SELECT
 FROM gold.v_deal_base
 WHERE is_active AND expiration_date IS NOT NULL
 GROUP BY EXTRACT(YEAR FROM expiration_date)::INTEGER, program;
+
+
+CREATE VIEW gold.v_policy_type AS
+SELECT
+    dd.fiscal_year,
+    p.program,
+    p.term,
+    p.policy_type,
+    p.policy_type_description,
+    COUNT(*) FILTER (WHERE f.is_approved AND NOT COALESCE(f.is_deal_cancelled, FALSE)) AS deals_approved,
+    COUNT(*) FILTER (WHERE f.decision = 'Declined') AS deals_declined,
+    COALESCE(SUM(f.approved_declined_amount) FILTER (WHERE f.is_approved AND NOT COALESCE(f.is_deal_cancelled, FALSE)), 0) AS approved_amount,
+    COALESCE(SUM(f.outstanding_exposure_amount) FILTER (WHERE f.is_approved AND NOT COALESCE(f.is_deal_cancelled, FALSE)), 0) AS outstanding_amount
+FROM gold.fact_deal f
+JOIN gold.dim_program p ON p.program_key = f.program_key
+JOIN gold.dim_date dd ON dd.date_key = f.date_key
+WHERE p.policy_type <> 'Not applicable'
+GROUP BY dd.fiscal_year, p.program, p.term, p.policy_type, p.policy_type_description;
