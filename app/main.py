@@ -14,6 +14,7 @@ st.set_page_config(
 pages = [
     st.Page(BASE / "views" / "overview.py", title="Overview", icon=":material/dashboard:", default=True),
     st.Page(BASE / "views" / "programs.py", title="Programs & Decisions", icon=":material/account_tree:"),
+    st.Page(BASE / "views" / "markets.py", title="Markets", icon=":material/public:"),
 ]
 
 st.navigation(pages, position="top").run()
