@@ -81,3 +81,21 @@ def period_filters(prefix, years, programs):
     y_min, y_max = st.session_state[k_years]
     selected = st.session_state[k_programs] or programs
     return y_min, y_max, selected
+
+
+def policy_explainer(description):
+    d = (description or "").lower()
+    lines = []
+    if "short term" in d:
+        lines.append("**Short term:** the buyer repays within about a year or less.")
+    elif "medium term" in d:
+        lines.append("**Medium term:** repayment is spread over more than a year.")
+    if "exporter held" in d:
+        lines.append("**Exporter held:** the exporter owns the policy and files any claim itself.")
+    if "bank held" in d:
+        lines.append("**Bank held:** the lender holds the policy and files claims, so the exporter is paid up front.")
+    if "single buyer" in d:
+        lines.append("**Single buyer:** covers sales to one named foreign buyer.")
+    if "multibuyer" in d:
+        lines.append("**Multibuyer:** covers sales to a group of buyers under one policy.")
+    return lines
