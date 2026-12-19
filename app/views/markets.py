@@ -1,0 +1,151 @@
+import streamlit as st
+
+from queries import markets
+from ui import charts, maps
+from ui.components import delta_pct, delta_pts, kpi, money, period_filters
+
+st.title("Markets")
+subtitle = st.empty()
+
+df = markets()
+years = sorted(df["fiscal_year"].unique().tolist())
+programs = sorted(df["program"].unique().tolist())
+
+y_min, y_max, selected = period_filters("mk", years, programs)
+
+scope = "All programs" if len(selected) == len(programs) else ", ".join(selected)
+subtitle.caption(f"{scope} · FY{y_min}–FY{y_max}")
+
+d = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(selected)]
+num = ["deals_approved", "deals_declined", "approved_amount", "disbursed_amount", "outstanding_amount"]
+c = d.groupby("country_name", as_index=False)[num].sum()
+c = c[c["approved_amount"] > 0].sort_values("approved_amount", ascending=False).reset_index(drop=True)
+if c.empty:
+    st.info("No approved deals match the selected filters.")
+    st.stop()
+
+year_list = sorted(d["fiscal_year"].unique())
+cy = d.groupby(["fiscal_year", "country_name"], as_index=False)["approved_amount"].sum()
+cy = cy[cy["approved_amount"] > 0]
+total = c["approved_amount"].sum()
+
+
+countries_series = cy.groupby("fiscal_year")["country_name"].nunique().reindex(year_list, fill_value=0)
+top = c.iloc[0]
+top_series = cy[cy["country_name"] == top["country_name"]].set_index("fiscal_year")["approved_amount"].reindex(year_list, fill_value=0)
+conc_series = cy.groupby("fiscal_year")["approved_amount"].apply(
+    lambda s: s.nlargest(5).sum() / s.sum() * 100 if s.sum() else 0
+).reindex(year_list, fill_value=0)
+top5_share = c.head(5)["approved_amount"].sum() / total * 100
+
+first_year = df[df["approved_amount"] > 0].groupby("country_name")["fiscal_year"].min()
+new_markets = first_year[first_year > years[0]]
+new_series = new_markets.value_counts().reindex(year_list, fill_value=0)
+new_count = int(new_markets.between(y_min, y_max).sum())
+
+is_us = cy["country_name"].str.contains("United States", case=False, na=False)
+year_total = cy.groupby("fiscal_year")["approved_amount"].sum().reindex(year_list, fill_value=0)
+year_us = cy[is_us].groupby("fiscal_year")["approved_amount"].sum().reindex(year_list, fill_value=0)
+abroad_series = ((1 - year_us / year_total.where(year_total > 0)) * 100).fillna(0)
+abroad_share = (1 - cy[is_us]["approved_amount"].sum() / total) * 100
+
+cols = st.columns(5)
+kpi(cols[0], "Countries served", f"{len(c):,}", countries_series,
+    delta_pct(countries_series),
+    "Number of countries with at least one approved deal in the selected years and programs.",
+    "bar", delta_color="off")
+kpi(cols[1], "Top market", top["country_name"], top_series,
+    f"{top['approved_amount'] / total * 100:.1f}% of approved amount",
+    "The country with the highest approved amount. The sparkline is that country's approved amount by year.",
+    "area", delta_color="off")
+kpi(cols[2], "Top-5 concentration", f"{top5_share:.1f}%", conc_series,
+    delta_pts(conc_series),
+    "Share of the approved amount that went to the five largest markets. A high number means few countries dominate.",
+    "line", delta_color="off")
+kpi(cols[3], "New markets", f"{new_count:,}", new_series,
+    delta_pct(new_series),
+    "Countries whose first approved deal in the dataset falls inside the selected years. The dataset's first year is excluded, because every country would count as new there.",
+    "bar", delta_color="off")
+kpi(cols[4], "Outside the US", f"{abroad_share:.1f}%", abroad_series,
+    delta_pts(abroad_series),
+    "Share of the approved amount where the credit risk is outside the United States. US entries are mostly working-capital deals.",
+    "line", delta_color="off")
+
+missing = maps.world_map(c, "country_name", "approved_amount", "Approved amount", key="mk_map")
+if missing:
+    st.caption("Not shown on the map (name not recognised): " + ", ".join(missing))
+
+left, right = st.columns(2)
+with left:
+    top15 = c.head(15)
+    charts.bar(
+        top15["country_name"],
+        {"Approved amount ($M)": (top15["approved_amount"] / 1e6).round(1)},
+        title="Top 15 markets by approved amount ($M)",
+        x_label="Country",
+        horizontal=True,
+        height=460,
+        key="mk_top15",
+    )
+with right:
+    top5 = c.head(5)["country_name"].tolist()
+    wide = cy[cy["country_name"].isin(top5)].pivot_table(
+        index="fiscal_year", columns="country_name", values="approved_amount", aggfunc="sum", fill_value=0
+    ).reindex(year_list, fill_value=0)
+    series = {n: (wide[n] / 1e6).round(1) for n in top5 if n in wide.columns}
+    series["All others"] = ((year_total - wide.sum(axis=1)) / 1e6).round(1)
+    charts.area(
+        year_list,
+        series,
+        title="Top 5 markets over time ($M)",
+        height=460,
+        key="mk_top5_time",
+    )
+
+c1, c2 = st.columns(2)
+with c1:
+    top10 = c.head(10)
+    charts.bar(
+        top10["country_name"],
+        {
+            "Disbursed": (top10["disbursed_amount"] / 1e6).round(1),
+            "Outstanding": (top10["outstanding_amount"] / 1e6).round(1),
+        },
+        title="Disbursed vs outstanding, top 10 markets ($M)",
+        x_label="Country",
+        horizontal=True,
+        height=420,
+        key="mk_exposure",
+    )
+with c2:
+    by_deals = c.nlargest(10, "deals_approved")
+    charts.bar(
+        by_deals["country_name"],
+        {"Approved deals": by_deals["deals_approved"]},
+        title="Top 10 markets by number of approved deals",
+        x_label="Country",
+        horizontal=True,
+        height=420,
+        key="mk_deals",
+    )
+
+t = c.copy()
+t["Share"] = t["approved_amount"] / total * 100
+for col in ("approved_amount", "disbursed_amount", "outstanding_amount"):
+    t[col] = (t[col] / 1e6).round(1)
+t = t.rename(columns={
+    "country_name": "Country",
+    "deals_approved": "Approved deals",
+    "approved_amount": "Approved amount ($M)",
+    "disbursed_amount": "Disbursed ($M)",
+    "outstanding_amount": "Outstanding ($M)",
+})
+with st.container(border=True):
+    st.markdown(f"**All markets** ({len(t)})")
+    st.dataframe(
+        t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]],
+        hide_index=True,
+        height=340,
+        width="stretch",
+        column_config={"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)},
+    )
