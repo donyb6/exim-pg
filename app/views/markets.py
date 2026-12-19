@@ -22,6 +22,41 @@ AGGS = {"Sum": "sum", "Average": "mean", "Median": "median", "Min": "min", "Max"
 LABEL = {**{v: k for k, v in DIMS.items()}, **{v: k for k, v in MEASURES.items()}}
 
 
+@st.dialog("Market profile", width="large")
+def country_dialog(name, rank, n_markets, cd):
+    st.markdown(f"### {name}")
+    st.caption(f"Ranked #{rank} of {n_markets} markets by approved amount in the selected period")
+    m = st.columns(4)
+    m[0].metric("Approved amount", money(cd["approved_amount"].sum()), border=True)
+    m[1].metric("Approved deals", f"{int(cd['deals_approved'].sum()):,}", border=True)
+    m[2].metric("Declined deals", f"{int(cd['deals_declined'].sum()):,}", border=True)
+    m[3].metric("Outstanding", money(cd["outstanding_amount"].sum()), border=True)
+    yr = cd.groupby("fiscal_year", as_index=False)["approved_amount"].sum()
+    pr = cd.groupby("program", as_index=False)["approved_amount"].sum()
+    pr = pr[pr["approved_amount"] > 0]
+    a, b = st.columns([3, 2])
+    with a:
+        if len(yr) > 1:
+            charts.bar(
+                yr["fiscal_year"],
+                {"Approved amount ($M)": (yr["approved_amount"] / 1e6).round(1)},
+                title="Approved amount by fiscal year ($M)",
+                height=280,
+                key=f"cd_year_{name}",
+            )
+    with b:
+        if not pr.empty:
+            charts.donut(
+                pr["program"],
+                (pr["approved_amount"] / 1e6).round(1),
+                title="Program mix ($M)",
+                label="Program",
+                value_label="Approved amount ($M)",
+                height=280,
+                key=f"cd_prog_{name}",
+            )
+
+
 @st.dialog("Pivot table", width="large")
 def pivot_dialog(data):
     r1, r2 = st.columns(2)
