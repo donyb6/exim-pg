@@ -295,12 +295,6 @@ with r2:
             key="mk_decline",
         )
 
-tm = c.head(40)
-others = c.iloc[40:]["approved_amount"].sum()
-tm_labels = tm["country_name"].tolist() + (["All others"] if others > 0 else [])
-tm_values = (tm["approved_amount"] / 1e6).round(1).tolist() + ([round(others / 1e6, 1)] if others > 0 else [])
-charts.treemap(tm_labels, tm_values, title="Share of approved amount by market ($M)", key="mk_treemap")
-
 t = c.copy()
 t["Share"] = t["approved_amount"] / total * 100
 for col in ("approved_amount", "disbursed_amount", "outstanding_amount"):
