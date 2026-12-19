@@ -312,15 +312,23 @@ t = t.rename(columns={
     "disbursed_amount": "Disbursed ($M)",
     "outstanding_amount": "Outstanding ($M)",
 })
+picked = (st.session_state.get("mk_table") or {}).get("selection", {}).get("rows", [])
 with st.container(border=True):
-    head, btn = st.columns([5, 1.4], vertical_alignment="center")
-    head.markdown(f"**All markets** ({len(t)})")
-    if btn.button("Pivot table", icon=":material/pivot_table_chart:", key="mk_pivot", width="stretch"):
+    head, b_exp, b_piv = st.columns([5, 1.4, 1.6], vertical_alignment="center")
+    head.markdown(f"**All markets** ({len(t)}) · select a row, then View")
+    expand = b_exp.button("View", icon=":material/open_in_full:", key="mk_expand", disabled=not picked, width="stretch")
+    if b_piv.button("Pivot table", icon=":material/pivot_table_chart:", key="mk_pivot", width="stretch"):
         pivot_dialog(d)
     st.dataframe(
         t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]],
         hide_index=True,
         height=340,
         width="stretch",
+        on_select="rerun",
+        selection_mode="single-row",
+        key="mk_table",
         column_config={"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)},
     )
+    if expand and picked:
+        name = t.iloc[picked[0]]["Country"]
+        country_dialog(name, picked[0] + 1, len(t), d[d["country_name"] == name])
