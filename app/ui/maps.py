@@ -52,7 +52,7 @@ def _fmt(v, money=True):
     return f"{prefix}{v:g}"
 
 
-def world_map(df, name_col, value_col, label, height=460, key=None):
+def world_map(df, name_col, value_col, label, money=True, height=460, key=None):
     d = df[df[value_col] > 0].copy()
     d["iso3"] = d[name_col].map(to_iso3)
     missing = d.loc[d["iso3"].isna(), name_col].tolist()
@@ -70,12 +70,13 @@ def world_map(df, name_col, value_col, label, height=460, key=None):
         custom_data=[value_col],
         color_continuous_scale="Plasma",
     )
-    fig.update_traces(hovertemplate="<b>%{hovertext}</b><br>" + label + ": $%{customdata[0]:,.0f}<extra></extra>")
+    unit = "$" if money else ""
+    fig.update_traces(hovertemplate="<b>%{hovertext}</b><br>" + label + ": " + unit + "%{customdata[0]:,.0f}<extra></extra>")
     fig.update_layout(
         height=height,
         margin=dict(l=0, r=0, t=0, b=0),
         paper_bgcolor="rgba(0,0,0,0)",
-        coloraxis_colorbar=dict(title="", tickvals=ticks, ticktext=[_fmt(10 ** t) for t in ticks], len=0.7),
+        coloraxis_colorbar=dict(title="", tickvals=ticks, ticktext=[_fmt(10 ** t, money) for t in ticks], len=0.7),
         geo=dict(
             bgcolor="rgba(0,0,0,0)",
             showframe=False,
