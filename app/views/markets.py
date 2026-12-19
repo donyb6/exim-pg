@@ -251,6 +251,55 @@ with c2:
         height=420,
         key="mk_deals",
     )
+    
+r1, r2 = st.columns(2)
+with r1:
+    n_years = y_max - y_min + 1
+    if y_min <= years[0]:
+        st.info("Choose a period that starts after the first fiscal year to compare it with the period before.")
+    else:
+        scoped = df[df["program"].isin(selected)]
+        cur = scoped[scoped["fiscal_year"].between(y_min, y_max)].groupby("country_name")["approved_amount"].sum()
+        prev = scoped[scoped["fiscal_year"].between(y_min - n_years, y_min - 1)].groupby("country_name")["approved_amount"].sum()
+        change = cur.sub(prev, fill_value=0)
+        change = change[change != 0]
+        movers = pd.concat([change.nlargest(8), change.nsmallest(8)])
+        movers = movers[~movers.index.duplicated()].sort_values(ascending=False)
+        charts.bar(
+            movers.index,
+            {"Grew": (movers.clip(lower=0) / 1e6).round(1), "Shrank": (movers.clip(upper=0) / 1e6).round(1)},
+            title=f"Biggest changes vs the previous {n_years} fiscal years ($M)",
+            x_label="Country",
+            stacked=True,
+            horizontal=True,
+            height=460,
+            key="mk_movers",
+        )
+with r2:
+    min_deals = st.number_input("Minimum decided deals (approved + declined)", min_value=1, value=20, step=5, key="mk_min_deals")
+    dr = d.groupby("country_name", as_index=False)[["deals_approved", "deals_declined"]].sum()
+    dr["decided"] = dr["deals_approved"] + dr["deals_declined"]
+    dr = dr[(dr["decided"] >= min_deals) & (dr["deals_declined"] > 0)]
+    dr["rate"] = dr["deals_declined"] / dr["decided"] * 100
+    dr = dr.nlargest(15, "rate")
+    if dr.empty:
+        st.info("No market has that many decided deals with a decline.")
+    else:
+        charts.bar(
+            dr["country_name"],
+            {"Decline rate (%)": dr["rate"].round(2)},
+            title="Highest decline rates (%)",
+            x_label="Country",
+            horizontal=True,
+            height=380,
+            key="mk_decline",
+        )
+
+tm = c.head(40)
+others = c.iloc[40:]["approved_amount"].sum()
+tm_labels = tm["country_name"].tolist() + (["All others"] if others > 0 else [])
+tm_values = (tm["approved_amount"] / 1e6).round(1).tolist() + ([round(others / 1e6, 1)] if others > 0 else [])
+charts.treemap(tm_labels, tm_values, title="Share of approved amount by market ($M)", key="mk_treemap")
 
 t = c.copy()
 t["Share"] = t["approved_amount"] / total * 100
