@@ -1,4 +1,6 @@
 import streamlit as st
+import numpy as np
+import pandas as pd
 
 from queries import markets
 from ui import charts, maps
@@ -6,6 +8,81 @@ from ui.components import delta_pct, delta_pts, kpi, money, period_filters
 
 st.title("Markets")
 subtitle = st.empty()
+
+DIMS = {"Country": "country_name", "Fiscal year": "fiscal_year", "Program": "program"}
+MEASURES = {
+    "Approved deals": "deals_approved",
+    "Declined deals": "deals_declined",
+    "Approved amount ($M)": "approved_amount",
+    "Disbursed ($M)": "disbursed_amount",
+    "Outstanding ($M)": "outstanding_amount",
+    "Countries with approved deals": "market",
+}
+AGGS = {"Sum": "sum", "Average": "mean", "Median": "median", "Min": "min", "Max": "max"}
+LABEL = {**{v: k for k, v in DIMS.items()}, **{v: k for k, v in MEASURES.items()}}
+
+
+@st.dialog("Pivot table", width="large")
+def pivot_dialog(data):
+    r1, r2 = st.columns(2)
+    rows = r1.multiselect("Rows", list(DIMS), default=["Country"])
+    cols = r2.multiselect("Columns", [x for x in DIMS if x not in rows])
+    v1, v2 = st.columns(2)
+    values = v1.multiselect("Values", list(MEASURES), default=["Approved amount ($M)"])
+    agg = v2.selectbox("Aggregate", list(AGGS))
+    o1, o2, o3 = st.columns(3)
+    show = o1.selectbox("Show as", ["Values", "% of column total"], disabled=agg != "Sum")
+    top_n = o2.number_input("Top rows (0 = all)", min_value=0, value=25, step=5)
+    totals = o3.toggle("Totals", value=True)
+    if agg != "Sum":
+        show = "Values"
+    if not rows or not values:
+        st.info("Pick at least one row field and one value.")
+        return
+
+    work = data.copy()
+    work["market"] = work["country_name"].where(work["approved_amount"] > 0)
+    work["fiscal_year"] = work["fiscal_year"].astype(str)
+    for label, col in MEASURES.items():
+        if "($M)" in label:
+            work[col] = work[col] / 1e6
+
+    value_cols = [MEASURES[v] for v in values]
+    agg_map = {c: ("nunique" if c == "market" else AGGS[agg]) for c in value_cols}
+    pv = pd.pivot_table(
+        work,
+        index=[DIMS[r] for r in rows],
+        columns=[DIMS[c] for c in cols] or None,
+        values=value_cols,
+        aggfunc=agg_map,
+        fill_value=0,
+        margins=totals and show == "Values",
+        margins_name="Total",
+    )
+
+    def flat(c):
+        parts = c if isinstance(c, tuple) else (c,)
+        return " · ".join(str(LABEL.get(p, p)) for p in parts if p != "")
+
+    pv.columns = [flat(c) for c in pv.columns]
+    if show != "Values":
+        pv = (pv.div(pv.sum().replace(0, np.nan)) * 100).fillna(0)
+
+    is_total = pv.index.get_level_values(0) == "Total"
+    body, tot = pv[~is_total], pv[is_total]
+    if rows[0] == "Fiscal year":
+        body = body.sort_index()
+    else:
+        body = body.sort_values(pv.columns[0], ascending=False)
+    if top_n:
+        body = body.head(int(top_n))
+    pv = pd.concat([body, tot]).round(1).reset_index().rename(columns=LABEL)
+
+    cfg = None
+    if show != "Values":
+        cfg = {c: st.column_config.NumberColumn(format="%.1f%%") for c in pv.columns[len(rows):]}
+    st.dataframe(pv, hide_index=True, width="stretch", height=380, column_config=cfg)
+    st.caption(f"{len(pv):,} rows · uses the period and programs chosen on the page")
 
 df = markets()
 years = sorted(df["fiscal_year"].unique().tolist())
@@ -141,7 +218,10 @@ t = t.rename(columns={
     "outstanding_amount": "Outstanding ($M)",
 })
 with st.container(border=True):
-    st.markdown(f"**All markets** ({len(t)})")
+    head, btn = st.columns([5, 1.4], vertical_alignment="center")
+    head.markdown(f"**All markets** ({len(t)})")
+    if btn.button("Pivot table", icon=":material/pivot_table_chart:", key="mk_pivot", width="stretch"):
+        pivot_dialog(d)
     st.dataframe(
         t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]],
         hide_index=True,
