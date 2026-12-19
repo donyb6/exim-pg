@@ -44,11 +44,12 @@ def to_iso3(name):
         return None
 
 
-def _fmt(v):
+def _fmt(v, money=True):
+    prefix = "$" if money else ""
     for div, suffix in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
         if v >= div:
-            return f"${v / div:g}{suffix}"
-    return f"${v:g}"
+            return f"{prefix}{v / div:g}{suffix}"
+    return f"{prefix}{v:g}"
 
 
 def world_map(df, name_col, value_col, label, height=460, key=None):
