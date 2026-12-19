@@ -183,7 +183,18 @@ kpi(cols[4], "Outside the US", f"{abroad_share:.1f}%", abroad_series,
     "Share of the approved amount where the credit risk is outside the United States. US entries are mostly working-capital deals.",
     "line", delta_color="off")
 
-missing = maps.world_map(c, "country_name", "approved_amount", "Approved amount", key="mk_map")
+metrics = {
+    "Approved amount": ("approved_amount", True),
+    "Approved deals": ("deals_approved", False),
+    "Outstanding exposure": ("outstanding_amount", True),
+    "Declined deals": ("deals_declined", False),
+}
+metric = st.segmented_control(
+    "Map metric", list(metrics), default="Approved amount", key="mk_metric", label_visibility="collapsed"
+) or "Approved amount"
+metric_col, is_money = metrics[metric]
+cm = d.groupby("country_name", as_index=False)[num].sum()
+missing = maps.world_map(cm, "country_name", metric_col, metric, money=is_money, key="mk_map")
 if missing:
     st.caption("Not shown on the map (name not recognised): " + ", ".join(missing))
 
