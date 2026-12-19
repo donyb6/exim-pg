@@ -301,3 +301,23 @@ SELECT
 FROM gold.v_deal_base
 WHERE fiscal_year IS NOT NULL
 GROUP BY fiscal_year, program, country_name;
+
+CREATE VIEW gold.v_exporter_detail AS
+SELECT
+    b.fiscal_year,
+    b.program,
+    ec.company_name AS exporter,
+    b.state_code,
+    b.state_name,
+    b.naics_sic_code,
+    b.product_description,
+    COUNT(*) FILTER (WHERE b.is_active) AS deals_approved,
+    COALESCE(SUM(b.approved_declined_amount) FILTER (WHERE b.is_active), 0) AS approved_amount,
+    COALESCE(SUM(b.outstanding_exposure_amount) FILTER (WHERE b.is_active), 0) AS outstanding_amount,
+    COALESCE(SUM(b.small_business_authorized_amount) FILTER (WHERE b.is_active), 0) AS small_business_amount,
+    COALESCE(SUM(b.woman_owned_authorized_amount) FILTER (WHERE b.is_active), 0) AS woman_owned_amount,
+    COALESCE(SUM(b.minority_owned_authorized_amount) FILTER (WHERE b.is_active), 0) AS minority_owned_amount
+FROM gold.v_deal_base b
+LEFT JOIN gold.dim_company ec ON ec.company_key = b.exporter_key
+WHERE b.fiscal_year IS NOT NULL
+GROUP BY b.fiscal_year, b.program, ec.company_name, b.state_code, b.state_name, b.naics_sic_code, b.product_description;
