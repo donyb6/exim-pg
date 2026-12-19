@@ -115,3 +115,27 @@ def spark_bars(labels, values, label="Policy type", value_label="Approved amount
         "animationDuration": 600,
     }
     st.echarts_chart(opt, height=height, key=key, alt="Approved amount by policy type")
+    
+
+def treemap(labels, values, title=None, height=460, key=None):
+    data = [{"name": str(n), "value": float(v)} for n, v in zip(labels, values)]
+    opt = {
+        "title": _title(title),
+        "tooltip": {"valueFormatter": "localized"},
+        "series": [{
+            "type": "treemap",
+            "data": data,
+            "top": 48,
+            "left": 8,
+            "right": 8,
+            "bottom": 8,
+            "roam": False,
+            "nodeClick": False,
+            "breadcrumb": {"show": False},
+            "label": {"show": True, "formatter": "{b}"},
+            "itemStyle": {"borderRadius": 6, "gapWidth": 3},
+        }],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
