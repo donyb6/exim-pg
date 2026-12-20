@@ -1,0 +1,189 @@
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from queries import exporter_detail
+from ui import charts, maps
+from ui.components import delta_pct, delta_pts, kpi, name_caveat, period_filters
+
+st.title("Exporters & Industries")
+subtitle = st.empty()
+
+df = exporter_detail()
+df["exporter"] = df["exporter"].fillna("Unknown")
+years = sorted(df["fiscal_year"].unique().tolist())
+programs = sorted(df["program"].unique().tolist())
+
+y_min, y_max, selected = period_filters("ex", years, programs)
+scope = "All programs" if len(selected) == len(programs) else ", ".join(selected)
+subtitle.caption(f"{scope} · FY{y_min}–FY{y_max}")
+
+d = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(selected)]
+a = d[d["approved_amount"] > 0]
+if a.empty:
+    st.info("No approved deals match the selected filters.")
+    st.stop()
+
+total = a["approved_amount"].sum()
+year_list = sorted(a["fiscal_year"].unique())
+num = ["deals_approved", "approved_amount", "outstanding_amount", "small_business_amount", "woman_owned_amount", "minority_owned_amount"]
+
+
+def short(s, n=44):
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+# KPI inputs
+by_exp = a.groupby("exporter")["approved_amount"].sum().drop("Unknown", errors="ignore").sort_values(ascending=False)
+exp_year = a.groupby("fiscal_year")["exporter"].nunique().reindex(year_list, fill_value=0)
+top_name = by_exp.index[0]
+top_series = a[a["exporter"] == top_name].groupby("fiscal_year")["approved_amount"].sum().reindex(year_list, fill_value=0)
+loc_year = a.groupby("fiscal_year")["state_name"].nunique().reindex(year_list, fill_value=0)
+ind_year = a.groupby("fiscal_year")["naics_sic_code"].nunique().reindex(year_list, fill_value=0)
+
+sets = {y: set(a[a["fiscal_year"] == y]["exporter"]) for y in year_list}
+retention = pd.Series(
+    [len(sets[y] & sets[year_list[i - 1]]) / len(sets[y]) * 100 if i and sets[y] else 0 for i, y in enumerate(year_list)],
+    index=year_list,
+)
+repeat_share = (a.groupby("exporter")["fiscal_year"].nunique() > 1).mean() * 100
+
+cols = st.columns(5)
+kpi(cols[0], "Exporters", f"{a['exporter'].nunique():,}", exp_year,
+    delta_pct(exp_year),
+    "Number of different exporter companies with at least one approved deal in the selected years and programs.",
+    "bar", delta_color="off")
+kpi(cols[1], "Top exporter", top_name, top_series,
+    f"{by_exp.iloc[0] / total * 100:.1f}% of approved amount",
+    "The exporter with the highest approved amount. The sparkline is that company's approved amount by year.",
+    "area", delta_color="off")
+kpi(cols[2], "Locations", f"{a['state_name'].nunique():,}", loc_year,
+    delta_pct(loc_year),
+    "Number of different exporter locations (states, provinces or regions) with approved deals.",
+    "bar", delta_color="off")
+kpi(cols[3], "Industries", f"{a['naics_sic_code'].nunique():,}", ind_year,
+    delta_pct(ind_year),
+    "Number of different industry codes (NAICS or SIC) among approved deals.",
+    "bar", delta_color="off")
+kpi(cols[4], "Repeat exporters", f"{repeat_share:.1f}%", retention.iloc[1:] if len(retention) > 2 else retention,
+    delta_pts(retention),
+    "Share of exporters with approved deals in more than one fiscal year. The sparkline shows, for each year, the share of that year's exporters who were also active the year before.",
+    "line", delta_color="off")
+
+# Map
+metrics = {
+    "Approved amount": ("approved_amount", True),
+    "Approved deals": ("deals_approved", False),
+    "Small-business amount": ("small_business_amount", True),
+    "Woman-owned amount": ("woman_owned_amount", True),
+    "Minority-owned amount": ("minority_owned_amount", True),
+}
+metric = st.segmented_control(
+    "Map metric", list(metrics), default="Approved amount", key="ex_metric", label_visibility="collapsed"
+) or "Approved amount"
+metric_col, is_money = metrics[metric]
+sm = a.groupby(["state_code", "state_name"], as_index=False)[num].sum()
+maps.us_map(sm, "state_code", "state_name", metric_col, metric, money=is_money, key="ex_map")
+outside = sm[~sm["state_code"].isin(maps.US_STATES)]
+if not outside.empty:
+    st.caption(
+        f"The map covers the 50 US states and DC. Exporters in {outside['state_name'].nunique()} other locations "
+        f"({int(outside['deals_approved'].sum()):,} approved deals) appear in the charts and the Locations table."
+    )
+    
+# Top exporters and industries
+ind = (
+    a.groupby(["naics_sic_code", "product_description"], as_index=False)[["deals_approved", "approved_amount"]]
+    .sum()
+    .sort_values("approved_amount", ascending=False)
+)
+left, right = st.columns(2)
+with left:
+    top_exp = by_exp.head(15)
+    charts.bar(
+        top_exp.index,
+        {"Approved amount ($M)": (top_exp / 1e6).round(1)},
+        title="Top 15 exporters by approved amount ($M)",
+        x_label="Exporter",
+        horizontal=True,
+        height=460,
+        key="ex_top_exp",
+    )
+with right:
+    top_ind = ind.head(15)
+    charts.bar(
+        top_ind["product_description"].map(short),
+        {"Approved amount ($M)": (top_ind["approved_amount"] / 1e6).round(1)},
+        title="Top 15 industries by approved amount ($M)",
+        x_label="Industry",
+        horizontal=True,
+        height=460,
+        key="ex_top_ind",
+    )
+
+# Industries over time and ownership by state
+c1, c2 = st.columns(2)
+with c1:
+    top5 = ind.head(5)["product_description"].tolist()
+    wide = a.groupby(["fiscal_year", "product_description"])["approved_amount"].sum().unstack(fill_value=0).reindex(year_list, fill_value=0)
+    series = {short(n, 30): (wide[n] / 1e6).round(1) for n in top5 if n in wide.columns}
+    charts.area(year_list, series, title="Top 5 industries over time ($M)", height=420, key="ex_ind_time")
+with c2:
+    ts = sm[sm["approved_amount"] > 0].nlargest(10, "approved_amount")
+    charts.bar(
+        ts["state_name"],
+        {
+            "Small business": (ts["small_business_amount"] / ts["approved_amount"] * 100).round(1),
+            "Woman-owned": (ts["woman_owned_amount"] / ts["approved_amount"] * 100).round(1),
+            "Minority-owned": (ts["minority_owned_amount"] / ts["approved_amount"] * 100).round(1),
+        },
+        title="Ownership share of approved amount, top 10 locations (%)",
+        x_label="Location",
+        height=420,
+        key="ex_inclusion",
+    )
+
+# Tables
+share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
+with st.container(border=True):
+    name_caveat()
+    tab_exp, tab_ind, tab_state = st.tabs(["Exporters", "Industries", "Locations"])
+    with tab_exp:
+        ex = a.groupby("exporter", as_index=False)[["deals_approved", "approved_amount", "outstanding_amount"]].sum()
+        ex = ex.sort_values("approved_amount", ascending=False)
+        ex["Share"] = ex["approved_amount"] / total * 100
+        for col in ("approved_amount", "outstanding_amount"):
+            ex[col] = (ex[col] / 1e6).round(1)
+        ex = ex.rename(columns={
+            "exporter": "Exporter", "deals_approved": "Approved deals",
+            "approved_amount": "Approved amount ($M)", "outstanding_amount": "Outstanding ($M)",
+        })
+        st.dataframe(
+            ex[["Exporter", "Approved deals", "Approved amount ($M)", "Share", "Outstanding ($M)"]],
+            hide_index=True, height=340, width="stretch", column_config=share_cfg,
+        )
+    with tab_ind:
+        it = ind.copy()
+        it["Share"] = it["approved_amount"] / total * 100
+        it["approved_amount"] = (it["approved_amount"] / 1e6).round(1)
+        it = it.rename(columns={
+            "naics_sic_code": "Code", "product_description": "Industry",
+            "deals_approved": "Approved deals", "approved_amount": "Approved amount ($M)",
+        })
+        st.dataframe(
+            it[["Code", "Industry", "Approved deals", "Approved amount ($M)", "Share"]],
+            hide_index=True, height=340, width="stretch", column_config=share_cfg,
+        )
+    with tab_state:
+        st_t = sm.sort_values("approved_amount", ascending=False).copy()
+        for col, pct_col in (("small_business_amount", "Small business %"), ("woman_owned_amount", "Woman-owned %"), ("minority_owned_amount", "Minority-owned %")):
+            st_t[pct_col] = (st_t[col] / st_t["approved_amount"].where(st_t["approved_amount"] > 0) * 100).round(1)
+        st_t["Share"] = st_t["approved_amount"] / total * 100
+        st_t["approved_amount"] = (st_t["approved_amount"] / 1e6).round(1)
+        st_t = st_t.rename(columns={
+            "state_name": "State", "deals_approved": "Approved deals", "approved_amount": "Approved amount ($M)",
+        })
+        st.dataframe(
+            st_t[["State", "Approved deals", "Approved amount ($M)", "Share", "Small business %", "Woman-owned %", "Minority-owned %"]],
+            hide_index=True, height=340, width="stretch", column_config=share_cfg,
+        )
