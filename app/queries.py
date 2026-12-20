@@ -51,3 +51,7 @@ def markets():
 
 def exporter_detail():
     return _run("SELECT * FROM gold.v_exporter_detail")
+
+
+def industry_detail():
+    return _run("SELECT * FROM gold.v_industry_detail") 
