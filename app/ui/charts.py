@@ -61,8 +61,8 @@ def line(categories, series, title=None, x_label="Fiscal year", height=340, key=
     _cartesian("line", categories, series, x_label, title, height, key)
 
 
-def area(categories, series, title=None, x_label="Fiscal year", height=340, key=None):
-    _cartesian("line", categories, series, x_label, title, height, key, stacked=True, area=True)
+def area(categories, series, title=None, x_label="Fiscal year", stacked=False, height=340, key=None):
+    _cartesian("line", categories, series, x_label, title, height, key, stacked=stacked, area=True)
     
 
 def bar(categories, series, title=None, x_label="Fiscal year", stacked=False, horizontal=False, height=340, key=None):
