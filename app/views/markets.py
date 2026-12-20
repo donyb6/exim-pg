@@ -254,27 +254,32 @@ with c2:
     
 r1, r2 = st.columns(2)
 with r1:
-    n_years = y_max - y_min + 1
-    if y_min <= years[0]:
-        st.info("Choose a period that starts after the first fiscal year to compare it with the period before.")
+    s1, s2 = st.columns(2)
+    base = s1.selectbox("From", years, index=0, key="mk_from", format_func=lambda y: f"FY{y}")
+    target = s2.selectbox("To", years, index=min(1, len(years) - 1), key="mk_to", format_func=lambda y: f"FY{y}")
+    if base == target:
+        st.info("Pick two different fiscal years to compare.")
     else:
         scoped = df[df["program"].isin(selected)]
-        cur = scoped[scoped["fiscal_year"].between(y_min, y_max)].groupby("country_name")["approved_amount"].sum()
-        prev = scoped[scoped["fiscal_year"].between(y_min - n_years, y_min - 1)].groupby("country_name")["approved_amount"].sum()
+        cur = scoped[scoped["fiscal_year"] == target].groupby("country_name")["approved_amount"].sum()
+        prev = scoped[scoped["fiscal_year"] == base].groupby("country_name")["approved_amount"].sum()
         change = cur.sub(prev, fill_value=0)
         change = change[change != 0]
-        movers = pd.concat([change.nlargest(8), change.nsmallest(8)])
-        movers = movers[~movers.index.duplicated()].sort_values(ascending=False)
-        charts.bar(
-            movers.index,
-            {"Grew": (movers.clip(lower=0) / 1e6).round(1), "Shrank": (movers.clip(upper=0) / 1e6).round(1)},
-            title=f"Biggest changes vs the previous {n_years} fiscal years ($M)",
-            x_label="Country",
-            stacked=True,
-            horizontal=True,
-            height=460,
-            key="mk_movers",
-        )
+        if change.empty:
+            st.info("No change between these two fiscal years for the selected programs.")
+        else:
+            movers = pd.concat([change.nlargest(8), change.nsmallest(8)])
+            movers = movers[~movers.index.duplicated()].sort_values(ascending=False)
+            charts.bar(
+                movers.index,
+                {"Grew": (movers.clip(lower=0) / 1e6).round(1), "Shrank": (movers.clip(upper=0) / 1e6).round(1)},
+                title=f"Biggest changes: FY{base} to FY{target} ($M)",
+                x_label="Country",
+                stacked=True,
+                horizontal=True,
+                height=400,
+                key="mk_movers",
+            )
 with r2:
     min_deals = st.number_input("Minimum decided deals (approved + declined)", min_value=1, value=20, step=5, key="mk_min_deals")
     dr = d.groupby("country_name", as_index=False)[["deals_approved", "deals_declined"]].sum()
