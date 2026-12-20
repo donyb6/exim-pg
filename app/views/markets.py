@@ -216,7 +216,6 @@ with right:
         index="fiscal_year", columns="country_name", values="approved_amount", aggfunc="sum", fill_value=0
     ).reindex(year_list, fill_value=0)
     series = {n: (wide[n] / 1e6).round(1) for n in top5 if n in wide.columns}
-    series["All others"] = ((year_total - wide.sum(axis=1)) / 1e6).round(1)
     charts.area(
         year_list,
         series,
