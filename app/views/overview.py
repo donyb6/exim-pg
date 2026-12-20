@@ -138,6 +138,7 @@ with right:
         title="Approved amount by program ($M)",
         value_label="Approved amount ($M)",
         center=money(k["approved_amount"].sum()),
+        show_pct=True,
         sub="Approved",
         key="ov_program",
     )
