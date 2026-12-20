@@ -118,6 +118,7 @@ with c3:
         label="Term",
         value_label="Approved amount ($M)",
         center=money(d["approved_amount"].sum()),
+        show_pct=True,
         sub="Approved",
         key="pg_term",
     )
@@ -131,6 +132,7 @@ with c4:
         label="Decision authority",
         value_label="Approved amount ($M)",
         center=money(d["approved_amount"].sum()),
+        show_pct=True,
         sub="Approved",
         min_angle=10,
         key="pg_authority",
