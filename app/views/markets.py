@@ -53,6 +53,7 @@ def country_dialog(name, rank, n_markets, cd):
                 label="Program",
                 value_label="Approved amount ($M)",
                 height=280,
+                show_pct=True,
                 key=f"cd_prog_{name}",
             )
 
