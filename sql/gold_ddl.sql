@@ -323,21 +323,26 @@ WHERE b.fiscal_year IS NOT NULL
 GROUP BY b.fiscal_year, b.program, ec.company_name, b.state_code, b.state_name, b.naics_sic_code, b.product_description;
 
 
-CREATE VIEW gold.v_industry_detail AS
+CREATE VIEW gold.v_entity_detail AS
 SELECT
-    fiscal_year,
-    program,
-    term,
-    country_name,
-    naics_sic_code,
-    product_description,
-    COUNT(*) FILTER (WHERE is_active) AS deals_approved,
-    COUNT(*) FILTER (WHERE decision = 'Declined') AS deals_declined,
-    COUNT(*) FILTER (WHERE is_approved AND is_deal_cancelled) AS deals_cancelled,
-    COALESCE(SUM(approved_declined_amount) FILTER (WHERE is_active), 0) AS approved_amount,
-    COALESCE(SUM(disbursed_shipped_amount) FILTER (WHERE is_active), 0) AS disbursed_amount,
-    COALESCE(SUM(undisbursed_exposure_amount) FILTER (WHERE is_active), 0) AS undisbursed_amount,
-    COALESCE(SUM(outstanding_exposure_amount) FILTER (WHERE is_active), 0) AS outstanding_amount
-FROM gold.v_deal_base
-WHERE fiscal_year IS NOT NULL
-GROUP BY fiscal_year, program, term, country_name, naics_sic_code, product_description;
+    b.fiscal_year,
+    b.program,
+    b.term,
+    b.country_name,
+    COALESCE(ec.company_name, 'Unknown') AS exporter,
+    b.state_code,
+    b.state_name,
+    b.naics_sic_code,
+    b.product_description,
+    COUNT(*) FILTER (WHERE b.is_active) AS deals_approved,
+    COUNT(*) FILTER (WHERE b.decision = 'Declined') AS deals_declined,
+    COUNT(*) FILTER (WHERE b.is_approved AND b.is_deal_cancelled) AS deals_cancelled,
+    COALESCE(SUM(b.approved_declined_amount) FILTER (WHERE b.is_active), 0) AS approved_amount,
+    COALESCE(SUM(b.disbursed_shipped_amount) FILTER (WHERE b.is_active), 0) AS disbursed_amount,
+    COALESCE(SUM(b.undisbursed_exposure_amount) FILTER (WHERE b.is_active), 0) AS undisbursed_amount,
+    COALESCE(SUM(b.outstanding_exposure_amount) FILTER (WHERE b.is_active), 0) AS outstanding_amount
+FROM gold.v_deal_base b
+LEFT JOIN gold.dim_company ec ON ec.company_key = b.exporter_key
+WHERE b.fiscal_year IS NOT NULL
+GROUP BY b.fiscal_year, b.program, b.term, b.country_name, COALESCE(ec.company_name, 'Unknown'),
+    b.state_code, b.state_name, b.naics_sic_code, b.product_description;
