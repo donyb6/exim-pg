@@ -1,4 +1,7 @@
 import math
+import sys
+
+from pathlib import Path
 
 import streamlit as st
 
@@ -32,7 +35,12 @@ def delta_pts(series):
     return f"{s[-1] - s[-2]:+.2f} pts vs prior FY"
 
 
+SPARKLINE_PAGES = {"overview.py"}
+
+
 def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="normal"):
+    page = Path(sys._getframe(1).f_code.co_filename).name
+    show_chart = bool(chart) and page in SPARKLINE_PAGES
     data = [float(x) for x in series]
     color = delta_color
     text = (delta or "").strip()
@@ -54,7 +62,7 @@ def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="
         delta_color=color,
         help=help_text,
         border=True,
-        chart_data=data if (chart and len(data) > 1) else None,
+        chart_data=data if (show_chart and len(data) > 1) else None,
         chart_type=chart or "area",
     )
 
