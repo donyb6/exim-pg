@@ -34,11 +34,24 @@ def delta_pts(series):
 
 def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="normal"):
     data = [float(x) for x in series]
+    color = delta_color
+    text = (delta or "").strip()
+    if text and text[0] in "+-−":
+        try:
+            change = float(text.split()[0].rstrip("%").replace("−", "-"))
+        except ValueError:
+            change = None
+        if change == 0:
+            color = "off"
+        elif color == "off":
+            color = "normal"
+    else:
+        color = "off"
     col.metric(
         label,
         value,
         delta=delta,
-        delta_color=delta_color,
+        delta_color=color,
         help=help_text,
         border=True,
         chart_data=data if len(data) > 1 else None,
