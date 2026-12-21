@@ -330,6 +330,8 @@ SELECT
     b.term,
     b.country_name,
     COALESCE(ec.company_name, 'Unknown') AS exporter,
+    COALESCE(lc.company_name, 'Unknown') AS lender,
+    COALESCE(bc.company_name, 'Unknown') AS borrower,
     b.state_code,
     b.state_name,
     b.naics_sic_code,
@@ -343,6 +345,9 @@ SELECT
     COALESCE(SUM(b.outstanding_exposure_amount) FILTER (WHERE b.is_active), 0) AS outstanding_amount
 FROM gold.v_deal_base b
 LEFT JOIN gold.dim_company ec ON ec.company_key = b.exporter_key
+LEFT JOIN gold.dim_company lc ON lc.company_key = b.lender_key
+LEFT JOIN gold.dim_company bc ON bc.company_key = b.borrower_key
 WHERE b.fiscal_year IS NOT NULL
-GROUP BY b.fiscal_year, b.program, b.term, b.country_name, COALESCE(ec.company_name, 'Unknown'),
+GROUP BY b.fiscal_year, b.program, b.term, b.country_name,
+    COALESCE(ec.company_name, 'Unknown'), COALESCE(lc.company_name, 'Unknown'), COALESCE(bc.company_name, 'Unknown'),
     b.state_code, b.state_name, b.naics_sic_code, b.product_description;
