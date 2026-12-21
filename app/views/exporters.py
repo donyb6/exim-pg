@@ -2,10 +2,9 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from queries import exporter_detail
+from queries import exporter_detail, industry_detail
 from ui import charts, maps
-from ui.components import delta_pct, delta_pts, kpi, name_caveat, period_filters
-
+from ui.components import delta_pct, delta_pts, kpi, money, name_caveat, period_filters
 st.title("Exporters & Industries")
 subtitle = st.empty()
 
@@ -32,6 +31,84 @@ num = ["deals_approved", "approved_amount", "outstanding_amount", "small_busines
 def short(s, n=44):
     return s if len(s) <= n else s[: n - 1] + "…"
 
+
+@st.dialog("Industry profile", width="large")
+def industry_dialog(code, desc, idf, ex_rows):
+    st.markdown(f"### {desc}")
+    st.caption(f"Industry code {code} · follows the period and programs chosen on the page")
+
+    s = idf[["deals_approved", "deals_declined", "deals_cancelled", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
+    m = st.columns(6)
+    m[0].metric("Approved amount", money(s["approved_amount"]), border=True)
+    m[1].metric("Approved deals", f"{int(s['deals_approved']):,}", border=True)
+    m[2].metric("Disbursed", money(s["disbursed_amount"]), border=True)
+    m[3].metric("Outstanding", money(s["outstanding_amount"]), border=True)
+    m[4].metric("Declined deals", f"{int(s['deals_declined']):,}", border=True)
+    m[5].metric("Cancelled deals", f"{int(s['deals_cancelled']):,}", border=True)
+
+    yr = idf.groupby("fiscal_year", as_index=False)[
+        ["deals_approved", "deals_declined", "deals_cancelled", "approved_amount", "disbursed_amount", "outstanding_amount"]
+    ].sum().sort_values("fiscal_year")
+
+    a1, a2 = st.columns(2)
+    with a1:
+        charts.bar(
+            yr["fiscal_year"],
+            {"Approved": yr["deals_approved"], "Declined": yr["deals_declined"], "Cancelled": yr["deals_cancelled"]},
+            title="Deal outcomes by fiscal year",
+            height=300,
+            key="ind_outcomes",
+        )
+    with a2:
+        charts.line(
+            yr["fiscal_year"],
+            {
+                "Approved": (yr["approved_amount"] / 1e6).round(1),
+                "Disbursed": (yr["disbursed_amount"] / 1e6).round(1),
+                "Outstanding": (yr["outstanding_amount"] / 1e6).round(1),
+            },
+            title="Money by fiscal year ($M)",
+            height=300,
+            key="ind_money",
+        )
+
+    pm = idf.groupby("program", as_index=False)["approved_amount"].sum()
+    pm = pm[pm["approved_amount"] > 0]
+    tm = idf.groupby("term", as_index=False)["approved_amount"].sum()
+    tm = tm[tm["approved_amount"] > 0]
+    b1, b2 = st.columns(2)
+    with b1:
+        if not pm.empty:
+            charts.donut(
+                pm["program"], (pm["approved_amount"] / 1e6).round(1),
+                title="Program mix ($M)", label="Program", value_label="Approved amount ($M)",
+                show_pct=True, height=300, key="ind_program",
+            )
+    with b2:
+        if not tm.empty:
+            charts.donut(
+                tm["term"], (tm["approved_amount"] / 1e6).round(1),
+                title="Term mix ($M)", label="Term", value_label="Approved amount ($M)",
+                show_pct=True, height=300, key="ind_term",
+            )
+
+    te = ex_rows.groupby("exporter")["approved_amount"].sum().sort_values(ascending=False).head(5)
+    tc = idf.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False).head(5)
+    d1, d2 = st.columns(2)
+    with d1:
+        if not te.empty:
+            charts.bar(
+                te.index, {"Approved amount ($M)": (te / 1e6).round(1)},
+                title="Top 5 exporters ($M)", x_label="Exporter", horizontal=True,
+                height=300, key="ind_exporters",
+            )
+    with d2:
+        if not tc.empty:
+            charts.bar(
+                tc.index, {"Approved amount ($M)": (tc / 1e6).round(1)},
+                title="Top 5 markets ($M)", x_label="Country", horizontal=True,
+                height=300, key="ind_markets",
+            )
 
 # KPI inputs
 by_exp = a.groupby("exporter")["approved_amount"].sum().drop("Unknown", errors="ignore").sort_values(ascending=False)
@@ -162,18 +239,35 @@ with st.container(border=True):
             ex[["Exporter", "Approved deals", "Approved amount ($M)", "Share", "Outstanding ($M)"]],
             hide_index=True, height=340, width="stretch", column_config=share_cfg,
         )
-    with tab_ind:
-        it = ind.copy()
-        it["Share"] = it["approved_amount"] / total * 100
-        it["approved_amount"] = (it["approved_amount"] / 1e6).round(1)
-        it = it.rename(columns={
-            "naics_sic_code": "Code", "product_description": "Industry",
-            "deals_approved": "Approved deals", "approved_amount": "Approved amount ($M)",
-        })
-        st.dataframe(
-            it[["Code", "Industry", "Approved deals", "Approved amount ($M)", "Share"]],
-            hide_index=True, height=340, width="stretch", column_config=share_cfg,
-        )
+        with tab_ind:
+            it = ind.copy()
+            it["Share"] = it["approved_amount"] / total * 100
+            it["approved_amount"] = (it["approved_amount"] / 1e6).round(1)
+            it = it.rename(columns={
+                "naics_sic_code": "Code", "product_description": "Industry",
+                "deals_approved": "Approved deals", "approved_amount": "Approved amount ($M)",
+            })
+            picked = (st.session_state.get("ex_ind_table") or {}).get("selection", {}).get("rows", [])
+            note, btn = st.columns([6, 1.2], vertical_alignment="center")
+            note.caption("Select an industry in the table, then press View for its detailed breakdown.")
+            view = btn.button("View", icon=":material/open_in_full:", key="ex_ind_view", disabled=not picked, width="stretch")
+            st.dataframe(
+                it[["Code", "Industry", "Approved deals", "Approved amount ($M)", "Share"]],
+                hide_index=True,
+                height=340,
+                width="stretch",
+                column_config=share_cfg,
+                on_select="rerun",
+                selection_mode="single-row",
+                key="ex_ind_table",
+            )
+            if view and picked:
+                row = it.iloc[picked[0]]
+                idf = industry_detail()
+                idf = idf[idf["fiscal_year"].between(y_min, y_max) & idf["program"].isin(selected)]
+                idf = idf[(idf["naics_sic_code"] == row["Code"]) & (idf["product_description"] == row["Industry"])]
+                ex_rows = a[(a["naics_sic_code"] == row["Code"]) & (a["product_description"] == row["Industry"])]
+                industry_dialog(row["Code"], row["Industry"], idf, ex_rows)
     with tab_state:
         st_t = sm.sort_values("approved_amount", ascending=False).copy()
         for col, pct_col in (("small_business_amount", "Small business %"), ("woman_owned_amount", "Woman-owned %"), ("minority_owned_amount", "Minority-owned %")):
