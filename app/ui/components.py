@@ -36,7 +36,7 @@ def delta_pts(series):
 
 
 SPARKLINE_PAGES = {"overview.py"}
-
+CARD_HEIGHT = 135
 
 def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="normal"):
     page = Path(sys._getframe(1).f_code.co_filename).name
@@ -55,16 +55,20 @@ def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="
             color = "normal"
     else:
         color = "off"
-    col.metric(
-        label,
-        value,
-        delta=delta,
-        delta_color=color,
-        help=help_text,
-        border=True,
-        chart_data=data if (show_chart and len(data) > 1) else None,
-        chart_type=chart or "area",
-    )
+    if show_chart:
+        col.metric(
+            label,
+            value,
+            delta=delta,
+            delta_color=color,
+            help=help_text,
+            border=True,
+            chart_data=data if len(data) > 1 else None,
+            chart_type=chart or "area",
+        )
+    else:
+        with col.container(border=True, height=CARD_HEIGHT):
+            st.metric(label, value, delta=delta, delta_color=color, help=help_text, border=False)
 
 
 PRESETS = {"Last 3": 3, "Last 5": 5, "Last 10": 10}
