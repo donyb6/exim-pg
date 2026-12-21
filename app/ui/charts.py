@@ -69,7 +69,7 @@ def bar(categories, series, title=None, x_label="Fiscal year", stacked=False, ho
     _cartesian("bar", categories, series, x_label, title, height, key, stacked=stacked, horizontal=horizontal)
 
 
-def donut(labels, values, title=None, center=None, sub=None, label="Program", value_label="Value", min_angle=0, height=340, key=None):
+def donut(labels, values, title=None, center=None, sub=None, label="Program", value_label="Value", min_angle=8, show_pct=False, height=340, key=None):
     df = pd.DataFrame({label: [str(x) for x in labels], value_label: _vals(values)})
     titles = [_title(title)]
     if center:
@@ -89,12 +89,14 @@ def donut(labels, values, title=None, center=None, sub=None, label="Program", va
         "series": [{
             "type": "pie",
             "encode": {"itemName": label, "value": value_label},
-            "radius": ["48%", "66%"],
-            "center": ["50%", "52%"],
-            "padAngle": 3,
+            "radius": ["44%", "62%"] if show_pct else ["48%", "66%"],
+            "center": ["50%", "50%"] if show_pct else ["50%", "52%"],
+            "padAngle": 2,
             "minAngle": min_angle,
-            "itemStyle": {"borderRadius": 10},
-            "label": {"show": False},
+            "avoidLabelOverlap": True,
+            "itemStyle": {"borderRadius": 8},
+            "label": {"show": show_pct, "formatter": "{d}%"},
+            "labelLine": {"show": show_pct, "length": 8, "length2": 6},
             "emphasis": {"label": {"show": False}},
         }],
         "animationDuration": 900,
