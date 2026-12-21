@@ -54,8 +54,8 @@ def kpi(col, label, value, series, delta, help_text, chart="area", delta_color="
         delta_color=color,
         help=help_text,
         border=True,
-        chart_data=data if len(data) > 1 else None,
-        chart_type=chart,
+        chart_data=data if (chart and len(data) > 1) else None,
+        chart_type=chart or "area",
     )
 
 
