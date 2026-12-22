@@ -104,20 +104,6 @@ def donut(labels, values, title=None, center=None, sub=None, label="Program", va
     }
     _render(opt, title, height, key)
     
-    
-def spark_bars(labels, values, label="Policy type", value_label="Approved amount ($)", log=True, height=70, key=None):
-    df = pd.DataFrame({label: [str(x) for x in labels], value_label: _vals(values)})
-    opt = {
-        "tooltip": {"trigger": "axis", "valueFormatter": "localized", "appendToBody": True},
-        "grid": {"left": 0, "right": 0, "top": 4, "bottom": 0},
-        "dataset": {"source": df},
-        "xAxis": {"type": "category", "show": False},
-        "yAxis": {"type": "log", "logBase": 10, "show": False} if log else {"type": "value", "show": False},
-        "series": [{"type": "bar", "barCategoryGap": "30%"}],
-        "animationDuration": 600,
-    }
-    st.echarts_chart(opt, height=height, key=key, alt="Approved amount by policy type")
-    
 
 def treemap(labels, values, title=None, height=460, key=None):
     data = [{"name": str(n), "value": float(v)} for n, v in zip(labels, values)]
