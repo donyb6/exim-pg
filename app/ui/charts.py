@@ -231,3 +231,25 @@ def bubble(df, label, x, y, size, title=None, height=340, key=None):
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+
+
+def heatmap(df, x, y, v, title=None, height=340, key=None):
+    d = df[[x, y, v]].copy()
+    d[x] = d[x].astype(str)
+    d[y] = d[y].astype(str)
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "item", "valueFormatter": "localized"},
+        "grid": {"left": 12, "right": 12, "top": 48, "bottom": 12, "containLabel": True},
+        "dataset": {"source": d},
+        "xAxis": {"type": "category", "data": sorted(d[x].unique())},
+        "yAxis": {"type": "category", "data": sorted(d[y].unique())},
+        "visualMap": {
+            "show": False, "dimension": 2, "min": float(d[v].min()), "max": float(d[v].max()) or 1.0,
+            "inRange": {"color": ["rgba(128, 128, 128, 0.12)", _primary()]},
+        },
+        "series": [{"type": "heatmap", "encode": {"x": x, "y": y, "value": v}, "itemStyle": {"borderRadius": 3}}],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
