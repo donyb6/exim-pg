@@ -207,3 +207,27 @@ def waterfall(start_label, start, steps, end_label, end, title=None, height=340,
     _render(opt, title, height, key)
 
 
+def bubble(df, label, x, y, size, title=None, height=340, key=None):
+    d = df[[label, x, y, size]].copy()
+    d[label] = d[label].astype(str)
+    lo, hi = float(d[size].min()), float(d[size].max())
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "item", "valueFormatter": "localized"},
+        "grid": {"left": 12, "right": 24, "top": 48, "bottom": 40, "containLabel": True},
+        "dataset": {"source": d},
+        "xAxis": {"type": "value", "scale": True, "name": x, "nameLocation": "middle", "nameGap": 28},
+        "yAxis": {"type": "value", "scale": True, "name": y, "nameLocation": "middle", "nameGap": 52,
+                  "axisLabel": {"formatter": "compact"}},
+        "visualMap": {"show": False, "dimension": 3, "min": lo, "max": hi if hi > lo else lo + 1,
+                      "inRange": {"symbolSize": [12, 44]}},
+        "series": [{
+            "type": "scatter",
+            "encode": {"x": x, "y": y, "itemName": label},
+            "itemStyle": {"opacity": 0.75},
+            "label": {"show": True, "formatter": "{@[0]}", "position": "top"},
+        }],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
