@@ -1,5 +1,7 @@
 import pandas as pd
 import streamlit as st
+import tomllib
+from pathlib import Path
 
 
 def _vals(v):
@@ -127,3 +129,19 @@ def treemap(labels, values, title=None, height=460, key=None):
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+
+CONFIG = Path(__file__).resolve().parents[2] / ".streamlit" / "config.toml"
+
+
+def _primary():
+    try:
+        mode = st.context.theme.type or "light"
+    except Exception:
+        mode = "light"
+    try:
+        return tomllib.loads(CONFIG.read_text(encoding="utf-8"))["theme"][mode]["primaryColor"]
+    except Exception:
+        return "#7c3aed"
+
+
