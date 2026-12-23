@@ -168,3 +168,42 @@ def funnel(labels, values, title=None, height=340, key=None):
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+
+def waterfall(start_label, start, steps, end_label, end, title=None, height=340, key=None):
+    rows = [{"Step": start_label, "Base": 0.0, "Total": start, "Increase": 0.0, "Decrease": 0.0}]
+    level = start
+    for name, delta in steps.items():
+        if delta >= 0:
+            rows.append({"Step": name, "Base": level, "Total": 0.0, "Increase": delta, "Decrease": 0.0})
+        else:
+            rows.append({"Step": name, "Base": level + delta, "Total": 0.0, "Increase": 0.0, "Decrease": -delta})
+        level += delta
+    rows.append({"Step": end_label, "Base": 0.0, "Total": end, "Increase": 0.0, "Decrease": 0.0})
+    df = pd.DataFrame(rows).round(1)
+    series = [{
+        "name": "Base", "type": "bar", "stack": "bridge", "silent": True,
+        "encode": {"x": "Step", "y": "Base"}, "itemStyle": {"color": "transparent"},
+        "emphasis": {"disabled": True},
+    }]
+    colors = {"Total": _primary(), "Increase": "#16a34a", "Decrease": "#dc2626"}
+    for name in ("Total", "Increase", "Decrease"):
+        series.append({
+            "name": name, "type": "bar", "stack": "bridge",
+            "encode": {"x": "Step", "y": name}, "itemStyle": {"color": colors[name]},
+        })
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "item", "valueFormatter": "localized"},
+        "legend": {**_legend(True), "data": ["Total", "Increase", "Decrease"]},
+        "grid": {"left": 12, "right": 12, "top": 48, "bottom": 44, "containLabel": True},
+        "dataset": {"source": df},
+        "xAxis": {"type": "category", "axisLabel": {"interval": 0, "rotate": 20}},
+        "yAxis": {"type": "value", "axisLabel": {"formatter": "compact"}},
+        "series": series,
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
+
+
