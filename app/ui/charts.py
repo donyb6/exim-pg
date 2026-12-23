@@ -145,3 +145,26 @@ def _primary():
         return "#7c3aed"
 
 
+def funnel(labels, values, title=None, height=340, key=None):
+    df = pd.DataFrame({"Stage": [str(x) for x in labels], "Amount ($M)": _vals(values)})
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "item", "valueFormatter": "localized"},
+        "legend": _legend(True),
+        "dataset": {"source": df},
+        "series": [{
+            "type": "funnel",
+            "encode": {"itemName": "Stage", "value": "Amount ($M)"},
+            "sort": "descending",
+            "left": "10%",
+            "width": "80%",
+            "top": 48,
+            "bottom": 56,
+            "gap": 4,
+            "label": {"show": True, "position": "inside", "formatter": "{b}"},
+            "itemStyle": {"borderRadius": 6},
+        }],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
