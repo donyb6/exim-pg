@@ -1,3 +1,4 @@
+import pandas as pd
 import streamlit as st
 
 from queries import overview_program
@@ -174,3 +175,110 @@ charts.bar(
     title="Deals by outcome",
     key="ov_outcome",
 )
+
+last = k.iloc[-1]
+prev = k.iloc[-2] if len(k) > 1 else None
+peak = k.loc[k["approved_amount"].idxmax()]
+by_prog_year = d.groupby(["fiscal_year", "program"], as_index=False)["approved_amount"].sum()
+last_prog = by_prog_year[by_prog_year["fiscal_year"] == last["fiscal_year"]].sort_values("approved_amount", ascending=False)
+recorded = approved + declined + cancelled
+disb_total = k["disbursed_amount"].sum()
+repaid_total = max(disb_total - k["outstanding_amount"].sum(), 0)
+
+lines = [f"Approved amount peaked in **FY{int(peak['fiscal_year'])}** at **{money(peak['approved_amount'])}**."]
+if prev is not None and prev["approved_amount"] > 0:
+    change = (last["approved_amount"] - prev["approved_amount"]) / prev["approved_amount"] * 100
+    lines.append(f"**FY{int(last['fiscal_year'])}** approved {money(last['approved_amount'])}, {change:+.1f}% against FY{int(prev['fiscal_year'])}.")
+if not last_prog.empty and last["approved_amount"] > 0:
+    lead = last_prog.iloc[0]
+    lines.append(f"**{lead['program']}** led FY{int(last['fiscal_year'])} with {lead['approved_amount'] / last['approved_amount'] * 100:.1f}% of the approved amount.")
+if prev is not None and prev["avg_deal"] > 0:
+    lines.append(f"The average deal was {money(last['avg_deal'])} in FY{int(last['fiscal_year'])}, against {money(prev['avg_deal'])} the year before.")
+if recorded:
+    lines.append(f"Of {recorded:,} recorded deals, {approved:,} were approved, {declined:,} declined and {cancelled:,} cancelled.")
+if disb_total > 0:
+    lines.append(f"Outstanding exposure is {k['outstanding_amount'].sum() / disb_total * 100:.1f}% of everything disbursed.")
+
+g1, g2 = st.columns([2, 3])
+with g1:
+    with st.container(border=True, height=392):
+        st.markdown("**At a glance**")
+        for line in lines:
+            st.markdown(f"- {line}")
+with g2:
+    charts.funnel(
+        ["Approved", "Disbursed", "Repaid"],
+        [round(k["approved_amount"].sum() / 1e6, 1), round(disb_total / 1e6, 1), round(repaid_total / 1e6, 1)],
+        title="From approval to repayment ($M)",
+        height=340,
+        key="ov_funnel",
+    )
+
+
+h1, h2 = st.columns(2)
+with h1:
+    if prev is not None:
+        yl, yp = int(last["fiscal_year"]), int(prev["fiscal_year"])
+        pa = d.pivot_table(index="program", columns="fiscal_year", values="approved_amount", aggfunc="sum", fill_value=0)
+        pa = pa.reindex(columns=[yp, yl], fill_value=0)
+        delta = (pa[yl] - pa[yp]).sort_values(ascending=False)
+        charts.waterfall(
+            f"FY{yp}", pa[yp].sum() / 1e6,
+            {p: v / 1e6 for p, v in delta.items()},
+            f"FY{yl}", pa[yl].sum() / 1e6,
+            title=f"What moved the approved amount, FY{yp} to FY{yl} ($M)",
+            height=380,
+            key="ov_bridge",
+        )
+    else:
+        st.info("Pick at least two fiscal years to see the bridge.")
+with h2:
+    bub = pd.DataFrame({
+        "Fiscal year": k["fiscal_year"].astype(str),
+        "Approved deals": k["deals_approved"],
+        "Average deal size ($M)": (k["avg_deal"] / 1e6).round(2),
+        "Approved amount ($M)": (k["approved_amount"] / 1e6).round(1),
+    })
+    charts.bubble(
+        bub, "Fiscal year", "Approved deals", "Average deal size ($M)", "Approved amount ($M)",
+        title="Deals vs deal size, one dot per fiscal year (dot size = amount)",
+        height=380,
+        key="ov_bubble",
+    )
+
+
+hm = d.groupby(["program", "fiscal_year"], as_index=False)["approved_amount"].sum()
+hm["approved_amount"] = (hm["approved_amount"] / 1e6).round(1)
+charts.heatmap(
+    hm.rename(columns={"program": "Program", "fiscal_year": "Fiscal year", "approved_amount": "Approved amount ($M)"}),
+    "Fiscal year", "Program", "Approved amount ($M)",
+    title="Approved amount by program and fiscal year ($M)",
+    height=300,
+    key="ov_heatmap",
+)
+
+
+years_k = k["fiscal_year"].tolist()
+sc = d.groupby("program", as_index=False)[["deals_approved", "deals_declined", "approved_amount"]].sum()
+trend = d.pivot_table(index="program", columns="fiscal_year", values="approved_amount", aggfunc="sum", fill_value=0).reindex(columns=years_k, fill_value=0)
+sc["Trend"] = [(trend.loc[p] / 1e6).round(1).tolist() for p in sc["program"]]
+sc["Share"] = sc["approved_amount"] / sc["approved_amount"].sum() * 100
+decided_p = sc["deals_approved"] + sc["deals_declined"]
+sc["Approval rate"] = (sc["deals_approved"] / decided_p.where(decided_p > 0) * 100).fillna(0)
+sc["approved_amount"] = (sc["approved_amount"] / 1e6).round(1)
+sc = sc.sort_values("approved_amount", ascending=False).rename(columns={
+    "program": "Program", "deals_approved": "Approved deals", "deals_declined": "Declined deals",
+    "approved_amount": "Approved amount ($M)",
+})
+with st.container(border=True):
+    st.markdown("**Program scorecard**")
+    st.dataframe(
+        sc[["Program", "Approved amount ($M)", "Share", "Approved deals", "Declined deals", "Approval rate", "Trend"]],
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100),
+            "Approval rate": st.column_config.NumberColumn(format="%.2f%%"),
+            "Trend": st.column_config.LineChartColumn("Approved amount by year ($M)", y_min=0),
+        },
+    )
