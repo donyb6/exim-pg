@@ -124,7 +124,7 @@ with c1:
         key="lb_exposure",
     )
 with c2:
-    min_deals = st.number_input("Minimum decided deals (approved + declined)", min_value=1, value=20, step=5, key="lb_min_deals")
+    min_deals = st.number_input("Minimum decided deals (approved + declined)", min_value=1, value=1, step=5, key="lb_min_deals")
     dr = d[d[col] != "Unknown"].groupby(col, as_index=False)[["deals_approved", "deals_declined"]].sum()
     dr["decided"] = dr["deals_approved"] + dr["deals_declined"]
     dr = dr[(dr["decided"] >= min_deals) & (dr["deals_declined"] > 0)]
@@ -195,6 +195,41 @@ st.caption(
     f"HHI moved from {hhi.iloc[0]:,.0f} in FY{year_list[0]} to {hhi.iloc[-1]:,.0f} in FY{year_list[-1]}. "
     "It adds up each name's squared share: higher means fewer names dominate, and above roughly 1,800 is usually treated as highly concentrated. "
     f"The space above the shaded areas is everyone outside the top {len(top_n)}."
+)
+
+# specialisation and reach
+top10_names = by_party.head(10).index.tolist()
+sub10 = ranked[ranked[col].isin(top10_names)]
+mix = sub10.pivot_table(index=col, columns="program", values="approved_amount", aggfunc="sum", fill_value=0).reindex(top10_names)
+row_total = mix.sum(axis=1)
+mix_pct = mix.div(row_total.where(row_total > 0), axis=0).fillna(0) * 100
+reach = sub10.groupby(col).agg(countries=("country_name", "nunique"), industries=("naics_sic_code", "nunique")).reindex(top10_names)
+
+s1, s2 = st.columns(2)
+with s1:
+    charts.bar(
+        mix_pct.index,
+        {p: mix_pct[p].round(1) for p in mix_pct.columns},
+        title=f"Program mix, top 10 {role.lower()} (% of their approved amount)",
+        x_label=single,
+        stacked=True,
+        horizontal=True,
+        height=420,
+        key="lb_mix",
+    )
+with s2:
+    charts.bar(
+        reach.index,
+        {"Countries": reach["countries"], "Industries": reach["industries"]},
+        title=f"Reach, top 10 {role.lower()}: countries and industries financed",
+        x_label=single,
+        horizontal=True,
+        height=420,
+        key="lb_reach",
+    )
+st.caption(
+    "Left: a bar of one colour is a specialist in a single program, and a bar split across colours is a generalist. "
+    "Right: how widely each name has lent or borrowed, counted over approved deals in the selected period."
 )
 
 pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
