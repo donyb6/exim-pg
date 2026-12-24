@@ -168,6 +168,35 @@ st.caption(
     "Borrowers outside the 12 largest are grouped as 'Other borrowers'."
 )
 
+# market share over time and concentration
+share = yearly_party / yearly_party.groupby(level=0).transform("sum") * 100
+top_n = by_party.head(5).index.tolist()
+share_w = share.unstack(fill_value=0)[top_n].reindex(year_list, fill_value=0)
+hhi = (share ** 2).groupby(level=0).sum().reindex(year_list, fill_value=0)
+
+m1, m2 = st.columns([3, 2])
+with m1:
+    charts.share_over_time(
+        year_list,
+        {n: share_w[n].round(1) for n in top_n},
+        title=f"Share of approved amount, top {len(top_n)} {role.lower()} (%)",
+        height=400,
+        key="lb_share",
+    )
+with m2:
+    charts.line(
+        year_list,
+        {"HHI": hhi.round(0)},
+        title=f"Concentration index (HHI), {role.lower()}",
+        height=400,
+        key="lb_hhi",
+    )
+st.caption(
+    f"HHI moved from {hhi.iloc[0]:,.0f} in FY{year_list[0]} to {hhi.iloc[-1]:,.0f} in FY{year_list[-1]}. "
+    "It adds up each name's squared share: higher means fewer names dominate, and above roughly 1,800 is usually treated as highly concentrated. "
+    f"The space above the shaded areas is everyone outside the top {len(top_n)}."
+)
+
 pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
 pt = pt.sort_values("approved_amount", ascending=False)
 pt["Share"] = pt["approved_amount"] / r_total * 100
