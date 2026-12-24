@@ -253,3 +253,33 @@ def heatmap(df, x, y, v, title=None, height=340, key=None):
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+    
+def sankey(links, title=None, height=520, key=None):
+    left = list(dict.fromkeys(links["source"]))
+    right = list(dict.fromkeys(links["target"]))
+    nodes = [{"name": n} for n in left] + [{"name": n + "\u200b"} for n in right]
+    edges = [
+        {"source": r.source, "target": r.target + "\u200b", "value": float(r.value)}
+        for r in links.itertuples()
+    ]
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "item", "valueFormatter": "localized"},
+        "series": [{
+            "type": "sankey",
+            "data": nodes,
+            "links": edges,
+            "left": 8,
+            "right": 160,
+            "top": 48,
+            "bottom": 12,
+            "nodeWidth": 14,
+            "nodeGap": 10,
+            "emphasis": {"focus": "adjacency"},
+            "lineStyle": {"color": "gradient", "curveness": 0.5, "opacity": 0.35},
+        }],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
