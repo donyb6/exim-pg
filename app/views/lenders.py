@@ -1,0 +1,166 @@
+from functools import partial
+
+import pandas as pd
+import streamlit as st
+
+from queries import entity_detail
+from ui import charts
+from ui.components import delta_pct, delta_pts, kpi, money, name_caveat, period_filters
+from ui.profile import selectable_table as _selectable_table
+
+st.title("Lenders & Borrowers")
+subtitle = st.empty()
+
+df = entity_detail()
+years = sorted(df["fiscal_year"].unique().tolist())
+programs = sorted(df["program"].unique().tolist())
+
+y_min, y_max, selected = period_filters("lb", years, programs)
+selectable_table = partial(_selectable_table, loader=entity_detail, y_min=y_min, y_max=y_max, selected=selected)
+
+role = st.segmented_control("Show", ["Lenders", "Borrowers"], default="Lenders", key="lb_role", label_visibility="collapsed") or "Lenders"
+col = "lender" if role == "Lenders" else "borrower"
+single = role[:-1]
+
+scope = "All programs" if len(selected) == len(programs) else ", ".join(selected)
+subtitle.caption(f"{role} · {scope} · FY{y_min}–FY{y_max}")
+
+d = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(selected)]
+a = d[d["approved_amount"] > 0]
+if a.empty:
+    st.info("No approved deals match the selected filters.")
+    st.stop()
+
+total = a["approved_amount"].sum()
+year_list = sorted(a["fiscal_year"].unique())
+ranked = a[a[col] != "Unknown"]
+if ranked.empty:
+    st.info(f"No named {single.lower()} for the selected filters.")
+    st.stop()
+r_total = ranked["approved_amount"].sum()
+unknown_share = (total - r_total) / total * 100
+
+by_party = ranked.groupby(col)["approved_amount"].sum().sort_values(ascending=False)
+top_name = by_party.index[0]
+top_share = by_party.iloc[0] / r_total * 100
+
+# Yearly series, used only for the change badges
+active_s = ranked.groupby("fiscal_year")[col].nunique().reindex(year_list, fill_value=0)
+top_s = ranked[ranked[col] == top_name].groupby("fiscal_year")["approved_amount"].sum().reindex(year_list, fill_value=0)
+yearly_party = ranked.groupby(["fiscal_year", col])["approved_amount"].sum()
+conc_s = yearly_party.groupby(level=0).apply(lambda s: s.nlargest(10).sum() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
+out_s = ranked.groupby("fiscal_year")["outstanding_amount"].sum().reindex(year_list, fill_value=0)
+dec = d[d[col] != "Unknown"].groupby("fiscal_year")[["deals_approved", "deals_declined"]].sum().reindex(year_list, fill_value=0)
+decided = dec["deals_approved"] + dec["deals_declined"]
+rate_s = (dec["deals_declined"] / decided.where(decided > 0) * 100).fillna(0)
+rate_all = dec["deals_declined"].sum() / decided.sum() * 100 if decided.sum() else 0
+
+first_year = df[(df["approved_amount"] > 0) & (df[col] != "Unknown")].groupby(col)["fiscal_year"].min()
+new_parties = first_year[first_year > years[0]]
+new_s = new_parties.value_counts().reindex(year_list, fill_value=0)
+new_count = int(new_parties.between(y_min, y_max).sum())
+
+conc_all = by_party.head(10).sum() / r_total * 100
+
+cols = st.columns(6)
+kpi(cols[0], f"Active {role.lower()}", f"{ranked[col].nunique():,}", active_s,
+    delta_pct(active_s),
+    f"Number of different {role.lower()} with at least one approved deal in the selected years and programs.",
+    chart=None)
+kpi(cols[1], f"Top {single.lower()} :gray[{top_share:.1f}% of total]", top_name, top_s,
+    delta_pct(top_s),
+    f"The {single.lower()} with the highest approved amount. The badge shows how that {single.lower()}'s approved amount changed against the year before.",
+    chart=None)
+kpi(cols[2], "Top-10 concentration", f"{conc_all:.1f}%", conc_s,
+    delta_pts(conc_s),
+    f"Share of the approved amount held by the ten largest {role.lower()}. A rise means fewer names dominate.",
+    chart=None, delta_color="inverse")
+kpi(cols[3], "Outstanding", money(ranked["outstanding_amount"].sum()), out_s,
+    delta_pct(out_s),
+    f"Disbursed money not yet repaid on deals with a named {single.lower()}.",
+    chart=None, delta_color="inverse")
+kpi(cols[4], "Decline rate", f"{rate_all:.2f}%", rate_s,
+    delta_pts(rate_s),
+    f"Declined deals as a share of all decided deals (approved plus declined) for named {role.lower()}.",
+    chart=None, delta_color="inverse")
+kpi(cols[5], f"New {role.lower()}", f"{new_count:,}", new_s,
+    delta_pct(new_s),
+    f"{role} whose first approved deal in the dataset falls inside the selected years. The dataset's first year is excluded, because everyone would count as new there.",
+    chart=None)
+
+left, right = st.columns(2)
+with left:
+    top15 = by_party.head(15)
+    charts.bar(
+        top15.index,
+        {"Approved amount ($M)": (top15 / 1e6).round(1)},
+        title=f"Top 15 {role.lower()} by approved amount ($M)",
+        x_label=single,
+        horizontal=True,
+        height=460,
+        key="lb_top15",
+    )
+with right:
+    top5 = by_party.head(5).index.tolist()
+    wide = yearly_party.unstack(fill_value=0)[top5].reindex(year_list, fill_value=0)
+    charts.area(
+        year_list,
+        {n: (wide[n] / 1e6).round(1) for n in top5},
+        title=f"Top 5 {role.lower()} over time ($M)",
+        height=460,
+        key="lb_top5_time",
+    )
+
+c1, c2 = st.columns(2)
+with c1:
+    top10 = ranked.groupby(col)[["disbursed_amount", "outstanding_amount"]].sum().loc[by_party.head(10).index]
+    charts.bar(
+        top10.index,
+        {"Disbursed": (top10["disbursed_amount"] / 1e6).round(1), "Outstanding": (top10["outstanding_amount"] / 1e6).round(1)},
+        title=f"Disbursed vs outstanding, top 10 {role.lower()} ($M)",
+        x_label=single,
+        horizontal=True,
+        height=420,
+        key="lb_exposure",
+    )
+with c2:
+    min_deals = st.number_input("Minimum decided deals (approved + declined)", min_value=1, value=20, step=5, key="lb_min_deals")
+    dr = d[d[col] != "Unknown"].groupby(col, as_index=False)[["deals_approved", "deals_declined"]].sum()
+    dr["decided"] = dr["deals_approved"] + dr["deals_declined"]
+    dr = dr[(dr["decided"] >= min_deals) & (dr["deals_declined"] > 0)]
+    dr["rate"] = dr["deals_declined"] / dr["decided"] * 100
+    dr = dr.nlargest(15, "rate")
+    if dr.empty:
+        st.info(f"No {single.lower()} has that many decided deals with a decline.")
+    else:
+        charts.bar(
+            dr[col],
+            {"Decline rate (%)": dr["rate"].round(2)},
+            title="Highest decline rates (%)",
+            x_label=single,
+            horizontal=True,
+            height=340,
+            key="lb_decline",
+        )
+
+pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
+pt = pt.sort_values("approved_amount", ascending=False)
+pt["Share"] = pt["approved_amount"] / r_total * 100
+for c in ("approved_amount", "disbursed_amount", "outstanding_amount"):
+    pt[c] = (pt[c] / 1e6).round(1)
+pt = pt.rename(columns={
+    col: single, "deals_approved": "Approved deals", "approved_amount": "Approved amount ($M)",
+    "disbursed_amount": "Disbursed ($M)", "outstanding_amount": "Outstanding ($M)",
+})
+with st.container(border=True):
+    name_caveat()
+    if unknown_share > 0:
+        st.caption(f"Deals with no {single.lower()} recorded ({unknown_share:.1f}% of approved amount) are left out of the rankings and the table.")
+    selectable_table(
+        pt,
+        [single, "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"],
+        f"lb_{col}_table",
+        col,
+        {col: single},
+        {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)},
+    )
