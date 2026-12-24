@@ -207,26 +207,49 @@ def waterfall(start_label, start, steps, end_label, end, title=None, height=340,
     _render(opt, title, height, key)
 
 
-def bubble(df, label, x, y, size, title=None, height=340, key=None):
+def bubble(df, label, x, y, size, title=None, labels=True, x_log=False, avg_y=False, y_suffix="", height=340, key=None):
     d = df[[label, x, y, size]].copy()
     d[label] = d[label].astype(str)
-    lo, hi = float(d[size].min()), float(d[size].max())
+    lo, hi = float(d[size].quantile(0.05)), float(d[size].quantile(0.95))
+    series = {
+        "type": "scatter",
+        "encode": {"x": x, "y": y, "itemName": label},
+        "itemStyle": {"opacity": 0.7},
+        "label": {"show": labels, "formatter": "{@[0]}", "position": "top"},
+    }
+    if avg_y:
+        series["markLine"] = {
+            "silent": True,
+            "symbol": "none",
+            "lineStyle": {"type": "dashed"},
+            "label": {"formatter": "Average {c}" + y_suffix},
+            "data": [{"type": "average", "valueDim": y}],
+        }
+    x_axis = {"type": "log" if x_log else "value", "name": x, "nameLocation": "middle", "nameGap": 28}
+    if not x_log:
+        x_axis["scale"] = True
     opt = {
         "title": _title(title),
         "tooltip": {"trigger": "item", "valueFormatter": "localized"},
         "grid": {"left": 12, "right": 24, "top": 48, "bottom": 40, "containLabel": True},
         "dataset": {"source": d},
-        "xAxis": {"type": "value", "scale": True, "name": x, "nameLocation": "middle", "nameGap": 28},
-        "yAxis": {"type": "value", "scale": True, "name": y, "nameLocation": "middle", "nameGap": 52,
-                  "axisLabel": {"formatter": "compact"}},
-        "visualMap": {"show": False, "dimension": 3, "min": lo, "max": hi if hi > lo else lo + 1,
-                      "inRange": {"symbolSize": [12, 44]}},
-        "series": [{
-            "type": "scatter",
-            "encode": {"x": x, "y": y, "itemName": label},
-            "itemStyle": {"opacity": 0.75},
-            "label": {"show": True, "formatter": "{@[0]}", "position": "top"},
-        }],
+        "xAxis": x_axis,
+        "yAxis": {
+            "type": "value",
+            "scale": True,
+            "name": y,
+            "nameLocation": "middle",
+            "nameGap": 52,
+            "axisLabel": {"formatter": "{value}" + y_suffix if y_suffix else "compact"},
+        },
+        "visualMap": {
+            "show": False,
+            "dimension": 3,
+            "min": lo,
+            "max": hi if hi > lo else lo + 1,
+            "inRange": {"symbolSize": [8, 40]},
+        },
+        "series": [series],
         "animationDuration": 900,
         "animationEasing": "cubicOut",
     }
