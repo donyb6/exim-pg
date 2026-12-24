@@ -143,6 +143,31 @@ with c2:
             key="lb_decline",
         )
 
+# lender to borrower flow
+flow = a[a["lender"] != "Unknown"]
+sl, _ = st.columns([1, 3])
+n_lenders = sl.slider("Lenders shown in the flow", 3, 15, 8, key="lb_flow_n")
+lender_rank = flow.groupby("lender")["approved_amount"].sum().sort_values(ascending=False)
+sub = flow[flow["lender"].isin(lender_rank.head(n_lenders).index)]
+top_b = (
+    sub[sub["borrower"] != "Unknown"]
+    .groupby("borrower")["approved_amount"].sum()
+    .sort_values(ascending=False)
+    .head(12)
+    .index
+)
+sub = sub.assign(target=sub["borrower"].where(sub["borrower"].isin(top_b), "Other borrowers"))
+links = sub.groupby(["lender", "target"], as_index=False)["approved_amount"].sum()
+links = links.rename(columns={"lender": "source", "approved_amount": "value"})
+links["value"] = (links["value"] / 1e6).round(1)
+links = links[links["value"] > 0]
+charts.sankey(links, title="Who finances whom: lenders to borrowers ($M approved)", height=520, key="lb_sankey")
+covered = sub["approved_amount"].sum() / flow["approved_amount"].sum() * 100
+st.caption(
+    f"The top {n_lenders} lenders account for {covered:.1f}% of the approved amount with a named lender. "
+    "Borrowers outside the 12 largest are grouped as 'Other borrowers'."
+)
+
 pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
 pt = pt.sort_values("approved_amount", ascending=False)
 pt["Share"] = pt["approved_amount"] / r_total * 100
