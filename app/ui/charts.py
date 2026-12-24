@@ -306,3 +306,27 @@ def sankey(links, title=None, height=520, key=None):
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+    
+def share_over_time(categories, series, title=None, x_label="Fiscal year", height=340, key=None):
+    data = {x_label: [str(c) for c in categories]}
+    for name, values in series.items():
+        data[name] = _vals(values)
+    df = pd.DataFrame(data)
+    n = len(series)
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "axis", "valueFormatter": "localized"},
+        "legend": _legend(n > 1),
+        "grid": {"left": 12, "right": 12, "top": 48, "bottom": 44 if n > 1 else 12, "containLabel": True},
+        "dataset": {"source": df},
+        "xAxis": {"type": "category"},
+        "yAxis": {"type": "value", "max": 100, "axisLabel": {"formatter": "{value}%"}},
+        "series": [
+            {"type": "line", "smooth": True, "stack": "total", "symbol": "none", "areaStyle": {"opacity": 0.55}}
+            for _ in range(n)
+        ],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
