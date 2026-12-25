@@ -342,7 +342,12 @@ SELECT
     COALESCE(SUM(b.approved_declined_amount) FILTER (WHERE b.is_active), 0) AS approved_amount,
     COALESCE(SUM(b.disbursed_shipped_amount) FILTER (WHERE b.is_active), 0) AS disbursed_amount,
     COALESCE(SUM(b.undisbursed_exposure_amount) FILTER (WHERE b.is_active), 0) AS undisbursed_amount,
-    COALESCE(SUM(b.outstanding_exposure_amount) FILTER (WHERE b.is_active), 0) AS outstanding_amount
+    COALESCE(SUM(b.outstanding_exposure_amount) FILTER (WHERE b.is_active), 0) AS outstanding_amount,
+    COALESCE(SUM(b.loan_interest_rate * b.approved_declined_amount) FILTER (WHERE b.is_active AND b.loan_interest_rate IS NOT NULL), 0) AS rate_weighted_sum,
+    COALESCE(SUM(b.approved_declined_amount) FILTER (WHERE b.is_active AND b.loan_interest_rate IS NOT NULL), 0) AS rated_amount,
+    COUNT(*) FILTER (WHERE b.is_active AND b.loan_interest_rate IS NOT NULL) AS rated_deals,
+    MIN(b.loan_interest_rate) FILTER (WHERE b.is_active) AS min_rate,
+    MAX(b.loan_interest_rate) FILTER (WHERE b.is_active) AS max_rate
 FROM gold.v_deal_base b
 LEFT JOIN gold.dim_company ec ON ec.company_key = b.exporter_key
 LEFT JOIN gold.dim_company lc ON lc.company_key = b.lender_key
