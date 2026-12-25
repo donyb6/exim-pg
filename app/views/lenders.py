@@ -248,6 +248,114 @@ st.caption(
     f"Right: {reach_note}"
 )
 
+
+# compare mode
+def party_stats(p):
+    nm = lambda s: s[s != "Unknown"].nunique()
+    r = ranked[ranked[col] == p]
+    dd = d[d[col] == p]
+    deals = int(r["deals_approved"].sum())
+    decided_p = int(dd["deals_approved"].sum() + dd["deals_declined"].sum())
+    amt, dis, out = r["approved_amount"].sum(), r["disbursed_amount"].sum(), r["outstanding_amount"].sum()
+    return {
+        "amt": amt,
+        "deals": deals,
+        "avg": amt / deals if deals else 0,
+        "dis": dis,
+        "out": out,
+        "out_pct": out / dis * 100 if dis else 0,
+        "decline": dd["deals_declined"].sum() / decided_p * 100 if decided_p else 0,
+        "countries": nm(r["country_name"]),
+        "industries": r["naics_sic_code"].nunique(),
+        "borrowers": nm(r["borrower"]),
+        "lenders": nm(r["lender"]),
+        "exporters": nm(r["exporter"]),
+        "programs": r["program"].nunique(),
+        "active_years": r["fiscal_year"].nunique(),
+        "years": f"FY{int(r['fiscal_year'].min())}–FY{int(r['fiscal_year'].max())}",
+    }
+
+with st.container(border=True):
+    st.markdown(f"**Compare {role.lower()}**")
+    picks = st.multiselect(
+        f"Pick two or three {role.lower()} to compare",
+        by_party.index.tolist(),
+        default=by_party.head(3).index.tolist(),
+        max_selections=3,
+        key=f"lb_compare_{col}",
+    )
+    if len(picks) < 2:
+        st.info(f"Pick at least two {role.lower()}.")
+    else:
+        stats = {p: party_stats(p) for p in picks}
+        rows = [
+            ("Approved amount", lambda s: money(s["amt"])),
+            ("Approved deals", lambda s: f"{s['deals']:,}"),
+            ("Average deal size", lambda s: money(s["avg"])),
+            ("Disbursed", lambda s: money(s["dis"])),
+            ("Outstanding", lambda s: money(s["out"])),
+            ("Outstanding as % of disbursed", lambda s: f"{s['out_pct']:.1f}%"),
+            ("Decline rate", lambda s: f"{s['decline']:.2f}%"),
+        ]
+        if role == "Lenders":
+            rows += [
+                ("Borrowers served", lambda s: f"{s['borrowers']:,}"),
+                ("Countries financed", lambda s: f"{s['countries']:,}"),
+                ("Industries financed", lambda s: f"{s['industries']:,}"),
+                ("Programs used", lambda s: f"{s['programs']:,}"),
+            ]
+        else:
+            rows += [
+                ("Lenders used", lambda s: f"{s['lenders']:,}"),
+                ("Exporters involved", lambda s: f"{s['exporters']:,}"),
+                ("Countries", lambda s: f"{s['countries']:,}"),
+                ("Industries", lambda s: f"{s['industries']:,}"),
+            ]
+        rows.append(("Active years", lambda s: s["years"]))
+        table = pd.DataFrame(
+            {p: [f(s) for _, f in rows] for p, s in stats.items()},
+            index=[name for name, _ in rows],
+        )
+        st.dataframe(table, width="stretch")
+
+t1, t2 = st.columns(2)
+if len(picks) >= 2:
+    with t1:
+        charts.line(
+            year_list,
+            {p: (yearly_party.xs(p, level=col).reindex(year_list, fill_value=0) / 1e6).round(1) for p in picks},
+            title="Approved amount by fiscal year ($M)",
+            height=380,
+            key="lb_compare_trend",
+        )
+    with t2:
+        if role == "Lenders":
+            axes = [
+                ("Approved ($M)", lambda s: s["amt"] / 1e6),
+                ("Approved deals", lambda s: s["deals"]),
+                ("Avg deal ($M)", lambda s: s["avg"] / 1e6),
+                ("Borrowers served", lambda s: s["borrowers"]),
+                ("Countries", lambda s: s["countries"]),
+                ("Industries", lambda s: s["industries"]),
+                ("Programs used", lambda s: s["programs"]),
+            ]
+            radar_title = "Lender profile: scale and breadth (each axis scaled to the largest selected)"
+        else:
+            axes = [
+                ("Approved ($M)", lambda s: s["amt"] / 1e6),
+                ("Approved deals", lambda s: s["deals"]),
+                ("Outstanding ($M)", lambda s: s["out"] / 1e6),
+                ("Lenders used", lambda s: s["lenders"]),
+                ("Exporters involved", lambda s: s["exporters"]),
+                ("Countries", lambda s: s["countries"]),
+                ("Years active", lambda s: s["active_years"]),
+            ]
+            radar_title = "Borrower profile: size and relationships (each axis scaled to the largest selected)"
+        values = {p: [round(f(s), 1) for _, f in axes] for p, s in stats.items()}
+        indicators = [(name, max(1.0, max(values[p][i] for p in picks) * 1.15)) for i, (name, _) in enumerate(axes)]
+        charts.radar(indicators, values, title=radar_title, height=380, key="lb_compare_radar")
+        
+        
 pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
 pt = pt.sort_values("approved_amount", ascending=False)
 pt["Share"] = pt["approved_amount"] / r_total * 100
