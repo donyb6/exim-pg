@@ -330,3 +330,23 @@ def share_over_time(categories, series, title=None, x_label="Fiscal year", heigh
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+    
+def radar(indicators, series, title=None, height=380, key=None):
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "item"},
+        "legend": {**_legend(True), "data": list(series)},
+        "radar": {
+            "indicator": [{"name": n, "max": m} for n, m in indicators],
+            "center": ["50%", "52%"],
+            "radius": "60%",
+        },
+        "series": [{
+            "type": "radar",
+            "data": [{"name": k, "value": v, "areaStyle": {"opacity": 0.2}} for k, v in series.items()],
+        }],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
