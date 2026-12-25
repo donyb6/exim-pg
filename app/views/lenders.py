@@ -7,6 +7,7 @@ from queries import entity_detail
 from ui import charts
 from ui.components import delta_pct, delta_pts, kpi, money, name_caveat, period_filters
 from ui.profile import selectable_table as _selectable_table
+from ui.groups import apply_groups, is_grouped
 
 st.title("Lenders & Borrowers")
 subtitle = st.empty()
@@ -16,11 +17,28 @@ years = sorted(df["fiscal_year"].unique().tolist())
 programs = sorted(df["program"].unique().tolist())
 
 y_min, y_max, selected = period_filters("lb", years, programs)
-selectable_table = partial(_selectable_table, loader=entity_detail, y_min=y_min, y_max=y_max, selected=selected)
 
 role = st.segmented_control("Show", ["Lenders", "Borrowers"], default="Lenders", key="lb_role", label_visibility="collapsed") or "Lenders"
 col = "lender" if role == "Lenders" else "borrower"
 single = role[:-1]
+
+group_on = False
+if role == "Lenders":
+    group_on = st.toggle(
+        "Group subsidiaries under their parent bank",
+        key="lb_group",
+        help="Merges names such as the different Wells Fargo or JPMorgan entities into one lender.",
+    )
+if group_on:
+    df = apply_groups(df, "lender")
+
+
+def loader():
+    x = entity_detail()
+    return apply_groups(x, "lender") if group_on else x
+
+
+selectable_table = partial(_selectable_table, loader=loader, y_min=y_min, y_max=y_max, selected=selected)
 
 scope = "All programs" if len(selected) == len(programs) else ", ".join(selected)
 subtitle.caption(f"{role} · {scope} · FY{y_min}–FY{y_max}")
@@ -41,6 +59,15 @@ r_total = ranked["approved_amount"].sum()
 unknown_share = (total - r_total) / total * 100
 
 by_party = ranked.groupby(col)["approved_amount"].sum().sort_values(ascending=False)
+if group_on:
+    with st.expander("Largest lender names not in any group yet"):
+        ungrouped = by_party[[not is_grouped(n) for n in by_party.index]].head(25)
+        st.dataframe(
+            ungrouped.rename("Approved amount ($M)").div(1e6).round(1).reset_index().rename(columns={col: "Lender"}),
+            hide_index=True,
+            width="stretch",
+        ) # To merge any of these into a parent, add a line to GROUPS in ui/groups.py
+
 top_name = by_party.index[0]
 top_share = by_party.iloc[0] / r_total * 100
 
