@@ -203,8 +203,24 @@ sub10 = ranked[ranked[col].isin(top10_names)]
 mix = sub10.pivot_table(index=col, columns="program", values="approved_amount", aggfunc="sum", fill_value=0).reindex(top10_names)
 row_total = mix.sum(axis=1)
 mix_pct = mix.div(row_total.where(row_total > 0), axis=0).fillna(0) * 100
-reach = sub10.groupby(col).agg(countries=("country_name", "nunique"), industries=("naics_sic_code", "nunique")).reindex(top10_names)
-
+named = lambda s: s[s != "Unknown"].nunique()
+if role == "Lenders":
+    reach = sub10.groupby(col).agg(**{
+        "Countries financed": ("country_name", named),
+        "Industries financed": ("naics_sic_code", named),
+        "Borrowers served": ("borrower", named),
+    }).reindex(top10_names)
+    reach_title = "Reach, top 10 lenders: countries, industries and borrowers financed"
+    reach_note = "how widely each lender has financed, counted over approved deals in the selected period."
+else:
+    reach = sub10.groupby(col).agg(**{
+        "Lenders used": ("lender", named),
+        "Exporters involved": ("exporter", named),
+        "Countries": ("country_name", named),
+    }).reindex(top10_names)
+    reach_title = "Footprint, top 10 borrowers: lenders used, exporters involved and countries"
+    reach_note = "how many lenders have financed each borrower, how many exporters its deals involve, and in how many countries."
+    
 s1, s2 = st.columns(2)
 with s1:
     charts.bar(
@@ -220,8 +236,8 @@ with s1:
 with s2:
     charts.bar(
         reach.index,
-        {"Countries": reach["countries"], "Industries": reach["industries"]},
-        title=f"Reach, top 10 {role.lower()}: countries and industries financed",
+        {c: reach[c] for c in reach.columns},
+        title=reach_title,
         x_label=single,
         horizontal=True,
         height=420,
@@ -229,7 +245,7 @@ with s2:
     )
 st.caption(
     "Left: a bar of one colour is a specialist in a single program, and a bar split across colours is a generalist. "
-    "Right: how widely each name has lent or borrowed, counted over approved deals in the selected period."
+    f"Right: {reach_note}"
 )
 
 pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
