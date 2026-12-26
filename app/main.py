@@ -17,6 +17,7 @@ pages = [
     st.Page(BASE / "views" / "markets.py", title="Markets", icon=":material/public:"),
     st.Page(BASE / "views" / "exporters.py", title="Exporters & Industries", icon=":material/factory:"),
     st.Page(BASE / "views" / "lenders.py", title="Lenders & Borrowers", icon=":material/business:"),
+    st.Page(BASE / "views" / "exposure.py", title="Exposure", icon=":material/monitoring:"),
 ]
 
 st.navigation(pages, position="top").run()
