@@ -7,6 +7,8 @@ from ui import charts, maps
 from ui.components import delta_pct, delta_pts, kpi, money, name_caveat, period_filters
 from functools import partial
 from ui.profile import selectable_table as _selectable_table
+from ui.profile import UNNAMED
+from ui.sectors import sector_of
 
 
 st.title("Exporters & Industries")
@@ -146,6 +148,38 @@ with c2:
         height=420,
         key="ex_inclusion",
     )
+
+# sector roll up
+sec = a.assign(sector=a["naics_sic_code"].map(sector_of))
+sec_tot = sec.groupby("sector")["approved_amount"].sum().sort_values(ascending=False)
+sec_year = sec.groupby(["fiscal_year", "sector"])["approved_amount"].sum().unstack(fill_value=0).reindex(year_list, fill_value=0)
+sec_share = sec_year.div(sec_year.sum(axis=1).where(sec_year.sum(axis=1) > 0), axis=0).fillna(0) * 100
+top_sec = sec_tot.head(6).index.tolist()
+
+s1, s2 = st.columns(2)
+with s1:
+    charts.bar(
+        sec_tot.index,
+        {"Approved amount ($M)": (sec_tot / 1e6).round(1)},
+        title="Approved amount by sector ($M)",
+        x_label="Sector",
+        horizontal=True,
+        height=460,
+        key="ex_sector_bar",
+    )
+with s2:
+    charts.share_over_time(
+        year_list,
+        {n: sec_share[n].round(1) for n in top_sec},
+        title="Sector mix over time, top 6 sectors (% of approved amount)",
+        height=460,
+        key="ex_sector_time",
+    )
+st.caption(
+    "Sectors come from the first two digits of the industry code (NAICS). Older 4-digit SIC codes are mapped to the nearest sector, "
+    "so treat their sector as approximate. The space above the shaded areas is every sector outside the top 6."
+)
+
 
 # Tables
 share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
