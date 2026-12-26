@@ -382,6 +382,51 @@ if len(picks) >= 2:
         indicators = [(name, max(1.0, max(values[p][i] for p in picks) * 1.15)) for i, (name, _) in enumerate(axes)]
         charts.radar(indicators, values, title=radar_title, height=380, key="lb_compare_radar")
         
+# Pipeline quality and loan rates
+named = d[d[col] != "Unknown"]
+py = named.groupby("fiscal_year")[["deals_approved", "deals_declined", "deals_cancelled"]].sum().reindex(year_list, fill_value=0)
+py_all = py["deals_approved"] + py["deals_cancelled"]
+py_rec = py_all + py["deals_declined"]
+cancel_y = (py["deals_cancelled"] / py_all.where(py_all > 0) * 100).fillna(0)
+decline_y = (py["deals_declined"] / py_rec.where(py_rec > 0) * 100).fillna(0)
+
+q1, q2 = st.columns(2)
+with q1:
+    charts.line(
+        year_list,
+        {"Cancelled (% of approved)": cancel_y.round(1), "Declined (% of decided)": decline_y.round(2)},
+        title=f"Pipeline friction by fiscal year, all named {role.lower()} (%)",
+        height=420,
+        key="lb_pipeline_year",
+    )
+with q2:
+    rated = named[named["rated_deals"] > 0]
+    if rated.empty:
+        st.info("No loan interest rates recorded for this selection. Rates exist only for direct loans.")
+    else:
+        ry = rated.groupby("fiscal_year").agg(
+            w=("rate_weighted_sum", "sum"),
+            amt=("rated_amount", "sum"),
+            lo=("min_rate", "min"),
+            hi=("max_rate", "max"),
+        ).reindex(year_list)
+        avg_rate = ry["w"] / ry["amt"].where(ry["amt"] > 0)
+        charts.line(
+            year_list,
+            {
+                "Average (weighted by loan size)": avg_rate.round(2),
+                "Lowest": ry["lo"].round(2),
+                "Highest": ry["hi"].round(2),
+            },
+            title=f"Loan interest rate by fiscal year, {role.lower()} with direct loans (%)",
+            height=420,
+            key="lb_rates",
+        )
+st.caption(
+    "Left: declined deals as a share of all decided deals, and cancelled deals as a share of everything approved. "
+    "Right: rates exist only for direct loans, a small part of EXIM's business, so years without loans show a gap. "
+    "The average is weighted by loan amount. Both charts follow the Lenders/Borrowers switch, the period bar and the Programs filter."
+)
         
 pt = ranked.groupby(col, as_index=False)[["deals_approved", "approved_amount", "disbursed_amount", "outstanding_amount"]].sum()
 pt = pt.sort_values("approved_amount", ascending=False)
