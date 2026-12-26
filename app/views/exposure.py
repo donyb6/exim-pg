@@ -1,0 +1,166 @@
+from datetime import date
+
+import streamlit as st
+
+from queries import entity_detail, exposure_detail
+from ui import charts
+from ui.components import delta_pct, delta_pts, kpi, money, period_filters
+
+st.title("Exposure")
+subtitle = st.empty()
+
+df = exposure_detail()
+years = sorted(df["fiscal_year"].unique().tolist())
+programs = sorted(df["program"].unique().tolist())
+
+y_min, y_max, selected = period_filters("xp", years, programs)
+scope = "All programs" if len(selected) == len(programs) else ", ".join(selected)
+subtitle.caption(f"{scope} · deals approved in FY{y_min}–FY{y_max} · figures as of the date EXIM generated the dataset")
+
+d = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(selected)]
+if d.empty:
+    st.info("No approved deals match the selected filters.")
+    st.stop()
+
+this_year = date.today().year
+cols = ["deals_approved", "approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]
+year_list = sorted(d["fiscal_year"].unique())
+yr = d.groupby("fiscal_year")[cols].sum().reindex(year_list, fill_value=0)
+
+tot_out = d["outstanding_amount"].sum()
+tot_dis = d["disbursed_amount"].sum()
+out_pct_s = (yr["outstanding_amount"] / yr["disbursed_amount"].where(yr["disbursed_amount"] > 0) * 100).fillna(0)
+by_country = d.groupby("country_name")["outstanding_amount"].sum().sort_values(ascending=False)
+c_year = d.groupby(["fiscal_year", "country_name"])["outstanding_amount"].sum()
+top5_s = c_year.groupby(level=0).apply(lambda s: s.nlargest(5).sum() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
+top5_share = by_country.head(5).sum() / tot_out * 100 if tot_out else 0
+soon = d[d["expiry_year"].between(this_year, this_year + 1)]["outstanding_amount"].sum()
+past = d[d["expiry_year"] < this_year]["outstanding_amount"].sum()
+
+k = st.columns(6)
+kpi(k[0], "Outstanding exposure", money(tot_out), yr["outstanding_amount"], delta_pct(yr["outstanding_amount"]),
+    "Disbursed money that has not been repaid yet. The badge compares the latest approval year with the one before it.",
+    chart=None, delta_color="inverse")
+kpi(k[1], "Outstanding of disbursed", f"{tot_out / tot_dis * 100 if tot_dis else 0:.1f}%", out_pct_s, delta_pts(out_pct_s),
+    "Share of everything disbursed that is still unpaid. Recent approval years naturally have more left to repay.",
+    chart=None, delta_color="inverse")
+kpi(k[2], "Undisbursed", money(d["undisbursed_amount"].sum()), yr["undisbursed_amount"], delta_pct(yr["undisbursed_amount"]),
+    "Approved money not yet paid out. It is a commitment that could still become exposure.",
+    chart=None, delta_color="off")
+kpi(k[3], f"Expiring by {this_year + 1}", money(soon), [], None,
+    f"Outstanding exposure on deals whose expiration year is {this_year} or {this_year + 1}.",
+    chart=None)
+kpi(k[4], "Past expiry", money(past), [], f"{past / tot_out * 100 if tot_out else 0:.1f}% of outstanding",
+    f"Outstanding exposure on deals whose expiration year is before {this_year}. Often a sign of late repayments or records that were not updated.",
+    chart=None)
+kpi(k[5], "Top-5 countries", f"{top5_share:.1f}%", top5_s, delta_pts(top5_s),
+    "Share of outstanding exposure sitting in the five countries with the most exposure.",
+    chart=None, delta_color="inverse")
+
+a1, a2 = st.columns(2)
+with a1:
+    bp = d.groupby("program")[cols].sum().sort_values("approved_amount", ascending=False)
+    repaid = (bp["disbursed_amount"] - bp["outstanding_amount"]).clip(lower=0)
+    charts.bar(
+        bp.index,
+        {
+            "Repaid": (repaid / 1e6).round(1),
+            "Outstanding": (bp["outstanding_amount"] / 1e6).round(1),
+            "Undisbursed": (bp["undisbursed_amount"] / 1e6).round(1),
+        },
+        title="Where each program's money stands ($M)",
+        x_label="Program",
+        stacked=True,
+        horizontal=True,
+        height=420,
+        key="xp_program_money",
+    )
+with a2:
+    mw = d.dropna(subset=["expiry_year"]).pivot_table(
+        index="expiry_year", columns="program", values="outstanding_amount", aggfunc="sum", fill_value=0
+    ).sort_index()
+    charts.bar(
+        mw.index.astype(int),
+        {p: (mw[p] / 1e6).round(1) for p in mw.columns},
+        title="Maturity wall: outstanding exposure by expiry year ($M)",
+        x_label="Expiry year",
+        stacked=True,
+        height=420,
+        key="xp_maturity",
+    )
+
+b1, b2 = st.columns(2)
+with b1:
+    top_c = by_country[by_country > 0].head(15)
+    charts.bar(
+        top_c.index,
+        {"Outstanding ($M)": (top_c / 1e6).round(1)},
+        title="Top 15 countries by outstanding exposure ($M)",
+        x_label="Country",
+        horizontal=True,
+        height=460,
+        key="xp_countries",
+    )
+with b2:
+    charts.line(
+        year_list,
+        {"Outstanding as % of disbursed": out_pct_s.round(1)},
+        title="Repayment progress by approval year: share still outstanding (%)",
+        height=460,
+        key="xp_vintage",
+    )
+
+ent = entity_detail()
+ent = ent[ent["fiscal_year"].between(y_min, y_max) & ent["program"].isin(selected)]
+c1, c2 = st.columns(2)
+with c1:
+    who = st.segmented_control("Rank by", ["Lenders", "Borrowers", "Exporters"], default="Lenders", key="xp_who", label_visibility="collapsed") or "Lenders"
+    wc = {"Lenders": "lender", "Borrowers": "borrower", "Exporters": "exporter"}[who]
+    rank = ent[ent[wc] != "Unknown"].groupby(wc)["outstanding_amount"].sum().sort_values(ascending=False)
+    rank = rank.drop(["Multiple - Exporters"], errors="ignore").head(10)
+    rank = rank[rank > 0]
+    if rank.empty:
+        st.info("No outstanding exposure for named parties in this selection.")
+    else:
+        charts.bar(
+            rank.index,
+            {"Outstanding ($M)": (rank / 1e6).round(1)},
+            title=f"Who carries the exposure: top 10 {who.lower()} ($M)",
+            x_label=who[:-1],
+            horizontal=True,
+            height=380,
+            key="xp_who_chart",
+        )
+with c2:
+    hm = d.groupby(["program", "term"], as_index=False)["outstanding_amount"].sum()
+    hm["outstanding_amount"] = (hm["outstanding_amount"] / 1e6).round(1)
+    charts.heatmap(
+        hm.rename(columns={"program": "Program", "term": "Term", "outstanding_amount": "Outstanding ($M)"}),
+        "Term", "Program", "Outstanding ($M)",
+        title="Outstanding exposure by program and term ($M)",
+        height=420,
+        key="xp_heatmap",
+    )
+
+ct = d.groupby("country_name", as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]].sum()
+ct["Outstanding of disbursed"] = ct["outstanding_amount"] / ct["disbursed_amount"].where(ct["disbursed_amount"] > 0) * 100
+ct["Share of outstanding"] = ct["outstanding_amount"] / tot_out * 100 if tot_out else 0
+ct = ct.sort_values("outstanding_amount", ascending=False)
+for c in ("approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"):
+    ct[c] = (ct[c] / 1e6).round(1)
+ct = ct.rename(columns={
+    "country_name": "Country", "approved_amount": "Approved ($M)", "disbursed_amount": "Disbursed ($M)",
+    "undisbursed_amount": "Undisbursed ($M)", "outstanding_amount": "Outstanding ($M)",
+})
+with st.container(border=True):
+    st.markdown(f"**Exposure by country** ({len(ct)})")
+    st.dataframe(
+        ct[["Country", "Approved ($M)", "Disbursed ($M)", "Undisbursed ($M)", "Outstanding ($M)", "Outstanding of disbursed", "Share of outstanding"]],
+        hide_index=True,
+        height=340,
+        width="stretch",
+        column_config={
+            "Outstanding of disbursed": st.column_config.NumberColumn(format="%.1f%%"),
+            "Share of outstanding": st.column_config.ProgressColumn("Share of outstanding", format="%.1f%%", min_value=0, max_value=100),
+        },
+    )
