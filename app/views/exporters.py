@@ -230,6 +230,53 @@ else:
         "The first fiscal year is skipped because every exporter would count as new. It follows the Programs filter, and the period bar picks which years are shown."
     )
 
+# industry movers
+st.markdown("**Industry movers**")
+mv1, mv2, _ = st.columns([1, 1, 3])
+base_y = mv1.selectbox("From", years, index=0, key="ex_mv_from", format_func=lambda y: f"FY{y}")
+target_y = mv2.selectbox("To", years, index=min(1, len(years) - 1), key="ex_mv_to", format_func=lambda y: f"FY{y}")
+if base_y == target_y:
+    st.info("Pick two different fiscal years to compare.")
+else:
+    scoped = df[df["program"].isin(selected) & (df["product_description"].fillna("Unknown") != "Unknown")]
+    cur = scoped[scoped["fiscal_year"] == target_y].groupby("product_description")["approved_amount"].sum()
+    prv = scoped[scoped["fiscal_year"] == base_y].groupby("product_description")["approved_amount"].sum()
+    chg = cur.sub(prv, fill_value=0)
+    chg = chg[chg != 0]
+    if chg.empty:
+        st.info("No change between these two fiscal years for the selected programs.")
+    else:
+        movers = pd.concat([chg.nlargest(8), chg.nsmallest(8)])
+        movers = movers[~movers.index.duplicated()].sort_values(ascending=False)
+        v1, v2 = st.columns(2)
+        with v1:
+            charts.bar(
+                [short(i) for i in movers.index],
+                {"Grew": (movers.clip(lower=0) / 1e6).round(1), "Shrank": (movers.clip(upper=0) / 1e6).round(1)},
+                title=f"Biggest industry changes: FY{base_y} to FY{target_y} ($M)",
+                x_label="Industry",
+                stacked=True,
+                horizontal=True,
+                height=520,
+                key="ex_ind_movers",
+            )
+        with v2:
+            from_col, to_col = f"FY{base_y} ($M)", f"FY{target_y} ($M)"
+            tbl = pd.DataFrame({
+                "Industry": chg.index,
+                from_col: (prv.reindex(chg.index, fill_value=0) / 1e6).round(1).values,
+                to_col: (cur.reindex(chg.index, fill_value=0) / 1e6).round(1).values,
+            })
+            tbl["Change ($M)"] = (tbl[to_col] - tbl[from_col]).round(1)
+            tbl["Change (%)"] = (tbl["Change ($M)"] / tbl[from_col].where(tbl[from_col] > 0) * 100).round(1)
+            tbl = tbl.sort_values("Change ($M)", key=abs, ascending=False)
+            with st.container(border=True):
+                st.markdown(f"**All industry changes** ({len(tbl):,})")
+                st.dataframe(tbl, hide_index=True, height=440, width="stretch")
+    st.caption(
+        "Compares exactly two fiscal years and ignores the period bar, but follows the Programs filter. "
+        "A blank percentage means the industry had nothing approved in the first year."
+    )
 
 # Tables
 share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
