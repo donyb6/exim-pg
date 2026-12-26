@@ -86,6 +86,25 @@ def profile_dialog(kind, title, df):
     m[5].metric("Cancelled deals", f"{int(s['deals_cancelled']):,}", border=True)
 
     yr = df.groupby("fiscal_year", as_index=False)[cols].sum().sort_values("fiscal_year")
+    total_amt = df["approved_amount"].sum()
+    active = yr[yr["approved_amount"] > 0]
+    notes = []
+    if not active.empty:
+        peak = active.loc[active["approved_amount"].idxmax()]
+        notes.append(
+            f"Active **FY{int(active['fiscal_year'].min())}–FY{int(active['fiscal_year'].max())}**, "
+            f"with approved amount peaking in **FY{int(peak['fiscal_year'])}** ({money(peak['approved_amount'])})."
+        )
+    for rcol, _, singular in cfg["relations"]:
+        known = df[~df[rcol].isin(UNNAMED)].groupby(rcol)["approved_amount"].sum().sort_values(ascending=False)
+        if len(known) and total_amt > 0 and known.iloc[0] > 0:
+            notes.append(
+                f"Top {singular}: **{short(str(known.index[0]), 40)}**, "
+                f"{known.iloc[0] / total_amt * 100:.1f}% of approved amount (out of {len(known):,} named)."
+            )
+    with st.container(border=True):
+        for note in notes:
+            st.markdown(f"- {note}")
     a1, a2 = st.columns(2)
     with a1:
         charts.bar(
@@ -143,6 +162,49 @@ def profile_dialog(kind, title, df):
                     height=300,
                     key=f"pf_{kind}_top_{col}",
                 )
+        ot_col, ot_label = cfg["over_time"]
+    ot_top = df[~df[ot_col].isin(UNNAMED)].groupby(ot_col)["approved_amount"].sum().nlargest(5).index
+    ot = df[df[ot_col].isin(ot_top)].pivot_table(
+        index="fiscal_year", columns=ot_col, values="approved_amount", aggfunc="sum", fill_value=0
+    ).sort_index()
+    if len(ot) > 1:
+        charts.area(
+            ot.index,
+            {short(str(n), 28): (ot[n] / 1e6).round(1) for n in ot.columns},
+            title=f"Top 5 {ot_label} over time ($M)",
+            height=300,
+            key=f"pf_{kind}_over_time",
+        )
+
+    st.markdown("**Who they work with**")
+    tabs = st.tabs([label for _, label, _ in cfg["relations"]])
+    for tab, (rcol, label, singular) in zip(tabs, cfg["relations"]):
+        with tab:
+            rel = (
+                df[~df[rcol].isin(UNNAMED)]
+                .groupby(rcol, as_index=False)[["deals_approved", "approved_amount", "outstanding_amount"]]
+                .sum()
+            )
+            rel = rel[rel["deals_approved"] > 0].sort_values("approved_amount", ascending=False)
+            if rel.empty:
+                st.caption("Nothing recorded for this selection.")
+                continue
+            rel["Share"] = rel["approved_amount"] / total_amt * 100 if total_amt else 0
+            for c in ("approved_amount", "outstanding_amount"):
+                rel[c] = (rel[c] / 1e6).round(1)
+            name_col = singular.capitalize()
+            rel = rel.rename(columns={
+                rcol: name_col, "deals_approved": "Approved deals",
+                "approved_amount": "Approved amount ($M)", "outstanding_amount": "Outstanding ($M)",
+            })
+            st.caption(f"{len(rel):,} {label.lower()}")
+            st.dataframe(
+                rel[[name_col, "Approved deals", "Approved amount ($M)", "Share", "Outstanding ($M)"]],
+                hide_index=True,
+                height=260,
+                width="stretch",
+                column_config={"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)},
+            )
 
 
 def selectable_table(table, show_cols, state_key, kind, keys, column_config, loader, y_min, y_max, selected):
