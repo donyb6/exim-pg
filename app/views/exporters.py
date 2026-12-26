@@ -180,6 +180,56 @@ st.caption(
     "so treat their sector as approximate. The space above the shaded areas is every sector outside the top 6."
 )
 
+# exporter lifecycle
+pf = df[df["program"].isin(selected) & (df["approved_amount"] > 0) & ~df["exporter"].isin(UNNAMED)]
+sets = {y: set(pf.loc[pf["fiscal_year"] == y, "exporter"]) for y in years}
+first_seen = pf.groupby("exporter")["fiscal_year"].min()
+life_rows = []
+for y in [y for y in year_list if y > years[0]]:
+    cur, prev = sets.get(y, set()), sets.get(y - 1, set())
+    new_n = sum(1 for e in cur if first_seen[e] == y)
+    ret_n = len(cur & prev)
+    life_rows.append({
+        "year": y,
+        "New": new_n,
+        "Returning": ret_n,
+        "Came back": len(cur) - ret_n - new_n,
+        "Dropped out": -len(prev - cur),
+        "retention": ret_n / len(prev) * 100 if prev else 0,
+        "new_share": new_n / len(cur) * 100 if cur else 0,
+    })
+life = pd.DataFrame(life_rows)
+
+if life.empty:
+    st.info("Pick at least two fiscal years to see the exporter lifecycle.")
+else:
+    l1, l2 = st.columns([3, 2])
+    with l1:
+        charts.bar(
+            life["year"],
+            {c: life[c] for c in ("New", "Returning", "Came back", "Dropped out")},
+            title="Exporters by status each year (bars below zero dropped out)",
+            stacked=True,
+            height=420,
+            key="ex_life_status",
+        )
+    with l2:
+        charts.line(
+            life["year"],
+            {
+                "Retention (% of last year's exporters)": life["retention"].round(1),
+                "New (% of this year's exporters)": life["new_share"].round(1),
+            },
+            title="Retention and renewal (%)",
+            height=420,
+            key="ex_life_rates",
+        )
+    st.caption(
+        "New: first approved deal ever. Returning: also active the year before. Came back: active earlier but not last year. "
+        "Dropped out: active last year, absent this year. Names marked Unknown or Multiple - Exporters are left out. "
+        "The first fiscal year is skipped because every exporter would count as new. It follows the Programs filter, and the period bar picks which years are shown."
+    )
+
 
 # Tables
 share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
