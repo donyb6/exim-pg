@@ -7,28 +7,66 @@ ENTITY = {
     "industry": {
         "title_col": "product_description",
         "tops": [("exporter", "Top 5 exporters ($M)", "Exporter"), ("country_name", "Top 5 markets ($M)", "Country")],
+        "relations": [
+            ("exporter", "Exporters", "exporter"),
+            ("lender", "Financial institutions", "financial institution"),
+            ("borrower", "Borrowers", "borrower"),
+            ("country_name", "Markets", "market"),
+            ("state_name", "Locations", "location"),
+        ],
+        "over_time": ("exporter", "exporters"),
     },
     "exporter": {
         "title_col": "exporter",
         "tops": [("product_description", "Top 5 industries ($M)", "Industry"), ("country_name", "Top 5 markets ($M)", "Country")],
+        "relations": [
+            ("lender", "Financial institutions", "financial institution"),
+            ("borrower", "Borrowers", "borrower"),
+            ("product_description", "Industries", "industry"),
+            ("country_name", "Markets", "market"),
+        ],
+        "over_time": ("lender", "financial institutions"),
     },
     "location": {
         "title_col": "state_name",
         "tops": [("exporter", "Top 5 exporters ($M)", "Exporter"), ("product_description", "Top 5 industries ($M)", "Industry")],
+        "relations": [
+            ("exporter", "Exporters", "exporter"),
+            ("lender", "Financial institutions", "financial institution"),
+            ("product_description", "Industries", "industry"),
+            ("country_name", "Markets", "market"),
+        ],
+        "over_time": ("exporter", "exporters"),
     },
     "lender": {
         "title_col": "lender",
         "tops": [("borrower", "Top 5 borrowers ($M)", "Borrower"), ("country_name", "Top 5 markets ($M)", "Country")],
+        "relations": [
+            ("borrower", "Borrowers", "borrower"),
+            ("exporter", "Exporters", "exporter"),
+            ("product_description", "Industries", "industry"),
+            ("country_name", "Markets", "market"),
+        ],
+        "over_time": ("borrower", "borrowers"),
     },
     "borrower": {
         "title_col": "borrower",
         "tops": [("lender", "Top 5 lenders ($M)", "Lender"), ("country_name", "Top 5 markets ($M)", "Country")],
+        "relations": [
+            ("lender", "Financial institutions", "financial institution"),
+            ("exporter", "Exporters", "exporter"),
+            ("product_description", "Industries", "industry"),
+            ("country_name", "Markets", "market"),
+        ],
+        "over_time": ("lender", "financial institutions"),
     },
 }
 
 
 def short(s, n=32):
     return s if len(s) <= n else s[: n - 1] + "…"
+
+UNNAMED = {"Unknown", "Multiple - Exporters"}
 
 
 @st.dialog("Profile", width="large")
