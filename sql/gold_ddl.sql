@@ -356,3 +356,20 @@ WHERE b.fiscal_year IS NOT NULL
 GROUP BY b.fiscal_year, b.program, b.term, b.country_name,
     COALESCE(ec.company_name, 'Unknown'), COALESCE(lc.company_name, 'Unknown'), COALESCE(bc.company_name, 'Unknown'),
     b.state_code, b.state_name, b.naics_sic_code, b.product_description;
+
+
+CREATE VIEW gold.v_exposure_detail AS
+SELECT
+    fiscal_year,
+    program,
+    term,
+    country_name,
+    EXTRACT(YEAR FROM expiration_date)::INTEGER AS expiry_year,
+    COUNT(*) AS deals_approved,
+    COALESCE(SUM(approved_declined_amount), 0) AS approved_amount,
+    COALESCE(SUM(disbursed_shipped_amount), 0) AS disbursed_amount,
+    COALESCE(SUM(undisbursed_exposure_amount), 0) AS undisbursed_amount,
+    COALESCE(SUM(outstanding_exposure_amount), 0) AS outstanding_amount
+FROM gold.v_deal_base
+WHERE fiscal_year IS NOT NULL AND is_active
+GROUP BY fiscal_year, program, term, country_name, EXTRACT(YEAR FROM expiration_date)::INTEGER;
