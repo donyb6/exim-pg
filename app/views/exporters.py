@@ -339,6 +339,46 @@ else:
         "The three types can overlap, so they don't add up to 100%. "
         f"Only industries with at least ${incl_min:,.0f}M approved are ranked, so a tiny industry with one deal can't top the chart."
     )    
+    
+# industry to market flow
+st.markdown("**Where each industry sells**")
+fl, _ = st.columns(2)
+with fl:
+    f1, f2 = st.columns([3, 2], vertical_alignment="bottom")
+    n_ind = f1.slider("Industries shown", 3, 15, 8, key="ex_flow_n")
+    no_us = f2.toggle("Leave out the US", key="ex_flow_no_us")
+
+ent = entity_detail()
+ent = ent[
+    ent["fiscal_year"].between(y_min, y_max)
+    & ent["program"].isin(selected)
+    & (ent["approved_amount"] > 0)
+    & (ent["product_description"].fillna("Unknown") != "Unknown")
+    & (ent["country_name"].fillna("Unknown") != "Unknown")
+]
+if no_us:
+    ent = ent[~ent["country_name"].str.contains("United States", case=False, na=False)]
+
+if ent.empty:
+    st.info("No industry-to-market data for this selection.")
+else:
+    ind_rank = ent.groupby("product_description")["approved_amount"].sum().sort_values(ascending=False)
+    sub = ent[ent["product_description"].isin(ind_rank.head(n_ind).index)]
+    top_c = sub.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False).head(12).index
+    sub = sub.assign(
+        source=sub["product_description"].map(short),
+        target=sub["country_name"].where(sub["country_name"].isin(top_c), "Other markets"),
+    )
+    links = sub.groupby(["source", "target"], as_index=False)["approved_amount"].sum()
+    links = links.rename(columns={"approved_amount": "value"})
+    links["value"] = (links["value"] / 1e6).round(1)
+    links = links[links["value"] > 0]
+    charts.sankey(links, title="Industries to markets ($M approved)", height=520, key="ex_flow")
+    covered = sub["approved_amount"].sum() / ent["approved_amount"].sum() * 100
+    st.caption(
+        f"The top {n_ind} industries make up {covered:.1f}% of the approved amount shown. "
+        "Markets outside the 12 largest are grouped as 'Other markets'. Hover over a block or band to follow one industry or country."
+    )
 
 # Tables
 share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
