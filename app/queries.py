@@ -55,3 +55,7 @@ def exporter_detail():
 
 def entity_detail():
     return _run("SELECT * FROM gold.v_entity_detail")
+
+
+def exposure_detail():
+    return _run("SELECT * FROM gold.v_exposure_detail")
