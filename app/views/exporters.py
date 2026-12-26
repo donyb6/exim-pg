@@ -277,6 +277,68 @@ else:
         "Compares exactly two fiscal years and ignores the period bar, but follows the Programs filter. "
         "A blank percentage means the industry had nothing approved in the first year."
     )
+    
+# inclusion by industry
+st.markdown("**Inclusion by industry**")
+ic1, ic2, _ = st.columns([2, 2, 2])
+ic1, ic2, _ = st.columns([2, 1.6, 3], vertical_alignment="top")
+ctrl, _ = st.columns(2)
+with ctrl:
+    ic1, ic2 = st.columns([3, 2])
+    with ic1:
+        incl_kind = st.segmented_control(
+            "Ownership type",
+            ["Small business", "Woman-owned", "Minority-owned"],
+            default="Small business",
+            key="ex_incl_kind",
+        ) or "Small business"
+    with ic2:
+        incl_min = st.number_input("Minimum approved ($M)", min_value=0, value=100, step=50, key="ex_incl_min")
+
+incl_col = {"Small business": "small_business_amount", "Woman-owned": "woman_owned_amount", "Minority-owned": "minority_owned_amount"}[incl_kind]
+ia = (
+    a[a["product_description"].fillna("Unknown") != "Unknown"]
+    .groupby("product_description")[["approved_amount", "small_business_amount", "woman_owned_amount", "minority_owned_amount"]]
+    .sum()
+)
+ia = ia[ia["approved_amount"] >= incl_min * 1e6]
+if ia.empty:
+    st.info("No industry reaches that minimum. Lower it to see more.")
+else:
+    shares = pd.DataFrame({
+        "Small business": ia["small_business_amount"] / ia["approved_amount"] * 100,
+        "Woman-owned": ia["woman_owned_amount"] / ia["approved_amount"] * 100,
+        "Minority-owned": ia["minority_owned_amount"] / ia["approved_amount"] * 100,
+    })
+    n1, n2 = st.columns(2)
+    with n1:
+        top_share = shares[incl_kind].nlargest(15)
+        charts.bar(
+            [short(i) for i in top_share.index],
+            {f"{incl_kind} share (%)": top_share.round(1)},
+            title=f"Industries with the highest {incl_kind.lower()} share (%)",
+            x_label="Industry",
+            horizontal=True,
+            height=480,
+            key="ex_incl_top",
+        )
+    with n2:
+        big = ia["approved_amount"].nlargest(10).index
+        sh = shares.loc[big]
+        charts.bar(
+            [short(i) for i in big],
+            {c: sh[c].round(1) for c in sh.columns},
+            title="Ownership shares, 10 largest industries (%)",
+            x_label="Industry",
+            horizontal=True,
+            height=480,
+            key="ex_incl_big",
+        )
+    st.caption(
+        f"Share of each industry's approved amount that supported {incl_kind.lower()} companies. "
+        "The three types can overlap, so they don't add up to 100%. "
+        f"Only industries with at least ${incl_min:,.0f}M approved are ranked, so a tiny industry with one deal can't top the chart."
+    )    
 
 # Tables
 share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
