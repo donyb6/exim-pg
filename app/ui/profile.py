@@ -207,23 +207,24 @@ def profile_dialog(kind, title, df):
             )
 
 
+@st.fragment
 def selectable_table(table, show_cols, state_key, kind, keys, column_config, loader, y_min, y_max, selected):
-    picked = (st.session_state.get(state_key) or {}).get("selection", {}).get("rows", [])
-    note, btn = st.columns([6, 1.2], vertical_alignment="center")
-    note.caption("Select a row, then press View for its detailed breakdown.")
-    view = btn.button("View", icon=":material/open_in_full:", key=f"{state_key}_view", disabled=not picked, width="stretch")
-    st.dataframe(
-        table[show_cols],
-        hide_index=True,
-        height=340,
-        width="stretch",
-        column_config=column_config,
-        on_select="rerun",
-        selection_mode="single-row",
-        key=state_key,
-    )
-    if view and picked:
-        row = table.iloc[picked[0]]
+    data = table[show_cols].copy()
+    data.insert(0, "View", ":material/open_in_full: View")
+    click_key, open_key = f"{state_key}_click", f"{state_key}_open"
+
+    def on_view():
+        st.session_state[open_key] = st.session_state[click_key]["row"]
+
+    cfg = {
+        **column_config,
+        "View": st.column_config.ButtonColumn("", type="tertiary", on_click=on_view, key=click_key, width="small"),
+    }
+    st.dataframe(data, hide_index=True, height=340, width="stretch", column_config=cfg)
+
+    idx = st.session_state.pop(open_key, None)
+    if idx is not None:
+        row = table.iloc[idx]
         filters = {raw: row[shown] for raw, shown in keys.items()}
         df = loader()
         df = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(selected)]
