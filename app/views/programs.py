@@ -208,31 +208,37 @@ def show_policy(row, trend):
         )
 
 
+@st.fragment
+def policy_table(pt, pt_df):
+    data = pt[["policy_type", "policy_type_description", "deals_approved", "approved_amount", "deals_declined", "outstanding_amount"]].copy()
+    data["approved_amount"] = (data["approved_amount"] / 1e6).round(1)
+    data["outstanding_amount"] = (data["outstanding_amount"] / 1e6).round(1)
+    data.columns = ["Policy type", "Description", "Approved deals", "Approved amount ($M)", "Declined deals", "Outstanding ($M)"]
+    data.insert(0, "View", ":material/open_in_full: View")
+
+    def on_view():
+        st.session_state["pt_open"] = st.session_state["pt_click"]["row"]
+
+    with st.container(border=True):
+        st.markdown(f"**All insurance policy types** ({len(pt)})")
+        st.dataframe(
+            data,
+            hide_index=True,
+            height=340,
+            width="stretch",
+            column_config={"View": st.column_config.ButtonColumn("", type="tertiary", on_click=on_view, key="pt_click", width="small")},
+        )
+    idx = st.session_state.pop("pt_open", None)
+    if idx is not None:
+        row = pt.iloc[idx]
+        trend = pt_df[pt_df["policy_type"] == row["policy_type"]].groupby("fiscal_year", as_index=False)["approved_amount"].sum()
+        show_policy(row.to_dict(), trend)
+
+
 if pt.empty:
     st.info("No insurance policy types in the selected programs.")
 else:
-    with st.container(border=True):
-        st.markdown(f"**All insurance policy types** ({len(pt)})")
-        widths = [1, 3, 1.2, 1.6, 1.2, 1.6, 1.1]
-        head = st.columns(widths)
-        for c, label in zip(head, ["Policy type", "Description", "Approved deals", "Approved amount", "Declined deals", "Outstanding", ""]):
-            c.caption(label)
-        with st.container(height=340, border=False):
-            for _, row in pt.iterrows():
-                cells = st.columns(widths, vertical_alignment="center")
-                cells[0].markdown(f"**{row['policy_type']}**")
-                cells[1].caption(row["policy_type_description"])
-                cells[2].write(f"{int(row['deals_approved']):,}")
-                cells[3].write(money(row["approved_amount"]))
-                cells[4].write(f"{int(row['deals_declined']):,}")
-                cells[5].write(money(row["outstanding_amount"]))
-                if cells[6].button("Expand", key=f"pt_expand_{row['policy_type']}"):
-                    trend = (
-                        pt_df[pt_df["policy_type"] == row["policy_type"]]
-                        .groupby("fiscal_year", as_index=False)["approved_amount"]
-                        .sum()
-                    )
-                    show_policy(row.to_dict(), trend)
+    policy_table(pt, pt_df)
                 
                 
 t = d.groupby("program", as_index=False)[num].sum()
