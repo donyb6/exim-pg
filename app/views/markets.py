@@ -311,23 +311,33 @@ t = t.rename(columns={
     "disbursed_amount": "Disbursed ($M)",
     "outstanding_amount": "Outstanding ($M)",
 })
-picked = (st.session_state.get("mk_table") or {}).get("selection", {}).get("rows", [])
-with st.container(border=True):
-    head, b_exp, b_piv = st.columns([5, 1.4, 1.6], vertical_alignment="center")
-    head.markdown(f"**All markets** ({len(t)}) · select a row, then View")
-    expand = b_exp.button("View", icon=":material/open_in_full:", key="mk_expand", disabled=not picked, width="stretch")
-    if b_piv.button("Pivot table", icon=":material/pivot_table_chart:", key="mk_pivot", width="stretch"):
-        pivot_dialog(d)
-    st.dataframe(
-        t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]],
-        hide_index=True,
-        height=340,
-        width="stretch",
-        on_select="rerun",
-        selection_mode="single-row",
-        key="mk_table",
-        column_config={"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)},
-    )
-    if expand and picked:
-        name = t.iloc[picked[0]]["Country"]
-        country_dialog(name, picked[0] + 1, len(t), d[d["country_name"] == name])
+@st.fragment
+def markets_table(t, d):
+    data = t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]].copy()
+    data.insert(0, "View", ":material/open_in_full: View")
+
+    def on_view():
+        st.session_state["mk_open"] = st.session_state["mk_click"]["row"]
+
+    with st.container(border=True):
+        head, b_piv = st.columns([5, 1.6], vertical_alignment="center")
+        head.markdown(f"**All markets** ({len(t)})")
+        if b_piv.button("Pivot table", icon=":material/pivot_table_chart:", key="mk_pivot", width="stretch"):
+            pivot_dialog(d)
+        st.dataframe(
+            data,
+            hide_index=True,
+            height=340,
+            width="stretch",
+            column_config={
+                "View": st.column_config.ButtonColumn("", type="tertiary", on_click=on_view, key="mk_click", width="small"),
+                "Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100),
+            },
+        )
+    idx = st.session_state.pop("mk_open", None)
+    if idx is not None:
+        name = t.iloc[idx]["Country"]
+        country_dialog(name, idx + 1, len(t), d[d["country_name"] == name])
+
+
+markets_table(t, d)
