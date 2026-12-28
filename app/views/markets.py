@@ -448,6 +448,53 @@ else:
         "It adds up each market's squared share, so higher means fewer markets dominate, and above roughly 1,800 is usually called highly concentrated. "
         "The United States counts as a market (mostly working-capital deals), so it can dominate. Use the toggle to see the foreign markets alone."
     )
+    
+# Growth vs size
+st.markdown("**Growth vs size**")
+gs_ctrl, _ = st.columns(2)
+min_amt = gs_ctrl.number_input("Minimum approved amount per market ($M)", min_value=0, value=100, step=50, key="mk_gs_min")
+
+if len(year_list) < 2:
+    st.info("Pick at least two fiscal years to compare growth with size.")
+else:
+    half = max(1, len(year_list) // 2)
+    recent_y, earlier_y = year_list[-half:], year_list[-2 * half:-half]
+    gv = pd.DataFrame({
+        "size": d.groupby("country_name")["approved_amount"].sum(),
+        "cur": d[d["fiscal_year"].isin(recent_y)].groupby("country_name")["approved_amount"].sum(),
+        "prv": d[d["fiscal_year"].isin(earlier_y)].groupby("country_name")["approved_amount"].sum(),
+        "out": d.groupby("country_name")["outstanding_amount"].sum(),
+    }).fillna(0)
+    gv = gv[gv["size"] >= min_amt * 1e6]
+    new_cnt = int(((gv["prv"] == 0) & (gv["cur"] > 0)).sum())
+    gv = gv[gv["prv"] > 0]
+    gv["growth"] = ((gv["cur"] - gv["prv"]) / gv["prv"] * 100).clip(upper=1000)
+    if gv.empty:
+        st.info("No market meets that minimum. Lower it to see more.")
+    else:
+        gb = pd.DataFrame({
+            "Country": gv.index,
+            "Approved amount ($M)": (gv["size"] / 1e6).round(1).values,
+            "Growth (%)": gv["growth"].round(1).values,
+            "Outstanding ($M)": (gv["out"] / 1e6).round(1).values,
+        })
+        charts.bubble(
+            gb, "Country", "Approved amount ($M)", "Growth (%)", "Outstanding ($M)",
+            title="Markets by size and growth (dot size = outstanding exposure)",
+            labels=False,
+            x_log=True,
+            avg_y=True,
+            y_suffix="%",
+            height=480,
+            key="mk_growth_size",
+        )
+        st.caption(
+            f"Growth compares FY{recent_y[0]}–FY{recent_y[-1]} with FY{earlier_y[0]}–FY{earlier_y[-1]}. "
+            "Top right is a large market that is growing, bottom right is a large one that is shrinking, "
+            "top left is a small market that is taking off, and bottom left is a small one fading. "
+            f"The dashed line is the average growth. {new_cnt} market(s) with no approvals in the earlier half are left out, "
+            "and growth above 1,000% is capped at 1,000%. Hover a dot to see the country."
+        )
 
 t = c.copy()
 t["Share"] = t["approved_amount"] / total * 100
