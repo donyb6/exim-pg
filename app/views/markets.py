@@ -6,11 +6,12 @@ from queries import entity_detail, markets
 from ui import charts, maps
 from ui.components import delta_pct, delta_pts, kpi, money, period_filters
 from ui.profile import profile_dialog
+from ui.regions import region_map
 
 st.title("Markets")
 subtitle = st.empty()
 
-DIMS = {"Country": "country_name", "Fiscal year": "fiscal_year", "Program": "program"}
+DIMS = {"Country": "country_name", "Fiscal year": "fiscal_year", "Program": "program", "Region": "region"}
 MEASURES = {
     "Approved deals": "deals_approved",
     "Declined deals": "deals_declined",
@@ -131,6 +132,7 @@ scope = "All programs" if len(selected) == len(programs) else ", ".join(selected
 subtitle.caption(f"{scope} · FY{y_min}–FY{y_max}")
 
 d = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(selected)]
+d = d.assign(region=d["country_name"].map(region_map(tuple(sorted(d["country_name"].unique())), "Continent")))
 num = ["deals_approved", "deals_declined", "approved_amount", "disbursed_amount", "outstanding_amount"]
 c = d.groupby("country_name", as_index=False)[num].sum()
 c = c[c["approved_amount"] > 0].sort_values("approved_amount", ascending=False).reset_index(drop=True)
@@ -185,21 +187,99 @@ kpi(cols[4], "Outside the US", f"{abroad_share:.1f}%", abroad_series,
     "Share of the approved amount where the credit risk is outside the United States. US entries are mostly working-capital deals.",
     "line", delta_color="off")
 
-metrics = {
+METRICS = {
     "Approved amount": ("approved_amount", True),
     "Approved deals": ("deals_approved", False),
     "Outstanding exposure": ("outstanding_amount", True),
     "Declined deals": ("deals_declined", False),
 }
-metric = st.segmented_control(
-    "Map metric", list(metrics), default="Approved amount", key="mk_metric", label_visibility="collapsed"
-) or "Approved amount"
-metric_col, is_money = metrics[metric]
-cm = d.groupby("country_name", as_index=False)[num].sum()
-missing = maps.world_map(cm, "country_name", metric_col, metric, money=is_money, key="mk_map")
-if missing:
-    st.caption("Not shown on the map (name not recognised): " + ", ".join(missing))
 
+
+@st.fragment
+def map_section(d, year_list, total, num):
+    if st.session_state.get("mk_view") != "region":
+        choice = st.segmented_control(
+            "Map metric", list(METRICS) + ["Regions"], default="Approved amount", key="mk_metric", label_visibility="collapsed"
+        ) or "Approved amount"
+        if choice == "Regions":
+            st.session_state["mk_view"] = "region"
+            st.rerun(scope="fragment")
+        col, is_money = METRICS[choice]
+        cm = d.groupby("country_name", as_index=False)[num].sum()
+        missing = maps.world_map(cm, "country_name", col, choice, money=is_money, key="mk_map")
+        if missing:
+            st.caption("Not shown on the map (name not recognised): " + ", ".join(missing))
+        return
+
+    back, lvl = st.columns([1, 5], vertical_alignment="center")
+    if back.button("Back", icon=":material/arrow_back:", key="mk_region_back"):
+        st.session_state["mk_view"] = "metric"
+        st.rerun(scope="fragment")
+    level = lvl.segmented_control(
+        "Region level", ["Continent", "UN sub-region"], default="Continent", key="mk_region_level", label_visibility="collapsed"
+    ) or "Continent"
+
+    rmap = region_map(tuple(sorted(d["country_name"].unique())), level)
+    r = d.assign(region=d["country_name"].map(rmap))
+    reg_tot = r.groupby("region")["approved_amount"].sum().sort_values(ascending=False)
+    reg_tot = reg_tot[reg_tot > 0]
+    reg_year = r.groupby(["fiscal_year", "region"])["approved_amount"].sum().unstack(fill_value=0).reindex(year_list, fill_value=0)
+    ysum = reg_year.sum(axis=1)
+    reg_share = reg_year.div(ysum.where(ysum > 0), axis=0).fillna(0) * 100
+
+    rc = d.groupby("country_name", as_index=False)["approved_amount"].sum()
+    rc["region_total"] = rc["country_name"].map(rmap).map(reg_tot)
+    maps.world_map(rc, "country_name", "region_total", "Region total approved", key="mk_region_map")
+    st.caption("Each country is shaded by its region's total, so every country in a region shares one colour.")
+
+    g1, g2 = st.columns(2)
+    with g1:
+        charts.bar(
+            reg_tot.index,
+            {"Approved amount ($M)": (reg_tot / 1e6).round(1)},
+            title="Approved amount by region ($M)",
+            x_label="Region",
+            horizontal=True,
+            height=420,
+            key="mk_region_bar",
+        )
+    with g2:
+        charts.share_over_time(
+            year_list,
+            {n: reg_share[n].round(1) for n in reg_tot.head(8).index},
+            title="Regional share of approved amount over time (%)",
+            height=420,
+            key="mk_region_share",
+        )
+
+    rows = []
+    for region, g in r.groupby("region"):
+        cs = g.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False)
+        cs = cs[cs > 0]
+        if cs.empty:
+            continue
+        reg_amt = cs.sum()
+        rows.append({
+            "Region": region,
+            "Approved amount ($M)": round(reg_amt / 1e6, 1),
+            "Share": reg_amt / total * 100,
+            "Countries": len(cs),
+            "Largest countries": ", ".join(f"{n} {v / reg_amt * 100:.0f}%" for n, v in cs.head(3).items()),
+        })
+    with st.container(border=True):
+        st.markdown("**Regions at a glance**")
+        st.dataframe(
+            pd.DataFrame(rows).sort_values("Approved amount ($M)", ascending=False),
+            hide_index=True,
+            width="stretch",
+            column_config={"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)},
+        )
+    unmatched = sorted(n for n, reg in rmap.items() if reg == "Other")
+    if unmatched:
+        st.caption("Not matched to a region: " + ", ".join(unmatched))
+
+
+map_section(d, year_list, total, num)
 left, right = st.columns(2)
 with left:
     top15 = c.head(15)
