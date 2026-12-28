@@ -72,6 +72,18 @@ ENTITY = {
         ],
         "over_time": ("exporter", "exporters"),
     },
+    "program": {
+        "title_col": "program",
+        "tops": [("exporter", "Top 5 exporters ($M)", "Exporter"), ("country_name", "Top 5 markets ($M)", "Country")],
+        "relations": [
+            ("exporter", "Exporters", "exporter"),
+            ("lender", "Financial institutions", "financial institution"),
+            ("borrower", "Borrowers", "borrower"),
+            ("product_description", "Industries", "industry"),
+            ("country_name", "Markets", "market"),
+        ],
+        "over_time": ("lender", "financial institutions"),
+    },
 }
 
 
@@ -145,18 +157,32 @@ def profile_dialog(kind, title, df, note=None):
     tm = tm[tm["approved_amount"] > 0]
     b1, b2 = st.columns(2)
     with b1:
-        if not pm.empty:
+        mix_df, mix_col, mix_title = (tm, "term", "Term mix ($M)") if kind == "program" else (pm, "program", "Program mix ($M)")
+        if not mix_df.empty:
             charts.donut(
-                pm["program"], (pm["approved_amount"] / 1e6).round(1),
-                title="Program mix ($M)", label="Program", value_label="Approved amount ($M)",
-                show_pct=True, height=300, key=f"pf_{kind}_program",
+                mix_df[mix_col], (mix_df["approved_amount"] / 1e6).round(1),
+                title=mix_title, label=mix_col.capitalize(), value_label="Approved amount ($M)",
+                show_pct=True, height=300, key=f"pf_{kind}_mix1",
             )
     with b2:
-        if not tm.empty:
+        if kind == "program":
+            ti = df.groupby("product_description")["approved_amount"].sum().sort_values(ascending=False).head(5)
+            ti = ti[ti > 0]
+            if not ti.empty:
+                charts.bar(
+                    [short(str(i)) for i in ti.index],
+                    {"Approved amount ($M)": (ti / 1e6).round(1)},
+                    title="Top 5 industries ($M)",
+                    x_label="Industry",
+                    horizontal=True,
+                    height=300,
+                    key=f"pf_{kind}_industries",
+                )
+        elif not tm.empty:
             charts.donut(
                 tm["term"], (tm["approved_amount"] / 1e6).round(1),
                 title="Term mix ($M)", label="Term", value_label="Approved amount ($M)",
-                show_pct=True, height=300, key=f"pf_{kind}_term",
+                show_pct=True, height=300, key=f"pf_{kind}_mix2",
             )
 
     d1, d2 = st.columns(2)
@@ -220,7 +246,7 @@ def profile_dialog(kind, title, df, note=None):
 
 
 @st.fragment
-def selectable_table(table, show_cols, state_key, kind, keys, column_config, loader, y_min, y_max, selected):
+def selectable_table(table, show_cols, state_key, kind, keys, column_config, loader, y_min, y_max, selected, height=340):
     data = table[show_cols].copy()
     data.insert(0, "View", ":material/open_in_full: View")
     click_key, open_key = f"{state_key}_click", f"{state_key}_open"
@@ -232,8 +258,8 @@ def selectable_table(table, show_cols, state_key, kind, keys, column_config, loa
         **column_config,
         "View": st.column_config.ButtonColumn("", type="tertiary", on_click=on_view, key=click_key, width="small"),
     }
-    st.dataframe(data, hide_index=True, height=340, width="stretch", column_config=cfg)
-
+    st.dataframe(data, hide_index=True, height=height, width="stretch", column_config=cfg)
+    
     idx = st.session_state.pop(open_key, None)
     if idx is not None:
         row = table.iloc[idx]
