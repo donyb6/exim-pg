@@ -207,7 +207,7 @@ def waterfall(start_label, start, steps, end_label, end, title=None, height=340,
     _render(opt, title, height, key)
 
 
-def bubble(df, label, x, y, size, title=None, labels=True, x_log=False, avg_y=False, y_suffix="", height=340, key=None):
+def bubble(df, label, x, y, size, title=None, labels=True, x_log=False, ref_y=None, ref_label="Median", y_suffix="", y_min=None, height=340, key=None):
     d = df[[label, x, y, size]].copy()
     d[label] = d[label].astype(str)
     lo, hi = float(d[size].quantile(0.05)), float(d[size].quantile(0.95))
@@ -217,31 +217,36 @@ def bubble(df, label, x, y, size, title=None, labels=True, x_log=False, avg_y=Fa
         "itemStyle": {"opacity": 0.7},
         "label": {"show": labels, "formatter": "{@[0]}", "position": "top"},
     }
-    if avg_y:
+    if ref_y is not None:
         series["markLine"] = {
-            "silent": True,
+            "silent": False,
             "symbol": "none",
-            "lineStyle": {"type": "dashed"},
-            "label": {"formatter": "Average {c}" + y_suffix},
-            "data": [{"type": "average", "valueDim": y}],
+            "lineStyle": {"type": "dashed", "width": 2},
+            "emphasis": {"lineStyle": {"width": 4}},
+            "label": {"show": True, "position": "insideEndTop", "formatter": f"{ref_label} {{c}}{y_suffix}"},
+            "tooltip": {"formatter": f"{ref_label}: {{c}}{y_suffix}"},
+            "data": [{"yAxis": round(float(ref_y), 1)}],
         }
     x_axis = {"type": "log" if x_log else "value", "name": x, "nameLocation": "middle", "nameGap": 28}
     if not x_log:
         x_axis["scale"] = True
+    y_axis = {
+        "type": "value",
+        "scale": True,
+        "name": y,
+        "nameLocation": "middle",
+        "nameGap": 52,
+        "axisLabel": {"formatter": "{value}" + y_suffix if y_suffix else "compact"},
+    }
+    if y_min is not None:
+        y_axis["min"] = y_min
     opt = {
         "title": _title(title),
         "tooltip": {"trigger": "item", "valueFormatter": "localized"},
         "grid": {"left": 12, "right": 24, "top": 48, "bottom": 40, "containLabel": True},
         "dataset": {"source": d},
         "xAxis": x_axis,
-        "yAxis": {
-            "type": "value",
-            "scale": True,
-            "name": y,
-            "nameLocation": "middle",
-            "nameGap": 52,
-            "axisLabel": {"formatter": "{value}" + y_suffix if y_suffix else "compact"},
-        },
+        "yAxis": y_axis,
         "visualMap": {
             "show": False,
             "dimension": 3,
