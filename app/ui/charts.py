@@ -350,3 +350,26 @@ def radar(indicators, series, title=None, height=380, key=None):
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+    
+def bump(categories, series, title=None, x_label="Fiscal year", max_rank=20, height=440, key=None):
+    data = {x_label: [str(c) for c in categories]}
+    for name, values in series.items():
+        data[name] = _vals(values)
+    df = pd.DataFrame(data)
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "axis"},
+        "legend": _legend(True),
+        "grid": {"left": 12, "right": 24, "top": 48, "bottom": 44, "containLabel": True},
+        "dataset": {"source": df},
+        "xAxis": {"type": "category"},
+        "yAxis": {"type": "value", "inverse": True, "min": 1, "max": max_rank, "interval": 1, "name": "Rank"},
+        "series": [
+            {"type": "line", "symbolSize": 9, "smooth": 0.25, "lineStyle": {"width": 3}, "emphasis": {"focus": "series"}}
+            for _ in series
+        ],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
