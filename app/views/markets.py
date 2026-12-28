@@ -478,22 +478,27 @@ else:
             "Growth (%)": gv["growth"].round(1).values,
             "Outstanding ($M)": (gv["out"] / 1e6).round(1).values,
         })
+        med = gb["Growth (%)"].median()
         charts.bubble(
             gb, "Country", "Approved amount ($M)", "Growth (%)", "Outstanding ($M)",
             title="Markets by size and growth (dot size = outstanding exposure)",
             labels=False,
             x_log=True,
-            avg_y=True,
+            ref_y=med,
+            ref_label="Median",
             y_suffix="%",
+            y_min=-100,
             height=480,
             key="mk_growth_size",
         )
         st.caption(
             f"Growth compares FY{recent_y[0]}–FY{recent_y[-1]} with FY{earlier_y[0]}–FY{earlier_y[-1]}. "
-            "Top right is a large market that is growing, bottom right is a large one that is shrinking, "
+            "A dot at -100% is a market with no approvals in the recent half. "
+            "Top right is a large market that is growing, bottom right is a large one that is shrinking or has stopped, "
             "top left is a small market that is taking off, and bottom left is a small one fading. "
-            f"The dashed line is the average growth. {new_cnt} market(s) with no approvals in the earlier half are left out, "
-            "and growth above 1,000% is capped at 1,000%. Hover a dot to see the country."
+            f"The dashed line is the median growth ({med:.1f}%), which unusual markets pull around less than an average would. "
+            f"{new_cnt} market(s) with no approvals in the earlier half are left out, and growth above 1,000% is capped at 1,000%. "
+            "Hover a dot to see the country, or the dashed line to see its value."
         )
         
 # Rank race
