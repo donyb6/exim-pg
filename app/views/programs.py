@@ -1,8 +1,9 @@
 import streamlit as st
 
-from queries import policy_types, program_detail
+from queries import entity_detail, policy_types, program_detail
 from ui import charts
 from ui.components import delta_pct, delta_pts, kpi, money, pct, period_filters, policy_explainer
+from ui.profile import selectable_table
 
 st.title("Programs & Decisions")
 subtitle = st.empty()
@@ -256,9 +257,17 @@ t = t.rename(columns={
     "declined_amount": "Declined amount ($M)",
 })
 with st.container(border=True):
-    st.markdown("**Decisions by program**")
-    st.dataframe(
-        t[["Program", "Approved deals", "Declined deals", "Cancelled deals", "Approval rate", "Approved amount ($M)", "Declined amount ($M)"]],
-        hide_index=True,
-        width="stretch",
+    st.markdown("**Decisions by program** · press View for a program's full profile")
+    selectable_table(
+        t,
+        ["Program", "Approved deals", "Declined deals", "Cancelled deals", "Approval rate", "Approved amount ($M)", "Declined amount ($M)"],
+        "pg_prog_table",
+        "program",
+        {"program": "Program"},
+        {},
+        entity_detail,
+        y_min,
+        y_max,
+        selected,
+        height=215,
     )
