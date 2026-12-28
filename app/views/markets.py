@@ -5,7 +5,7 @@ import pandas as pd
 from queries import entity_detail, markets
 from ui import charts, maps
 from ui.components import delta_pct, delta_pts, kpi, money, period_filters
-from ui.profile import profile_dialog
+from ui.profile import UNNAMED, profile_dialog
 from ui.regions import region_map
 
 st.title("Markets")
@@ -517,6 +517,86 @@ st.caption(
     f"Rank 1 is the market with the most approved amount that year. The markets shown are the largest over the whole period, "
     f"and a rank below {rank_cap} is drawn at {rank_cap}. A gap in a line means no approvals that year. "
     "Hover a line to follow one country. It follows the Programs filter, and the United States toggle above the lifecycle charts."
+)
+
+# Market depth
+st.markdown("**Market depth**")
+ed_all = entity_detail()
+ed_all = ed_all[ed_all["fiscal_year"].between(y_min, y_max) & ed_all["program"].isin(selected) & (ed_all["approved_amount"] > 0)]
+dp = ed_all.groupby("country_name").agg(
+    exporters=("exporter", lambda s: s[~s.isin(UNNAMED)].nunique()),
+    industries=("naics_sic_code", "nunique"),
+    lenders=("lender", lambda s: s[s != "Unknown"].nunique()),
+)
+ed = ed_all[~is_us(ed_all["country_name"])] if no_us else ed_all
+rank_c = ed.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False)
+top15, top10 = rank_c.head(15).index, rank_c.head(10).index
+
+
+def mix_pct(by):
+    m = ed[ed["country_name"].isin(top10)].pivot_table(
+        index="country_name", columns=by, values="approved_amount", aggfunc="sum", fill_value=0
+    ).reindex(top10)
+    return m.div(m.sum(axis=1).where(m.sum(axis=1) > 0), axis=0).fillna(0) * 100
+
+
+pm, tm = mix_pct("program"), mix_pct("term")
+p1, p2 = st.columns(2)
+with p1:
+    charts.bar(
+        top15,
+        {
+            "Exporters": dp.loc[top15, "exporters"],
+            "Industries": dp.loc[top15, "industries"],
+            "Lenders": dp.loc[top15, "lenders"],
+        },
+        title="Breadth of the 15 largest markets: exporters, industries and lenders",
+        x_label="Country",
+        horizontal=True,
+        height=480,
+        key="mk_depth_breadth",
+    )
+with p2:
+    charts.bar(
+        pm.index,
+        {p: pm[p].round(1) for p in pm.columns},
+        title="Program mix of the 10 largest markets (% of approved amount)",
+        x_label="Country",
+        stacked=True,
+        horizontal=True,
+        height=480,
+        key="mk_depth_program",
+    )
+
+q1, q2 = st.columns(2)
+with q1:
+    charts.bar(
+        tm.index,
+        {t_: tm[t_].round(1) for t_ in tm.columns},
+        title="Term mix of the 10 largest markets (% of approved amount)",
+        x_label="Country",
+        stacked=True,
+        horizontal=True,
+        height=420,
+        key="mk_depth_term",
+    )
+with q2:
+    top_ex = ed[~ed["exporter"].isin(UNNAMED)].groupby(["country_name", "exporter"])["approved_amount"].sum().groupby(level=0).max()
+    dep_share = (top_ex / rank_c.reindex(top_ex.index) * 100).reindex(top15).dropna()
+    charts.bar(
+        dep_share.index,
+        {"Largest exporter's share (%)": dep_share.round(1)},
+        title="How dependent is each market on one exporter? (%)",
+        x_label="Country",
+        horizontal=True,
+        height=420,
+        key="mk_depth_dependence",
+    )
+st.caption(
+    "Breadth counts the different exporters, industries and lenders with approved deals in each market, so a long bar means a market served by many parties. "
+    "The mix charts show how each market's approved amount splits across programs and terms (a bar of one colour means a single program or term). "
+    "The last chart shows the share of each market's approved amount that came from its single largest exporter, so a high number means one company drives the market. "
+    "Exporters recorded as Unknown or Multiple - Exporters are not counted as a company. It follows the period bar, the Programs filter and the United States toggle above."
 )
 
 t = c.copy()
