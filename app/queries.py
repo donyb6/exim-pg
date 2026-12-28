@@ -59,3 +59,7 @@ def entity_detail():
 
 def exposure_detail():
     return _run("SELECT * FROM gold.v_exposure_detail")
+
+
+def deal_size():
+    return _run("SELECT * FROM gold.v_deal_size")
