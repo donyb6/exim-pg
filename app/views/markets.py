@@ -495,6 +495,29 @@ else:
             f"The dashed line is the average growth. {new_cnt} market(s) with no approvals in the earlier half are left out, "
             "and growth above 1,000% is capped at 1,000%. Hover a dot to see the country."
         )
+        
+# Rank race
+st.markdown("**Rank race**")
+rr_ctrl, _ = st.columns(2)
+rr_n = rr_ctrl.slider("Markets shown", 3, 15, 10, key="mk_rr_n")
+amt_y = d.pivot_table(index="fiscal_year", columns="country_name", values="approved_amount", aggfunc="sum", fill_value=0).reindex(year_list, fill_value=0)
+if no_us:
+    amt_y = amt_y.loc[:, ~amt_y.columns.str.contains("United States", case=False)]
+rank_cap = 20
+ranks = amt_y.rank(axis=1, ascending=False, method="min").where(amt_y > 0)
+shown = amt_y.sum().sort_values(ascending=False).head(rr_n).index
+charts.bump(
+    year_list,
+    {n: ranks[n].clip(upper=rank_cap) for n in shown},
+    title=f"Rank of the {rr_n} largest markets by approved amount, by fiscal year",
+    max_rank=rank_cap,
+    key="mk_rank_race",
+)
+st.caption(
+    f"Rank 1 is the market with the most approved amount that year. The markets shown are the largest over the whole period, "
+    f"and a rank below {rank_cap} is drawn at {rank_cap}. A gap in a line means no approvals that year. "
+    "Hover a line to follow one country. It follows the Programs filter, and the United States toggle above the lifecycle charts."
+)
 
 t = c.copy()
 t["Share"] = t["approved_amount"] / total * 100
