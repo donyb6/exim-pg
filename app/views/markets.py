@@ -380,6 +380,74 @@ with r2:
             height=380,
             key="mk_decline",
         )
+        
+# Market lifecycle and concentration
+no_us = st.toggle("Leave the United States out of the lifecycle and concentration charts", key="mk_life_no_us")
+is_us = lambda s: s.str.contains("United States", case=False, na=False)
+pf = df[df["program"].isin(selected) & (df["approved_amount"] > 0)]
+cyl = cy
+if no_us:
+    pf = pf[~is_us(pf["country_name"])]
+    cyl = cy[~is_us(cy["country_name"])]
+
+msets = {y: set(pf.loc[pf["fiscal_year"] == y, "country_name"]) for y in years}
+m_first = pf.groupby("country_name")["fiscal_year"].min()
+life_rows = []
+for y in [y for y in year_list if y > years[0]]:
+    cur, prev = msets.get(y, set()), msets.get(y - 1, set())
+    new_n = sum(1 for c_ in cur if m_first[c_] == y)
+    ret_n = len(cur & prev)
+    life_rows.append({
+        "year": y,
+        "New": new_n,
+        "Returning": ret_n,
+        "Came back": len(cur) - ret_n - new_n,
+        "Dropped out": -len(prev - cur),
+    })
+life = pd.DataFrame(life_rows)
+
+if life.empty or cyl.empty:
+    st.info("Pick at least two fiscal years to see the market lifecycle.")
+else:
+    amt = cyl.set_index(["fiscal_year", "country_name"])["approved_amount"]
+    by_yr = amt.groupby(level=0)
+    hhi = ((amt / by_yr.transform("sum") * 100) ** 2).groupby(level=0).sum().reindex(year_list, fill_value=0)
+    top5y = by_yr.apply(lambda s: s.nlargest(5).sum() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
+    top1y = by_yr.apply(lambda s: s.max() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
+
+    l1, l2, l3 = st.columns([3, 2, 2])
+    with l1:
+        charts.bar(
+            life["year"],
+            {c_: life[c_] for c_ in ("New", "Returning", "Came back", "Dropped out")},
+            title="Markets by status each year (bars below zero dropped out)",
+            stacked=True,
+            height=400,
+            key="mk_life_status",
+        )
+    with l2:
+        charts.line(
+            year_list,
+            {"Top-5 share (%)": top5y.round(1), "Largest market (%)": top1y.round(1)},
+            title="Concentration of approved amount (%)",
+            height=400,
+            key="mk_conc",
+        )
+    with l3:
+        charts.line(
+            year_list,
+            {"HHI": hhi.round(0)},
+            title="Concentration index (HHI)",
+            height=400,
+            key="mk_hhi",
+        )
+    st.caption(
+        "New: first approved deal in that country ever. Returning: also active the year before. Came back: active earlier but not last year. "
+        "Dropped out: active last year, absent this year. The first fiscal year is skipped, because every country would count as new. "
+        f"HHI went from {hhi.iloc[0]:,.0f} in FY{year_list[0]} to {hhi.iloc[-1]:,.0f} in FY{year_list[-1]}. "
+        "It adds up each market's squared share, so higher means fewer markets dominate, and above roughly 1,800 is usually called highly concentrated. "
+        "The United States counts as a market (mostly working-capital deals), so it can dominate. Use the toggle to see the foreign markets alone."
+    )
 
 t = c.copy()
 t["Share"] = t["approved_amount"] / total * 100
