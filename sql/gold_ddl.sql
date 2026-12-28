@@ -357,7 +357,6 @@ GROUP BY b.fiscal_year, b.program, b.term, b.country_name,
     COALESCE(ec.company_name, 'Unknown'), COALESCE(lc.company_name, 'Unknown'), COALESCE(bc.company_name, 'Unknown'),
     b.state_code, b.state_name, b.naics_sic_code, b.product_description;
 
-
 CREATE VIEW gold.v_exposure_detail AS
 SELECT
     fiscal_year,
@@ -373,3 +372,44 @@ SELECT
 FROM gold.v_deal_base
 WHERE fiscal_year IS NOT NULL AND is_active
 GROUP BY fiscal_year, program, term, country_name, EXTRACT(YEAR FROM expiration_date)::INTEGER;
+
+
+CREATE VIEW gold.v_deal_size AS
+SELECT
+    fiscal_year,
+    program,
+    COALESCE(decision_authority, 'Unknown') AS decision_authority,
+    CASE
+        WHEN approved_declined_amount < 100000 THEN 1
+        WHEN approved_declined_amount < 1000000 THEN 2
+        WHEN approved_declined_amount < 10000000 THEN 3
+        WHEN approved_declined_amount < 100000000 THEN 4
+        ELSE 5
+    END AS band_order,
+    CASE
+        WHEN approved_declined_amount < 100000 THEN 'Under $100K'
+        WHEN approved_declined_amount < 1000000 THEN '$100K to $1M'
+        WHEN approved_declined_amount < 10000000 THEN '$1M to $10M'
+        WHEN approved_declined_amount < 100000000 THEN '$10M to $100M'
+        ELSE '$100M and above'
+    END AS size_band,
+    COUNT(*) AS deals_approved,
+    COALESCE(SUM(approved_declined_amount), 0) AS approved_amount,
+    MAX(approved_declined_amount) AS largest_deal
+FROM gold.v_deal_base
+WHERE fiscal_year IS NOT NULL AND is_active AND approved_declined_amount > 0
+GROUP BY fiscal_year, program, COALESCE(decision_authority, 'Unknown'),
+    CASE
+        WHEN approved_declined_amount < 100000 THEN 1
+        WHEN approved_declined_amount < 1000000 THEN 2
+        WHEN approved_declined_amount < 10000000 THEN 3
+        WHEN approved_declined_amount < 100000000 THEN 4
+        ELSE 5
+    END,
+    CASE
+        WHEN approved_declined_amount < 100000 THEN 'Under $100K'
+        WHEN approved_declined_amount < 1000000 THEN '$100K to $1M'
+        WHEN approved_declined_amount < 10000000 THEN '$1M to $10M'
+        WHEN approved_declined_amount < 100000000 THEN '$10M to $100M'
+        ELSE '$100M and above'
+    END;
