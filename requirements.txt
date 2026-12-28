@@ -11,3 +11,4 @@ rapidfuzz
 openpyxl
 plotly 
 pycountry
+country_converter
