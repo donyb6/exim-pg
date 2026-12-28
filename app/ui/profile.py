@@ -60,6 +60,18 @@ ENTITY = {
         ],
         "over_time": ("lender", "financial institutions"),
     },
+    "market": {
+        "title_col": "country_name",
+        "tops": [("exporter", "Top 5 exporters ($M)", "Exporter"), ("product_description", "Top 5 industries ($M)", "Industry")],
+        "relations": [
+            ("exporter", "Exporters", "exporter"),
+            ("lender", "Financial institutions", "financial institution"),
+            ("borrower", "Borrowers", "borrower"),
+            ("product_description", "Industries", "industry"),
+            ("state_name", "Exporter locations", "location"),
+        ],
+        "over_time": ("exporter", "exporters"),
+    },
 }
 
 
@@ -70,10 +82,10 @@ UNNAMED = {"Unknown", "Multiple - Exporters"}
 
 
 @st.dialog("Profile", width="large")
-def profile_dialog(kind, title, df):
+def profile_dialog(kind, title, df, note=None):
     cfg = ENTITY[kind]
     st.markdown(f"### {title}")
-    st.caption("Follows the period and programs chosen on the page")
+    st.caption(note or "Follows the period and programs chosen on the page")
 
     cols = ["deals_approved", "deals_declined", "deals_cancelled", "approved_amount", "disbursed_amount", "outstanding_amount"]
     s = df[cols].sum()
