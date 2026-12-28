@@ -2,9 +2,10 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 
-from queries import markets
+from queries import entity_detail, markets
 from ui import charts, maps
 from ui.components import delta_pct, delta_pts, kpi, money, period_filters
+from ui.profile import profile_dialog
 
 st.title("Markets")
 subtitle = st.empty()
@@ -312,7 +313,7 @@ t = t.rename(columns={
     "outstanding_amount": "Outstanding ($M)",
 })
 @st.fragment
-def markets_table(t, d):
+def markets_table(t, d, y_min, y_max, selected):
     data = t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]].copy()
     data.insert(0, "View", ":material/open_in_full: View")
 
@@ -337,7 +338,12 @@ def markets_table(t, d):
     idx = st.session_state.pop("mk_open", None)
     if idx is not None:
         name = t.iloc[idx]["Country"]
-        country_dialog(name, idx + 1, len(t), d[d["country_name"] == name])
+        ent = entity_detail()
+        ent = ent[ent["fiscal_year"].between(y_min, y_max) & ent["program"].isin(selected) & (ent["country_name"] == name)]
+        profile_dialog(
+            "market", name, ent,
+            note=f"Ranked #{idx + 1} of {len(t)} markets by approved amount · follows the period and programs chosen on the page",
+        )
 
 
-markets_table(t, d)
+markets_table(t, d, y_min, y_max, selected)
