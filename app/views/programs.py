@@ -1,6 +1,6 @@
 import streamlit as st
 
-from queries import entity_detail, policy_types, program_detail
+from queries import deal_size, entity_detail, policy_types, program_detail
 from ui import charts
 from ui.components import delta_pct, delta_pts, kpi, money, pct, period_filters, policy_explainer
 from ui.profile import selectable_table
@@ -208,6 +208,90 @@ def show_policy(row, trend):
             key=f"pt_trend_{row['policy_type']}",
         )
 
+# deal size bands
+sz = deal_size()
+sz = sz[sz["fiscal_year"].between(y_min, y_max) & sz["program"].isin(selected)]
+if not sz.empty:
+    st.markdown("**Deal size**")
+    bands = sz[["band_order", "size_band"]].drop_duplicates().sort_values("band_order")["size_band"].tolist()
+
+    def by_band(value):
+        return (
+            sz.pivot_table(index="size_band", columns="program", values=value, aggfunc="sum", fill_value=0)
+            .reindex(bands, fill_value=0)
+        )
+
+    n_deals, amt = by_band("deals_approved"), by_band("approved_amount")
+    z1, z2 = st.columns(2)
+    with z1:
+        charts.bar(
+            bands,
+            {p: n_deals[p] for p in n_deals.columns},
+            title="Approved deals by size band",
+            x_label="Deal size",
+            stacked=True,
+            height=400,
+            key="pg_size_deals",
+        )
+    with z2:
+        charts.bar(
+            bands,
+            {p: (amt[p] / 1e6).round(1) for p in amt.columns},
+            title="Approved amount by size band ($M)",
+            x_label="Deal size",
+            stacked=True,
+            height=400,
+            key="pg_size_amount",
+        )
+
+    ab = (
+        sz.pivot_table(index="decision_authority", columns="size_band", values="approved_amount", aggfunc="sum", fill_value=0)
+        .reindex(columns=bands, fill_value=0)
+    )
+    ab_pct = ab.div(ab.sum(axis=1).where(ab.sum(axis=1) > 0), axis=0).fillna(0) * 100
+    au = sz.groupby("decision_authority").agg(deals=("deals_approved", "sum"), amount=("approved_amount", "sum"), largest=("largest_deal", "max"))
+    au["avg"] = au["amount"] / au["deals"]
+    au["Share of deals"] = au["deals"] / au["deals"].sum() * 100
+    au["Share of amount"] = au["amount"] / au["amount"].sum() * 100
+    au = au.sort_values("amount", ascending=False)
+    measures = {
+        "Approved deals": au["deals"],
+        "Approved amount ($M)": (au["amount"] / 1e6).round(1),
+        "Average deal ($M)": (au["avg"] / 1e6).round(2),
+        "Largest deal ($M)": (au["largest"] / 1e6).round(1),
+        "Share of deals (%)": au["Share of deals"].round(2),
+        "Share of amount (%)": au["Share of amount"].round(2),
+    }
+    prof = {a_: [float(m.loc[a_]) for m in measures.values()] for a_ in au.index}
+
+    y1, y2 = st.columns(2)
+    with y1:
+        charts.bar(
+            ab_pct.index,
+            {b: ab_pct[b].round(1) for b in ab_pct.columns},
+            title="Who decides which deal sizes (% of each authority's approved amount)",
+            x_label="Decision authority",
+            stacked=True,
+            horizontal=True,
+            height=340,
+            key="pg_size_authority",
+        )
+    with y2:
+        charts.log_bar(
+            list(measures),
+            prof,
+            title="Decision authority profile (log scale)",
+            height=340,
+            key="pg_size_profile",
+        )
+    st.caption(
+        "Size is the approved amount of a single deal. The two top charts usually tell the story: most deals are small, "
+        "but a few large ones carry most of the money. The bottom left chart shows whether each decision authority's money sits in small or large deals. "
+        "The bottom right chart compares the authorities on six measures on a log scale: each step up the axis is ten times more, "
+        "so small authorities stay visible. The measures use different units, so compare bars within one measure. "
+        "Use the Show data button or hover for the exact numbers. It follows the period bar and the Programs filter."
+    )
+    
 
 @st.fragment
 def policy_table(pt, pt_df):
@@ -240,8 +324,8 @@ if pt.empty:
     st.info("No insurance policy types in the selected programs.")
 else:
     policy_table(pt, pt_df)
-                
-                
+
+
 t = d.groupby("program", as_index=False)[num].sum()
 t["Approval rate"] = [
     pct(a / (a + b) * 100) if (a + b) else "n/a" for a, b in zip(t["deals_approved"], t["deals_declined"])
