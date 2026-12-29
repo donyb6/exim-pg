@@ -413,3 +413,45 @@ GROUP BY fiscal_year, program, COALESCE(decision_authority, 'Unknown'),
         WHEN approved_declined_amount < 100000000 THEN '$10M to $100M'
         ELSE '$100M and above'
     END;
+
+
+CREATE VIEW gold.v_tenor AS
+WITH t AS (
+    SELECT
+        fiscal_year,
+        program,
+        term,
+        expiration_date - COALESCE(effective_date, TO_DATE(date_key::TEXT, 'YYYYMMDD')) AS tenor_days,
+        effective_date - TO_DATE(date_key::TEXT, 'YYYYMMDD') AS lag_days,
+        approved_declined_amount
+    FROM gold.v_deal_base
+    WHERE fiscal_year IS NOT NULL AND is_active AND expiration_date IS NOT NULL
+)
+SELECT
+    fiscal_year,
+    program,
+    term,
+    CASE
+        WHEN tenor_days <= 183 THEN 1
+        WHEN tenor_days <= 365 THEN 2
+        WHEN tenor_days <= 1095 THEN 3
+        WHEN tenor_days <= 1825 THEN 4
+        WHEN tenor_days <= 3650 THEN 5
+        ELSE 6
+    END AS band_order,
+    CASE
+        WHEN tenor_days <= 183 THEN 'Up to 6 months'
+        WHEN tenor_days <= 365 THEN '6 to 12 months'
+        WHEN tenor_days <= 1095 THEN '1 to 3 years'
+        WHEN tenor_days <= 1825 THEN '3 to 5 years'
+        WHEN tenor_days <= 3650 THEN '5 to 10 years'
+        ELSE 'Over 10 years'
+    END AS tenor_band,
+    COUNT(*) AS deals,
+    SUM(tenor_days) AS tenor_days_sum,
+    COUNT(*) FILTER (WHERE lag_days BETWEEN 0 AND 1095) AS lag_deals,
+    COALESCE(SUM(lag_days) FILTER (WHERE lag_days BETWEEN 0 AND 1095), 0) AS lag_days_sum,
+    COALESCE(SUM(approved_declined_amount), 0) AS approved_amount
+FROM t
+WHERE tenor_days >= 0
+GROUP BY 1, 2, 3, 4, 5;
