@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-from queries import deal_size, entity_detail, policy_types, program_detail, tenor
+from queries import deal_size, entity_detail, features, policy_types, program_detail, tenor
 from ui import charts
 from ui.components import delta_pct, delta_pts, kpi, money, pct, period_filters, policy_explainer
 from ui.profile import selectable_table
@@ -387,6 +387,137 @@ if not tn.empty:
         "The delay chart is the gap between the decision and the effective date, for deals with both dates and a gap between 0 and 3 years. "
         "Only approved deals that were not cancelled are counted. It follows the period bar and the Programs filter."
     )
+    
+# Special features
+sf = features()
+sf = sf[sf["fiscal_year"].between(y_min, y_max) & sf["program"].isin(selected)]
+if not sf.empty:
+    st.markdown("**Special features**")
+    fy = sorted(sf["fiscal_year"].unique())
+
+    def yearly(frame, col="deals_approved"):
+        return frame.groupby("fiscal_year")[col].sum().reindex(fy, fill_value=0)
+
+    def pct_of(part, whole):
+        if hasattr(whole, "where"):
+            return (part / whole.where(whole > 0) * 100).fillna(0)
+        return (part / whole * 100) if whole > 0 else 0
+
+    ins = sf[sf["program"] == "Insurance"]
+    wc = sf[sf["program"] == "Working Capital"]
+    mx = sf[sf["is_multiyear"]]
+
+    ins_b_s, ins_t_s = yearly(ins[ins["is_brokered"]]), yearly(ins)
+    ins_share_s = pct_of(ins_b_s, ins_t_s)
+    wc_d_s, wc_t_s = yearly(wc[wc["is_wc_delegated"]]), yearly(wc)
+    wc_share_s = pct_of(wc_d_s, wc_t_s)
+    mx_s = yearly(mx)
+
+    fc = st.columns(3)
+    kpi(fc[0], "Brokered insurance", f"{pct_of(ins_b_s.sum(), ins_t_s.sum()):.1f}%" if ins_t_s.sum() else "n/a", ins_share_s,
+        delta_pts(ins_share_s),
+        "Share of approved insurance policies that were placed through a broker.",
+        chart=None)
+    kpi(fc[1], "Delegated working capital", f"{pct_of(wc_d_s.sum(), wc_t_s.sum()):.1f}%" if wc_t_s.sum() else "n/a", wc_share_s,
+        delta_pts(wc_share_s),
+        "Share of approved working-capital deals decided under EXIM's delegated authority program, where the lender approves on EXIM's behalf.",
+        chart=None)
+    kpi(fc[2], "Multiyear extensions", f"{int(mx_s.sum()):,}", mx_s,
+        delta_pct(mx_s),
+        "Working-capital deals that are extensions of earlier multiyear facilities, made while EXIM's authority had lapsed.",
+        chart=None, delta_color="off")
+
+    f1, f2 = st.columns(2)
+    with f1:
+        if ins_t_s.sum() == 0:
+            st.info("No insurance deals in this selection.")
+        else:
+            ins_amt_b, ins_amt_t = yearly(ins[ins["is_brokered"]], "approved_amount"), yearly(ins, "approved_amount")
+            charts.line(
+                fy,
+                {"By number of policies (%)": ins_share_s.round(1), "By amount (%)": pct_of(ins_amt_b, ins_amt_t).round(1)},
+                title="Brokered share of insurance over time (%)",
+                height=380,
+                key="pg_brokered_share",
+            )
+    with f2:
+        pol = (
+            ins[ins["policy_type"] != "Not applicable"]
+            .groupby(["policy_type", "is_brokered"])["approved_amount"].sum().unstack(fill_value=0)
+            .reindex(columns=[False, True], fill_value=0)
+        )
+        pol = pol.loc[pol.sum(axis=1).nlargest(10).index]
+        if pol.empty:
+            st.info("No insurance policy types in this selection.")
+        else:
+            charts.bar(
+                pol.index,
+                {"Not brokered": (pol[False] / 1e6).round(1), "Brokered": (pol[True] / 1e6).round(1)},
+                title="Brokered or not, 10 largest policy types ($M)",
+                x_label="Policy type",
+                stacked=True,
+                horizontal=True,
+                height=380,
+                key="pg_brokered_types",
+            )
+
+    f3, f4 = st.columns(2)
+    with f3:
+        if wc_t_s.sum() == 0:
+            st.info("No working-capital deals in this selection.")
+        else:
+            charts.bar(
+                fy,
+                {"Delegated authority": wc_d_s, "Other authority": wc_t_s - wc_d_s},
+                title="Working-capital deals by who decided",
+                stacked=True,
+                height=380,
+                key="pg_wc_delegated",
+            )
+    with f4:
+        if wc_t_s.sum() == 0:
+            st.info("No working-capital deals in this selection.")
+        else:
+            wd_a, wo_a = yearly(wc[wc["is_wc_delegated"]], "approved_amount"), yearly(wc[~wc["is_wc_delegated"]], "approved_amount")
+            wo_s = wc_t_s - wc_d_s
+            charts.line(
+                fy,
+                {
+                    "Delegated authority": (wd_a / wc_d_s.where(wc_d_s > 0) / 1e6).round(2),
+                    "Other authority": (wo_a / wo_s.where(wo_s > 0) / 1e6).round(2),
+                },
+                title="Average working-capital deal size by who decided ($M)",
+                height=380,
+                key="pg_wc_size",
+            )
+
+    f5, f6 = st.columns(2)
+    with f5:
+        if mx_s.sum() == 0:
+            st.info("No multiyear working-capital extensions in this selection.")
+        else:
+            charts.bar(fy, {"Extension deals": mx_s}, title="Multiyear working-capital extensions by fiscal year", height=380, key="pg_mx_deals")
+    with f6:
+        if mx_s.sum() == 0:
+            st.info("No multiyear working-capital extensions in this selection.")
+        else:
+            mx_a = yearly(mx, "approved_amount")
+            wc_a = yearly(wc, "approved_amount")
+            charts.line(
+                fy,
+                {"Extensions as % of working-capital amount": pct_of(mx_a, wc_a).round(1)},
+                title="How much of working-capital approvals were extensions (%)",
+                height=380,
+                key="pg_mx_share",
+            )
+    st.caption(
+        "Brokered: the insurance policy was placed through a broker. Delegated: the lender approved the working-capital deal under EXIM's delegated authority program. "
+        "Multiyear extensions: EXIM's data dictionary says these are extensions of earlier multiyear working-capital facilities, made while EXIM's authority had lapsed, "
+        "so they appear only in those years. Only approved deals that were not cancelled are counted. "
+        "It follows the period bar and the Programs filter, so the insurance and working-capital charts need those programs selected."
+    )
+    
+
 
 @st.fragment
 def policy_table(pt, pt_df):
