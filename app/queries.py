@@ -63,3 +63,7 @@ def exposure_detail():
 
 def deal_size():
     return _run("SELECT * FROM gold.v_deal_size")
+
+
+def tenor():
+    return _run("SELECT * FROM gold.v_tenor")
