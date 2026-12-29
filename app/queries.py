@@ -67,3 +67,7 @@ def deal_size():
 
 def tenor():
     return _run("SELECT * FROM gold.v_tenor")
+
+
+def features():
+    return _run("SELECT * FROM gold.v_features")
