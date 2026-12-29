@@ -283,14 +283,18 @@ def heatmap(df, x, y, v, title=None, height=340, key=None):
     _render(opt, title, height, key)
     
     
-def sankey(links, title=None, height=520, key=None):
-    left = list(dict.fromkeys(links["source"]))
-    right = list(dict.fromkeys(links["target"]))
-    nodes = [{"name": n} for n in left] + [{"name": n + "\u200b"} for n in right]
-    edges = [
-        {"source": r.source, "target": r.target + "\u200b", "value": float(r.value)}
-        for r in links.itertuples()
-    ]
+def sankey(links, title=None, chained=False, height=520, key=None):
+    if chained:
+        names = list(dict.fromkeys(list(links["source"]) + list(links["target"])))
+        nodes = [{"name": n} for n in names]
+        edges = [{"source": r.source, "target": r.target, "value": float(r.value)} for r in links.itertuples()]
+        right_pad = 150
+    else:
+        left = list(dict.fromkeys(links["source"]))
+        right = list(dict.fromkeys(links["target"]))
+        nodes = [{"name": n} for n in left] + [{"name": n + "\u200b"} for n in right]
+        edges = [{"source": r.source, "target": r.target + "\u200b", "value": float(r.value)} for r in links.itertuples()]
+        right_pad = 160
     opt = {
         "title": _title(title),
         "tooltip": {"trigger": "item", "valueFormatter": "localized"},
@@ -299,7 +303,7 @@ def sankey(links, title=None, height=520, key=None):
             "data": nodes,
             "links": edges,
             "left": 8,
-            "right": 160,
+            "right": right_pad,
             "top": 48,
             "bottom": 12,
             "nodeWidth": 14,
