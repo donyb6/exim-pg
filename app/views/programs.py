@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-from queries import deal_size, entity_detail, policy_types, program_detail
+from queries import deal_size, entity_detail, policy_types, program_detail, tenor
 from ui import charts
 from ui.components import delta_pct, delta_pts, kpi, money, pct, period_filters, policy_explainer
 from ui.profile import selectable_table
@@ -321,6 +321,71 @@ else:
         "Left: programs. Middle: who decided. Right: the outcome. A band's width is the number of deals. "
         "Approved deals here are the ones that were approved and not cancelled afterwards. "
         "Switch to 'Declined and cancelled only' to see where the rare outcomes sit. It follows the period bar and the Programs filter."
+    )
+    
+# Tenor and timing
+tn = tenor()
+tn = tn[tn["fiscal_year"].between(y_min, y_max) & tn["program"].isin(selected)]
+if not tn.empty:
+    st.markdown("**Tenor and timing**")
+    ty_years = sorted(tn["fiscal_year"].unique())
+    g = tn.groupby(["fiscal_year", "program"], as_index=False)[["deals", "tenor_days_sum", "lag_deals", "lag_days_sum"]].sum()
+    g["tenor_years"] = (g["tenor_days_sum"] / g["deals"] / 365).round(2)
+    g["lag_days"] = (g["lag_days_sum"] / g["lag_deals"].where(g["lag_deals"] > 0)).round(0)
+    tw = g.pivot_table(index="fiscal_year", columns="program", values="tenor_years").reindex(ty_years)
+    lw = g.pivot_table(index="fiscal_year", columns="program", values="lag_days").reindex(ty_years).dropna(axis=1, how="all")
+    bnd = tn[["band_order", "tenor_band"]].drop_duplicates().sort_values("band_order")["tenor_band"].tolist()
+    bw = tn.pivot_table(index="tenor_band", columns="program", values="approved_amount", aggfunc="sum", fill_value=0).reindex(bnd, fill_value=0)
+    tt = tn.groupby("term", as_index=False)[["deals", "tenor_days_sum"]].sum()
+    tt["years"] = (tt["tenor_days_sum"] / tt["deals"] / 365).round(2)
+
+    t1, t2 = st.columns(2)
+    with t1:
+        charts.line(
+            ty_years,
+            {p: tw[p] for p in tw.columns},
+            title="Average window from effective to expiry date, by program (years)",
+            height=380,
+            key="pg_tenor_line",
+        )
+    with t2:
+        charts.bar(
+            bnd,
+            {p: (bw[p] / 1e6).round(1) for p in bw.columns},
+            title="Approved amount by effective-to-expiry window ($M)",
+            x_label="Deal length",
+            stacked=True,
+            height=380,
+            key="pg_tenor_bands",
+        )
+    t3, t4 = st.columns(2)
+    with t3:
+        if lw.empty:
+            st.info("No programs have both a decision date and an effective date in this selection.")
+        else:
+            charts.line(
+                ty_years,
+                {p: lw[p] for p in lw.columns},
+                title="Days from decision to effective date, by program",
+                height=380,
+                key="pg_lag",
+            )
+    with t4:
+        tm_y = d.pivot_table(index="fiscal_year", columns="term", values="approved_amount", aggfunc="sum", fill_value=0).sort_index()
+        tm_sum = tm_y.sum(axis=1)
+        tm_share = tm_y.div(tm_sum.where(tm_sum > 0), axis=0).fillna(0) * 100
+        charts.share_over_time(
+            tm_share.index,
+            {t_: tm_share[t_].round(1) for t_ in tm_share.columns},
+            title="Share of approved amount by financing term (%)",
+            height=380,
+            key="pg_term_share",
+        )
+    st.caption(
+        "The window is the time between the effective date and the expiration date. Working-capital deals have no effective date, so they count from the decision date. "
+        "It is not the financing term: a long-term guarantee can have a window of under a year, which is why the last chart uses the Term column instead. "
+        "The delay chart is the gap between the decision and the effective date, for deals with both dates and a gap between 0 and 3 years. "
+        "Only approved deals that were not cancelled are counted. It follows the period bar and the Programs filter."
     )
 
 @st.fragment
