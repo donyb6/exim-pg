@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 from queries import deal_size, entity_detail, policy_types, program_detail
 from ui import charts
@@ -291,7 +292,36 @@ if not sz.empty:
         "so small authorities stay visible. The measures use different units, so compare bars within one measure. "
         "Use the Show data button or hover for the exact numbers. It follows the period bar and the Programs filter."
     )
-    
+
+# Decision flow
+st.markdown("**Decision flow**")
+fl_ctrl, _ = st.columns(2)
+fl_mode = fl_ctrl.segmented_control(
+    "Outcomes shown", ["All outcomes", "Declined and cancelled only"], default="All outcomes", key="pg_flow_mode", label_visibility="collapsed"
+) or "All outcomes"
+outcome_names = {"deals_approved": "Approved", "deals_declined": "Declined", "deals_cancelled": "Cancelled"}
+outs = list(outcome_names) if fl_mode == "All outcomes" else ["deals_declined", "deals_cancelled"]
+fd = d.assign(authority=d["decision_authority"].fillna("Unknown"))
+grid = fd.groupby(["program", "authority"])[outs].sum()
+rows = []
+for (prog, auth), r in grid.iterrows():
+    if r.sum() <= 0:
+        continue
+    rows.append((prog, auth + "\u200b", r.sum()))
+    for o in outs:
+        if r[o] > 0:
+            rows.append((auth + "\u200b", outcome_names[o] + "\u200b\u200b", r[o]))
+links = pd.DataFrame(rows, columns=["source", "target", "value"])
+if links.empty:
+    st.info("No deals to show for this selection.")
+else:
+    links = links.groupby(["source", "target"], as_index=False)["value"].sum()
+    charts.sankey(links, title="Program, decision authority and outcome (number of deals)", chained=True, height=480, key="pg_flow")
+    st.caption(
+        "Left: programs. Middle: who decided. Right: the outcome. A band's width is the number of deals. "
+        "Approved deals here are the ones that were approved and not cancelled afterwards. "
+        "Switch to 'Declined and cancelled only' to see where the rare outcomes sit. It follows the period bar and the Programs filter."
+    )
 
 @st.fragment
 def policy_table(pt, pt_df):
