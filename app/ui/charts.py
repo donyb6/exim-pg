@@ -378,3 +378,30 @@ def bump(categories, series, title=None, x_label="Fiscal year", max_rank=20, hei
         "animationEasing": "cubicOut",
     }
     _render(opt, title, height, key)
+    
+def log_bar(categories, series, title=None, x_label="Measure", y_label="Value (log scale)", height=340, key=None):
+    data = {x_label: [str(c) for c in categories]}
+    for name, values in series.items():
+        data[name] = _vals(values)
+    df = pd.DataFrame(data)
+    n = len(series)
+    opt = {
+        "title": _title(title),
+        "tooltip": {"trigger": "axis", "valueFormatter": "localized"},
+        "legend": _legend(n > 1),
+        "grid": {"left": 12, "right": 12, "top": 48, "bottom": 44 if n > 1 else 12, "containLabel": True},
+        "dataset": {"source": df},
+        "xAxis": {"type": "category", "axisLabel": {"interval": 0, "rotate": 15}},
+        "yAxis": {
+            "type": "log",
+            "logBase": 10,
+            "name": y_label,
+            "nameLocation": "middle",
+            "nameGap": 48,
+            "axisLabel": {"formatter": "compact"},
+        },
+        "series": [{"type": "bar", "barMaxWidth": 26} for _ in range(n)],
+        "animationDuration": 900,
+        "animationEasing": "cubicOut",
+    }
+    _render(opt, title, height, key)
