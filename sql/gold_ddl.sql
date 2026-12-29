@@ -455,3 +455,22 @@ SELECT
 FROM t
 WHERE tenor_days >= 0
 GROUP BY 1, 2, 3, 4, 5;
+
+
+CREATE VIEW gold.v_features AS
+SELECT
+    fiscal_year,
+    program,
+    term,
+    policy_type,
+    COALESCE(decision_authority, 'Unknown') AS decision_authority,
+    COALESCE(is_brokered, FALSE) AS is_brokered,
+    COALESCE(is_wc_delegated_authority, FALSE) AS is_wc_delegated,
+    COALESCE(is_multiyear_wc_extension, FALSE) AS is_multiyear,
+    COUNT(*) FILTER (WHERE is_active) AS deals_approved,
+    COUNT(*) FILTER (WHERE is_approved AND is_deal_cancelled) AS deals_cancelled,
+    COALESCE(SUM(approved_declined_amount) FILTER (WHERE is_active), 0) AS approved_amount
+FROM gold.v_deal_base
+WHERE fiscal_year IS NOT NULL
+GROUP BY fiscal_year, program, term, policy_type, COALESCE(decision_authority, 'Unknown'),
+    COALESCE(is_brokered, FALSE), COALESCE(is_wc_delegated_authority, FALSE), COALESCE(is_multiyear_wc_extension, FALSE);
