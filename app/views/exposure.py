@@ -194,6 +194,43 @@ else:
         "On the right, years are the approval year of the deals. Names recorded as Unknown or Multiple - Exporters are left out. "
         "It follows the period bar and the Programs filter."
     )
+    
+# Repayment by cohort
+st.markdown("**Repayment by approval year**")
+rp = d.groupby(["fiscal_year", "program"], as_index=False)[["disbursed_amount", "outstanding_amount"]].sum()
+rp = rp[rp["disbursed_amount"] > 0].copy()
+if rp.empty:
+    st.info("No disbursed money in this selection.")
+else:
+    rp["left_pct"] = (rp["outstanding_amount"] / rp["disbursed_amount"] * 100).clip(0, 100).round(1)
+    rp["repaid_pct"] = (100 - rp["left_pct"]).round(1)
+    rp["age"] = this_year - rp["fiscal_year"]
+
+    r1, r2 = st.columns(2)
+    with r1:
+        charts.heatmap(
+            rp.rename(columns={"fiscal_year": "Approval year", "program": "Program", "left_pct": "Still outstanding (%)"}),
+            "Approval year", "Program", "Still outstanding (%)",
+            title="Share of disbursed money still outstanding (%)",
+            height=420,
+            key="xp_repay_heatmap",
+        )
+    with r2:
+        age_w = rp.pivot_table(index="age", columns="program", values="repaid_pct", aggfunc="mean").sort_index()
+        charts.line(
+            age_w.index,
+            {p: age_w[p].round(1) for p in age_w.columns},
+            title="Seasoning curve: share repaid by age of the deals (%)",
+            x_label="Years since approval",
+            height=420,
+            key="xp_seasoning",
+        )
+    st.caption(
+        "Left: each cell is one approval year and program. A darker cell means more of the disbursed money is still unpaid, and a blank cell means nothing was disbursed. "
+        "Recent years are naturally darker, because their deals have had less time to repay, so compare programs within the same year. "
+        "Right: the same data lined up by age, so a program whose line rises more slowly repays more slowly than the others at the same age. "
+        "Money is counted for approved deals that were not cancelled. It follows the period bar and the Programs filter."
+    )
 
 ct = d.groupby("country_name", as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]].sum()
 ct["Outstanding of disbursed"] = ct["outstanding_amount"] / ct["disbursed_amount"].where(ct["disbursed_amount"] > 0) * 100
