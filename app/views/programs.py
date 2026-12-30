@@ -517,7 +517,122 @@ if not sf.empty:
         "It follows the period bar and the Programs filter, so the insurance and working-capital charts need those programs selected."
     )
     
+# Compare programs
+st.markdown("**Compare programs**")
+cmp_ctrl, _ = st.columns(2)
+picks = cmp_ctrl.multiselect(
+    "Programs to compare (two or three)", programs, default=programs[:2], max_selections=3, key="pg_cmp"
+)
+if len(picks) < 2:
+    st.info("Pick at least two programs to compare.")
+else:
+    cb = df[df["fiscal_year"].between(y_min, y_max) & df["program"].isin(picks)]
+    ce = entity_detail()
+    ce = ce[ce["fiscal_year"].between(y_min, y_max) & ce["program"].isin(picks)]
+    cyears = sorted(df[df["fiscal_year"].between(y_min, y_max)]["fiscal_year"].unique())
 
+    def by_year(value, source=cb):
+        return (
+            source.pivot_table(index="fiscal_year", columns="program", values=value, aggfunc="sum", fill_value=0)
+            .reindex(cyears, fill_value=0)
+            .reindex(columns=picks, fill_value=0)
+        )
+
+    amt_y, deals_y = by_year("approved_amount"), by_year("deals_approved")
+
+    growth = pd.DataFrame(index=cyears)
+    for p in picks:
+        s = amt_y[p]
+        nz = s[s > 0]
+        growth[p] = (s / nz.iloc[0] * 100).where(s.index >= nz.index[0]) if not nz.empty else None
+    avg_y = amt_y / deals_y.where(deals_y > 0) / 1e6
+
+    k1, k2 = st.columns(2)
+    with k1:
+        charts.line(
+            cyears,
+            {p: growth[p].round(1) for p in picks},
+            title="Growth index (each program's first approved year = 100)",
+            height=380,
+            key="pg_cmp_index",
+        )
+    with k2:
+        charts.line(
+            cyears,
+            {p: avg_y[p].round(2) for p in picks},
+            title="Average deal size ($M)",
+            height=380,
+            key="pg_cmp_avg",
+        )
+
+    tot = cb.groupby("program")[["deals_approved", "deals_declined", "deals_cancelled", "approved_amount"]].sum().reindex(picks, fill_value=0)
+    etot = ce.groupby("program")[["disbursed_amount", "outstanding_amount"]].sum().reindex(picks, fill_value=0)
+    measures = {
+        "Approved deals": tot["deals_approved"],
+        "Approved amount ($M)": (tot["approved_amount"] / 1e6).round(1),
+        "Average deal ($M)": (tot["approved_amount"] / tot["deals_approved"].where(tot["deals_approved"] > 0) / 1e6).round(2),
+        "Disbursed ($M)": (etot["disbursed_amount"] / 1e6).round(1),
+        "Outstanding ($M)": (etot["outstanding_amount"] / 1e6).round(1),
+        "Declined deals": tot["deals_declined"],
+        "Cancelled deals": tot["deals_cancelled"],
+    }
+    prof = {p: [float(m.loc[p]) if pd.notna(m.loc[p]) else 0.0 for m in measures.values()] for p in picks}
+
+    def mix(col):
+        m = cb.pivot_table(index="program", columns=col, values="approved_amount", aggfunc="sum", fill_value=0).reindex(picks, fill_value=0)
+        return m.div(m.sum(axis=1).where(m.sum(axis=1) > 0), axis=0).fillna(0) * 100
+
+    am, tmx = mix("decision_authority"), mix("term")
+    k3, k4 = st.columns(2)
+    with k3:
+        charts.log_bar(
+            list(measures),
+            prof,
+            title="Program profile (log scale)",
+            height=380,
+            key="pg_cmp_profile",
+        )
+    with k4:
+        charts.bar(
+            am.index,
+            {a_: am[a_].round(1) for a_ in am.columns},
+            title="Who decides: decision authority mix (% of approved amount)",
+            x_label="Program",
+            stacked=True,
+            horizontal=True,
+            height=380,
+            key="pg_cmp_auth",
+        )
+
+    all_y = df[df["fiscal_year"].between(y_min, y_max)].groupby("fiscal_year")["approved_amount"].sum().reindex(cyears, fill_value=0)
+    share_y = amt_y.div(all_y.where(all_y > 0), axis=0).fillna(0) * 100
+    k5, k6 = st.columns(2)
+    with k5:
+        charts.bar(
+            tmx.index,
+            {t_: tmx[t_].round(1) for t_ in tmx.columns},
+            title="Financing term mix (% of approved amount)",
+            x_label="Program",
+            stacked=True,
+            horizontal=True,
+            height=380,
+            key="pg_cmp_term",
+        )
+    with k6:
+        charts.line(
+            cyears,
+            {p: share_y[p].round(1) for p in picks},
+            title="Share of all approved amount (%)",
+            height=380,
+            key="pg_cmp_share",
+        )
+    st.caption(
+        "The growth index starts each program at 100 in its first approved year, so lines compare speed of growth even when the programs differ greatly in size. "
+        "The profile chart is on a log scale (each step up is ten times more), so compare bars within one measure, not across measures. "
+        "A program with no declines or cancellations has no bar for them, because a log scale cannot show zero. "
+        "The mix charts show how each program's approved amount splits by decision authority and financing term. "
+        "It follows the period bar, but the programs come only from the picker."
+    )
 
 @st.fragment
 def policy_table(pt, pt_df):
