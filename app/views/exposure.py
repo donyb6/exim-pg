@@ -231,6 +231,54 @@ else:
         "Right: the same data lined up by age, so a program whose line rises more slowly repays more slowly than the others at the same age. "
         "Money is counted for approved deals that were not cancelled. It follows the period bar and the Programs filter."
     )
+    
+
+# Undrawn commitments
+st.markdown("**Undrawn commitments**")
+ut = d.groupby(["fiscal_year", "program"], as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount"]].sum()
+ut = ut[ut["approved_amount"] > 0].copy()
+if ut.empty:
+    st.info("No approved amount in this selection.")
+else:
+    ut["util"] = (ut["disbursed_amount"] / ut["approved_amount"] * 100).clip(0, 100).round(1)
+    uw = ut.pivot_table(index="fiscal_year", columns="program", values="util").sort_index()
+    live = d[d["expiry_year"] >= this_year]
+    live_total = live["undisbursed_amount"].sum()
+    lapsed_total = d[d["expiry_year"] < this_year]["undisbursed_amount"].sum()
+    live_w = live.pivot_table(index="expiry_year", columns="program", values="undisbursed_amount", aggfunc="sum", fill_value=0).sort_index()
+    live_w = live_w[live_w.sum(axis=1) > 0]
+
+    u1, u2 = st.columns(2)
+    with u1:
+        charts.line(
+            uw.index,
+            {p: uw[p].round(1) for p in uw.columns},
+            title="How much of the approved amount has been drawn, by approval year (%)",
+            height=400,
+            key="xp_utilisation",
+        )
+    with u2:
+        if live_w.empty:
+            st.info("No undisbursed money on deals that are still open.")
+        else:
+            charts.bar(
+                live_w.index.astype(int),
+                {p: (live_w[p] / 1e6).round(1) for p in live_w.columns},
+                title="Undrawn money on open deals, by expiry year ($M)",
+                x_label="Expiry year",
+                stacked=True,
+                height=400,
+                key="xp_undrawn_expiry",
+            )
+    st.caption(
+        f"{money(live_total)} of approved money has not been drawn on deals that are still open (expiry {this_year} or later), so it could still become exposure. "
+        f"Another {money(lapsed_total)} sits on deals already past their expiry year, which is probably money that lapsed unused. "
+        "Utilisation is disbursed (or, for insurance, shipped) as a share of approved, so a line near 100% means the approved money was used almost in full. "
+        "Recent years are lower because their deals are still drawing. Only approved deals that were not cancelled are counted. "
+        "It follows the period bar and the Programs filter."
+    )
+    
+
 
 ct = d.groupby("country_name", as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]].sum()
 ct["Outstanding of disbursed"] = ct["outstanding_amount"] / ct["disbursed_amount"].where(ct["disbursed_amount"] > 0) * 100
