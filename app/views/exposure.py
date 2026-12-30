@@ -1,6 +1,7 @@
 from datetime import date
 
 import streamlit as st
+import math
 
 from queries import entity_detail, exposure_detail
 from ui import charts
@@ -140,6 +141,58 @@ with c2:
         title="Outstanding exposure by program and term ($M)",
         height=420,
         key="xp_heatmap",
+    )
+    
+# Concentration of exposure
+st.markdown("**Concentration of exposure**")
+cc, _ = st.columns(2)
+dim_label = cc.segmented_control(
+    "Concentration by", ["Lenders", "Borrowers", "Exporters", "Countries"], default="Lenders", key="xp_conc_dim", label_visibility="collapsed"
+) or "Lenders"
+dcol = {"Lenders": "lender", "Borrowers": "borrower", "Exporters": "exporter", "Countries": "country_name"}[dim_label]
+ce = ent[(ent["outstanding_amount"] > 0) & ~ent[dcol].isin(["Unknown", "Multiple - Exporters"])]
+
+if ce.empty:
+    st.info("No outstanding exposure for named parties in this selection.")
+else:
+    tot_by = ce.groupby(dcol)["outstanding_amount"].sum().sort_values(ascending=False)
+    n_names = len(tot_by)
+    cum = tot_by.cumsum() / tot_by.sum() * 100
+    pts = list(range(1, 101))
+    curve = [float(cum.iloc[max(1, math.ceil(n_names * p / 100)) - 1]) for p in pts]
+    n80 = int((cum < 80).sum()) + 1
+
+    by_y = ce.groupby(["fiscal_year", dcol])["outstanding_amount"].sum()
+    g = by_y.groupby(level=0)
+    yrs = sorted(by_y.index.get_level_values(0).unique())
+    top10_y = g.apply(lambda s: s.nlargest(10).sum() / s.sum() * 100 if s.sum() else 0).reindex(yrs)
+    top1_y = g.apply(lambda s: s.max() / s.sum() * 100 if s.sum() else 0).reindex(yrs)
+    hhi_all = ((tot_by / tot_by.sum() * 100) ** 2).sum()
+
+    h1, h2 = st.columns(2)
+    with h1:
+        charts.line(
+            pts,
+            {"Share of exposure (%)": [round(v, 1) for v in curve], "If spread evenly (%)": pts},
+            title=f"Concentration curve: share of exposure held by the largest {dim_label.lower()} (%)",
+            x_label="Share of names, largest first (%)",
+            height=400,
+            key="xp_pareto",
+        )
+    with h2:
+        charts.line(
+            yrs,
+            {"Top 10 share (%)": top10_y.round(1), "Largest name (%)": top1_y.round(1)},
+            title=f"Concentration by approval year, {dim_label.lower()} (%)",
+            height=400,
+            key="xp_conc_trend",
+        )
+    st.caption(
+        f"{n80:,} of {n_names:,} {dim_label.lower()} ({n80 / n_names * 100:.1f}%) hold 80% of the outstanding exposure. "
+        f"The HHI is {hhi_all:,.0f}: it adds up each name's squared share, so higher means fewer names carry the risk, and above roughly 1,800 counts as highly concentrated. "
+        "On the left, the further the curve bends above the dotted even-spread line, the more concentrated the exposure is. "
+        "On the right, years are the approval year of the deals. Names recorded as Unknown or Multiple - Exporters are left out. "
+        "It follows the period bar and the Programs filter."
     )
 
 ct = d.groupby("country_name", as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]].sum()
