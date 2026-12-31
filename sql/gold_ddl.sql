@@ -359,20 +359,25 @@ GROUP BY b.fiscal_year, b.program, b.term, b.country_name,
 
 CREATE VIEW gold.v_exposure_detail AS
 SELECT
-    fiscal_year,
-    program,
-    term,
-    country_name,
-    EXTRACT(YEAR FROM expiration_date)::INTEGER AS expiry_year,
+    b.fiscal_year,
+    b.program,
+    b.term,
+    b.country_name,
+    COALESCE(lc.company_name, 'Unknown') AS lender,
+    COALESCE(bc.company_name, 'Unknown') AS borrower,
+    EXTRACT(YEAR FROM b.expiration_date)::INTEGER AS expiry_year,
     COUNT(*) AS deals_approved,
-    COALESCE(SUM(approved_declined_amount), 0) AS approved_amount,
-    COALESCE(SUM(disbursed_shipped_amount), 0) AS disbursed_amount,
-    COALESCE(SUM(undisbursed_exposure_amount), 0) AS undisbursed_amount,
-    COALESCE(SUM(outstanding_exposure_amount), 0) AS outstanding_amount
-FROM gold.v_deal_base
-WHERE fiscal_year IS NOT NULL AND is_active
-GROUP BY fiscal_year, program, term, country_name, EXTRACT(YEAR FROM expiration_date)::INTEGER;
-
+    COALESCE(SUM(b.approved_declined_amount), 0) AS approved_amount,
+    COALESCE(SUM(b.disbursed_shipped_amount), 0) AS disbursed_amount,
+    COALESCE(SUM(b.undisbursed_exposure_amount), 0) AS undisbursed_amount,
+    COALESCE(SUM(b.outstanding_exposure_amount), 0) AS outstanding_amount
+FROM gold.v_deal_base b
+LEFT JOIN gold.dim_company lc ON lc.company_key = b.lender_key
+LEFT JOIN gold.dim_company bc ON bc.company_key = b.borrower_key
+WHERE b.fiscal_year IS NOT NULL AND b.is_active
+GROUP BY b.fiscal_year, b.program, b.term, b.country_name,
+    COALESCE(lc.company_name, 'Unknown'), COALESCE(bc.company_name, 'Unknown'),
+    EXTRACT(YEAR FROM b.expiration_date)::INTEGER;
 
 CREATE VIEW gold.v_deal_size AS
 SELECT
