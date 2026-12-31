@@ -71,3 +71,24 @@ def tenor():
 
 def features():
     return _run("SELECT * FROM gold.v_features")
+
+
+def top_exposures():
+    return _run("""
+        SELECT
+            b.fiscal_year,
+            b.program,
+            b.country_name,
+            COALESCE(ec.company_name, 'Unknown') AS exporter,
+            COALESCE(bc.company_name, 'Unknown') AS borrower,
+            COALESCE(lc.company_name, 'Unknown') AS lender,
+            b.approved_declined_amount AS approved_amount,
+            b.outstanding_exposure_amount AS outstanding_amount
+        FROM gold.v_deal_base b
+        LEFT JOIN gold.dim_company ec ON ec.company_key = b.exporter_key
+        LEFT JOIN gold.dim_company bc ON bc.company_key = b.borrower_key
+        LEFT JOIN gold.dim_company lc ON lc.company_key = b.lender_key
+        WHERE b.is_active AND b.outstanding_exposure_amount > 0 AND b.fiscal_year IS NOT NULL
+        ORDER BY b.outstanding_exposure_amount DESC
+        LIMIT 5000
+    """)
