@@ -3,9 +3,10 @@ from datetime import date
 import streamlit as st
 import math
 
-from queries import entity_detail, exposure_detail
+from queries import entity_detail, exposure_detail, top_exposures
 from ui import charts
 from ui.components import delta_pct, delta_pts, kpi, money, period_filters
+from ui.sectors import sector_of
 
 st.title("Exposure")
 subtitle = st.empty()
@@ -339,6 +340,62 @@ st.caption(
     "Right: the ten names with the most exposure past expiry, with what they hold on open deals shown alongside, so you can see whether the past-expiry part is the bulk or a sliver. "
     "Only approved deals that were not cancelled are counted. It follows the period bar and the Programs filter."
 )
+
+# Sectors and largest single exposures
+st.markdown("**Sectors and largest single exposures**")
+cut = lambda s, n=40: s if len(s) <= n else s[: n - 1] + "…"
+sx = ent[ent["outstanding_amount"] > 0].assign(sector=lambda x: x["naics_sic_code"].map(sector_of))
+sec_w = sx.pivot_table(index="sector", columns="program", values="outstanding_amount", aggfunc="sum", fill_value=0)
+sec_w = sec_w.loc[sec_w.sum(axis=1).sort_values(ascending=False).index]
+ind_o = sx[sx["product_description"].fillna("Unknown") != "Unknown"].groupby("product_description")["outstanding_amount"].sum().nlargest(12)
+
+e1, e2 = st.columns(2)
+with e1:
+    charts.bar(
+        sec_w.index,
+        {p: (sec_w[p] / 1e6).round(1) for p in sec_w.columns},
+        title="Outstanding exposure by sector ($M)",
+        x_label="Sector",
+        stacked=True,
+        horizontal=True,
+        height=460,
+        key="xp_sector",
+    )
+with e2:
+    charts.bar(
+        [cut(i) for i in ind_o.index],
+        {"Outstanding ($M)": (ind_o / 1e6).round(1)},
+        title="12 industries with the most outstanding exposure ($M)",
+        x_label="Industry",
+        horizontal=True,
+        height=460,
+        key="xp_industries",
+    )
+
+te = top_exposures()
+te = te[te["fiscal_year"].between(y_min, y_max) & te["program"].isin(selected)].head(15)
+if te.empty:
+    st.info("No single deals with outstanding exposure in this selection.")
+else:
+    who = te["borrower"].where(te["borrower"] != "Unknown", te["exporter"])
+    labels = [f"{i + 1}. {cut(w, 30)} · {p} · FY{y}" for i, (w, p, y) in enumerate(zip(who, te["program"], te["fiscal_year"]))]
+    charts.bar(
+        labels,
+        {"Approved ($M)": (te["approved_amount"] / 1e6).round(1), "Outstanding ($M)": (te["outstanding_amount"] / 1e6).round(1)},
+        title="15 largest single exposures ($M)",
+        x_label="Deal",
+        horizontal=True,
+        height=560,
+        key="xp_top_deals",
+    )
+    top_share = te["outstanding_amount"].sum() / tot_out * 100 if tot_out else 0
+    st.caption(
+        f"The 15 largest deals hold {top_share:.1f}% of all outstanding exposure in this selection. "
+        "Each is named by its borrower (or its exporter when no borrower is recorded), the program and the approval year. "
+        "A deal with outstanding well below approved has already been repaid in part. "
+        "Sectors come from the first digits of the industry code, so older 4-digit SIC codes are approximate. "
+        "Only approved deals that were not cancelled are counted. It follows the period bar and the Programs filter."
+    )
 
 ct = d.groupby("country_name", as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]].sum()
 ct["Outstanding of disbursed"] = ct["outstanding_amount"] / ct["disbursed_amount"].where(ct["disbursed_amount"] > 0) * 100
