@@ -278,7 +278,67 @@ else:
         "It follows the period bar and the Programs filter."
     )
     
+# Remaining life of the exposure
+st.markdown("**Remaining life of the exposure**")
+LIFE = ["Already expired", "Expires this year", "Next year", "In 2 to 5 years", "In over 5 years", "No expiry date"]
 
+
+def life_band(y):
+    if y is None or y != y:
+        return "No expiry date"
+    y = int(y)
+    if y < this_year:
+        return "Already expired"
+    if y == this_year:
+        return "Expires this year"
+    if y == this_year + 1:
+        return "Next year"
+    if y <= this_year + 5:
+        return "In 2 to 5 years"
+    return "In over 5 years"
+
+
+rl = d.assign(band=d["expiry_year"].map(life_band))
+lw = rl.pivot_table(index="band", columns="program", values="outstanding_amount", aggfunc="sum", fill_value=0).reindex(LIFE, fill_value=0)
+lw = lw.loc[lw.sum(axis=1) > 0]
+pick, _ = st.columns([1, 2])
+past_by = pick.segmented_control("Past-expiry chart shows", ["Lenders", "Borrowers"], default="Lenders", key="xp_past_by") or "Lenders"
+who_col = "lender" if past_by == "Lenders" else "borrower"
+past_p = d[(d["expiry_year"] < this_year) & (d[who_col] != "Unknown")].groupby(who_col)["outstanding_amount"].sum().nlargest(10)
+past_p = past_p[past_p > 0]
+open_p = d[d["expiry_year"] >= this_year].groupby(who_col)["outstanding_amount"].sum().reindex(past_p.index, fill_value=0)
+
+v1, v2 = st.columns(2)
+with v1:
+    charts.bar(
+        lw.index,
+        {p: (lw[p] / 1e6).round(1) for p in lw.columns},
+        title="Outstanding exposure by time left before expiry ($M)",
+        x_label="Time left",
+        stacked=True,
+        height=420,
+        key="xp_life",
+    )
+with v2:
+    if past_p.empty:
+        st.info("No outstanding exposure on expired deals for named parties.")
+    else:
+        charts.bar(
+            [n if len(n) <= 34 else n[:33] + "…" for n in past_p.index],
+            {"Past expiry": (past_p / 1e6).round(1), "Still on open deals": (open_p / 1e6).round(1)},
+            title=f"Who holds exposure past expiry: top 10 {past_by.lower()} ($M)",
+            x_label=past_by[:-1],
+            stacked=True,
+            horizontal=True,
+            height=420,
+            key="xp_past_expiry",
+        )
+st.caption(
+    "Left: only the expiry year is known, not the exact day, so 'Expires this year' includes deals that may have expired earlier in the year. "
+    "A bar of 'Already expired' exposure is money still unpaid after the deal's end date, which usually means late repayment, workouts or records that were not updated. "
+    "Right: the ten names with the most exposure past expiry, with what they hold on open deals shown alongside, so you can see whether the past-expiry part is the bulk or a sliver. "
+    "Only approved deals that were not cancelled are counted. It follows the period bar and the Programs filter."
+)
 
 ct = d.groupby("country_name", as_index=False)[["approved_amount", "disbursed_amount", "undisbursed_amount", "outstanding_amount"]].sum()
 ct["Outstanding of disbursed"] = ct["outstanding_amount"] / ct["disbursed_amount"].where(ct["disbursed_amount"] > 0) * 100
