@@ -145,6 +145,7 @@ cy = d.groupby(["fiscal_year", "country_name"], as_index=False)["approved_amount
 cy = cy[cy["approved_amount"] > 0]
 total = c["approved_amount"].sum()
 
+detailed = st.session_state.get("detailed", False)
 
 countries_series = cy.groupby("fiscal_year")["country_name"].nunique().reindex(year_list, fill_value=0)
 top = c.iloc[0]
@@ -381,229 +382,233 @@ with r2:
             key="mk_decline",
         )
         
-# Market lifecycle and concentration
-no_us = st.toggle("Leave the United States out of the lifecycle and concentration charts", key="mk_life_no_us")
-is_us = lambda s: s.str.contains("United States", case=False, na=False)
-pf = df[df["program"].isin(selected) & (df["approved_amount"] > 0)]
-cyl = cy
-if no_us:
-    pf = pf[~is_us(pf["country_name"])]
-    cyl = cy[~is_us(cy["country_name"])]
+if detailed:        
+    # Market lifecycle and concentration
+    no_us = st.toggle("Leave the United States out of the lifecycle and concentration charts", key="mk_life_no_us")
+    is_us = lambda s: s.str.contains("United States", case=False, na=False)
+    pf = df[df["program"].isin(selected) & (df["approved_amount"] > 0)]
+    cyl = cy
+    if no_us:
+        pf = pf[~is_us(pf["country_name"])]
+        cyl = cy[~is_us(cy["country_name"])]
 
-msets = {y: set(pf.loc[pf["fiscal_year"] == y, "country_name"]) for y in years}
-m_first = pf.groupby("country_name")["fiscal_year"].min()
-life_rows = []
-for y in [y for y in year_list if y > years[0]]:
-    cur, prev = msets.get(y, set()), msets.get(y - 1, set())
-    new_n = sum(1 for c_ in cur if m_first[c_] == y)
-    ret_n = len(cur & prev)
-    life_rows.append({
-        "year": y,
-        "New": new_n,
-        "Returning": ret_n,
-        "Came back": len(cur) - ret_n - new_n,
-        "Dropped out": -len(prev - cur),
-    })
-life = pd.DataFrame(life_rows)
-
-if life.empty or cyl.empty:
-    st.info("Pick at least two fiscal years to see the market lifecycle.")
-else:
-    amt = cyl.set_index(["fiscal_year", "country_name"])["approved_amount"]
-    by_yr = amt.groupby(level=0)
-    hhi = ((amt / by_yr.transform("sum") * 100) ** 2).groupby(level=0).sum().reindex(year_list, fill_value=0)
-    top5y = by_yr.apply(lambda s: s.nlargest(5).sum() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
-    top1y = by_yr.apply(lambda s: s.max() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
-
-    l1, l2, l3 = st.columns([3, 2, 2])
-    with l1:
-        charts.bar(
-            life["year"],
-            {c_: life[c_] for c_ in ("New", "Returning", "Came back", "Dropped out")},
-            title="Markets by status each year (bars below zero dropped out)",
-            stacked=True,
-            height=400,
-            key="mk_life_status",
-        )
-    with l2:
-        charts.line(
-            year_list,
-            {"Top-5 share (%)": top5y.round(1), "Largest market (%)": top1y.round(1)},
-            title="Concentration of approved amount (%)",
-            height=400,
-            key="mk_conc",
-        )
-    with l3:
-        charts.line(
-            year_list,
-            {"HHI": hhi.round(0)},
-            title="Concentration index (HHI)",
-            height=400,
-            key="mk_hhi",
-        )
-    st.caption(
-        "New: first approved deal in that country ever. Returning: also active the year before. Came back: active earlier but not last year. "
-        "Dropped out: active last year, absent this year. The first fiscal year is skipped, because every country would count as new. "
-        f"HHI went from {hhi.iloc[0]:,.0f} in FY{year_list[0]} to {hhi.iloc[-1]:,.0f} in FY{year_list[-1]}. "
-        "It adds up each market's squared share, so higher means fewer markets dominate, and above roughly 1,800 is usually called highly concentrated. "
-        "The United States counts as a market (mostly working-capital deals), so it can dominate. Use the toggle to see the foreign markets alone."
-    )
-    
-# Growth vs size
-st.markdown("**Growth vs size**")
-gs_ctrl, _ = st.columns(2)
-min_amt = gs_ctrl.number_input("Minimum approved amount per market ($M)", min_value=0, value=100, step=50, key="mk_gs_min")
-
-if len(year_list) < 2:
-    st.info("Pick at least two fiscal years to compare growth with size.")
-else:
-    half = max(1, len(year_list) // 2)
-    recent_y, earlier_y = year_list[-half:], year_list[-2 * half:-half]
-    gv = pd.DataFrame({
-        "size": d.groupby("country_name")["approved_amount"].sum(),
-        "cur": d[d["fiscal_year"].isin(recent_y)].groupby("country_name")["approved_amount"].sum(),
-        "prv": d[d["fiscal_year"].isin(earlier_y)].groupby("country_name")["approved_amount"].sum(),
-        "out": d.groupby("country_name")["outstanding_amount"].sum(),
-    }).fillna(0)
-    gv = gv[gv["size"] >= min_amt * 1e6]
-    new_cnt = int(((gv["prv"] == 0) & (gv["cur"] > 0)).sum())
-    gv = gv[gv["prv"] > 0]
-    gv["growth"] = ((gv["cur"] - gv["prv"]) / gv["prv"] * 100).clip(upper=1000)
-    if gv.empty:
-        st.info("No market meets that minimum. Lower it to see more.")
-    else:
-        gb = pd.DataFrame({
-            "Country": gv.index,
-            "Approved amount ($M)": (gv["size"] / 1e6).round(1).values,
-            "Growth (%)": gv["growth"].round(1).values,
-            "Outstanding ($M)": (gv["out"] / 1e6).round(1).values,
+    msets = {y: set(pf.loc[pf["fiscal_year"] == y, "country_name"]) for y in years}
+    m_first = pf.groupby("country_name")["fiscal_year"].min()
+    life_rows = []
+    for y in [y for y in year_list if y > years[0]]:
+        cur, prev = msets.get(y, set()), msets.get(y - 1, set())
+        new_n = sum(1 for c_ in cur if m_first[c_] == y)
+        ret_n = len(cur & prev)
+        life_rows.append({
+            "year": y,
+            "New": new_n,
+            "Returning": ret_n,
+            "Came back": len(cur) - ret_n - new_n,
+            "Dropped out": -len(prev - cur),
         })
-        med = gb["Growth (%)"].median()
-        charts.bubble(
-            gb, "Country", "Approved amount ($M)", "Growth (%)", "Outstanding ($M)",
-            title="Markets by size and growth (dot size = outstanding exposure)",
-            labels=False,
-            x_log=True,
-            ref_y=med,
-            ref_label="Median",
-            y_suffix="%",
-            y_min=-100,
-            height=480,
-            key="mk_growth_size",
-        )
+    life = pd.DataFrame(life_rows)
+
+    if life.empty or cyl.empty:
+        st.info("Pick at least two fiscal years to see the market lifecycle.")
+    else:
+        amt = cyl.set_index(["fiscal_year", "country_name"])["approved_amount"]
+        by_yr = amt.groupby(level=0)
+        hhi = ((amt / by_yr.transform("sum") * 100) ** 2).groupby(level=0).sum().reindex(year_list, fill_value=0)
+        top5y = by_yr.apply(lambda s: s.nlargest(5).sum() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
+        top1y = by_yr.apply(lambda s: s.max() / s.sum() * 100 if s.sum() else 0).reindex(year_list, fill_value=0)
+
+        l1, l2, l3 = st.columns([3, 2, 2])
+        with l1:
+            charts.bar(
+                life["year"],
+                {c_: life[c_] for c_ in ("New", "Returning", "Came back", "Dropped out")},
+                title="Markets by status each year (bars below zero dropped out)",
+                stacked=True,
+                height=400,
+                key="mk_life_status",
+            )
+        with l2:
+            charts.line(
+                year_list,
+                {"Top-5 share (%)": top5y.round(1), "Largest market (%)": top1y.round(1)},
+                title="Concentration of approved amount (%)",
+                height=400,
+                key="mk_conc",
+            )
+        with l3:
+            charts.line(
+                year_list,
+                {"HHI": hhi.round(0)},
+                title="Concentration index (HHI)",
+                height=400,
+                key="mk_hhi",
+            )
         st.caption(
-            f"Growth compares FY{recent_y[0]}–FY{recent_y[-1]} with FY{earlier_y[0]}–FY{earlier_y[-1]}. "
-            "A dot at -100% is a market with no approvals in the recent half. "
-            "Top right is a large market that is growing, bottom right is a large one that is shrinking or has stopped, "
-            "top left is a small market that is taking off, and bottom left is a small one fading. "
-            f"The dashed line is the median growth ({med:.1f}%), which unusual markets pull around less than an average would. "
-            f"{new_cnt} market(s) with no approvals in the earlier half are left out, and growth above 1,000% is capped at 1,000%. "
-            "Hover a dot to see the country, or the dashed line to see its value."
+            "New: first approved deal in that country ever. Returning: also active the year before. Came back: active earlier but not last year. "
+            "Dropped out: active last year, absent this year. The first fiscal year is skipped, because every country would count as new. "
+            f"HHI went from {hhi.iloc[0]:,.0f} in FY{year_list[0]} to {hhi.iloc[-1]:,.0f} in FY{year_list[-1]}. "
+            "It adds up each market's squared share, so higher means fewer markets dominate, and above roughly 1,800 is usually called highly concentrated. "
+            "The United States counts as a market (mostly working-capital deals), so it can dominate. Use the toggle to see the foreign markets alone."
         )
         
-# Rank race
-st.markdown("**Rank race**")
-rr_ctrl, _ = st.columns(2)
-rr_n = rr_ctrl.slider("Markets shown", 3, 15, 10, key="mk_rr_n")
-amt_y = d.pivot_table(index="fiscal_year", columns="country_name", values="approved_amount", aggfunc="sum", fill_value=0).reindex(year_list, fill_value=0)
-if no_us:
-    amt_y = amt_y.loc[:, ~amt_y.columns.str.contains("United States", case=False)]
-rank_cap = 20
-ranks = amt_y.rank(axis=1, ascending=False, method="min").where(amt_y > 0)
-shown = amt_y.sum().sort_values(ascending=False).head(rr_n).index
-charts.bump(
-    year_list,
-    {n: ranks[n].clip(upper=rank_cap) for n in shown},
-    title=f"Rank of the {rr_n} largest markets by approved amount, by fiscal year",
-    max_rank=rank_cap,
-    key="mk_rank_race",
-)
-st.caption(
-    f"Rank 1 is the market with the most approved amount that year. The markets shown are the largest over the whole period, "
-    f"and a rank below {rank_cap} is drawn at {rank_cap}. A gap in a line means no approvals that year. "
-    "Hover a line to follow one country. It follows the Programs filter, and the United States toggle above the lifecycle charts."
-)
+    # Growth vs size
+    st.markdown("**Growth vs size**")
+    gs_ctrl, _ = st.columns(2)
+    min_amt = gs_ctrl.number_input("Minimum approved amount per market ($M)", min_value=0, value=100, step=50, key="mk_gs_min")
 
-# Market depth
-st.markdown("**Market depth**")
-ed_all = entity_detail()
-ed_all = ed_all[ed_all["fiscal_year"].between(y_min, y_max) & ed_all["program"].isin(selected) & (ed_all["approved_amount"] > 0)]
-dp = ed_all.groupby("country_name").agg(
-    exporters=("exporter", lambda s: s[~s.isin(UNNAMED)].nunique()),
-    industries=("naics_sic_code", "nunique"),
-    lenders=("lender", lambda s: s[s != "Unknown"].nunique()),
-)
-ed = ed_all[~is_us(ed_all["country_name"])] if no_us else ed_all
-rank_c = ed.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False)
-top15, top10 = rank_c.head(15).index, rank_c.head(10).index
-
-
-def mix_pct(by):
-    m = ed[ed["country_name"].isin(top10)].pivot_table(
-        index="country_name", columns=by, values="approved_amount", aggfunc="sum", fill_value=0
-    ).reindex(top10)
-    return m.div(m.sum(axis=1).where(m.sum(axis=1) > 0), axis=0).fillna(0) * 100
-
-
-pm, tm = mix_pct("program"), mix_pct("term")
-p1, p2 = st.columns(2)
-with p1:
-    charts.bar(
-        top15,
-        {
-            "Exporters": dp.loc[top15, "exporters"],
-            "Industries": dp.loc[top15, "industries"],
-            "Lenders": dp.loc[top15, "lenders"],
-        },
-        title="Breadth of the 15 largest markets: exporters, industries and lenders",
-        x_label="Country",
-        horizontal=True,
-        height=480,
-        key="mk_depth_breadth",
+    if len(year_list) < 2:
+        st.info("Pick at least two fiscal years to compare growth with size.")
+    else:
+        half = max(1, len(year_list) // 2)
+        recent_y, earlier_y = year_list[-half:], year_list[-2 * half:-half]
+        gv = pd.DataFrame({
+            "size": d.groupby("country_name")["approved_amount"].sum(),
+            "cur": d[d["fiscal_year"].isin(recent_y)].groupby("country_name")["approved_amount"].sum(),
+            "prv": d[d["fiscal_year"].isin(earlier_y)].groupby("country_name")["approved_amount"].sum(),
+            "out": d.groupby("country_name")["outstanding_amount"].sum(),
+        }).fillna(0)
+        gv = gv[gv["size"] >= min_amt * 1e6]
+        new_cnt = int(((gv["prv"] == 0) & (gv["cur"] > 0)).sum())
+        gv = gv[gv["prv"] > 0]
+        gv["growth"] = ((gv["cur"] - gv["prv"]) / gv["prv"] * 100).clip(upper=1000)
+        if gv.empty:
+            st.info("No market meets that minimum. Lower it to see more.")
+        else:
+            gb = pd.DataFrame({
+                "Country": gv.index,
+                "Approved amount ($M)": (gv["size"] / 1e6).round(1).values,
+                "Growth (%)": gv["growth"].round(1).values,
+                "Outstanding ($M)": (gv["out"] / 1e6).round(1).values,
+            })
+            med = gb["Growth (%)"].median()
+            charts.bubble(
+                gb, "Country", "Approved amount ($M)", "Growth (%)", "Outstanding ($M)",
+                title="Markets by size and growth (dot size = outstanding exposure)",
+                labels=False,
+                x_log=True,
+                ref_y=med,
+                ref_label="Median",
+                y_suffix="%",
+                y_min=-100,
+                height=480,
+                key="mk_growth_size",
+            )
+            st.caption(
+                f"Growth compares FY{recent_y[0]}–FY{recent_y[-1]} with FY{earlier_y[0]}–FY{earlier_y[-1]}. "
+                "A dot at -100% is a market with no approvals in the recent half. "
+                "Top right is a large market that is growing, bottom right is a large one that is shrinking or has stopped, "
+                "top left is a small market that is taking off, and bottom left is a small one fading. "
+                f"The dashed line is the median growth ({med:.1f}%), which unusual markets pull around less than an average would. "
+                f"{new_cnt} market(s) with no approvals in the earlier half are left out, and growth above 1,000% is capped at 1,000%. "
+                "Hover a dot to see the country, or the dashed line to see its value."
+            )
+            
+    # Rank race
+    st.markdown("**Rank race**")
+    rr_ctrl, _ = st.columns(2)
+    rr_n = rr_ctrl.slider("Markets shown", 3, 15, 10, key="mk_rr_n")
+    amt_y = d.pivot_table(index="fiscal_year", columns="country_name", values="approved_amount", aggfunc="sum", fill_value=0).reindex(year_list, fill_value=0)
+    if no_us:
+        amt_y = amt_y.loc[:, ~amt_y.columns.str.contains("United States", case=False)]
+    rank_cap = 20
+    ranks = amt_y.rank(axis=1, ascending=False, method="min").where(amt_y > 0)
+    shown = amt_y.sum().sort_values(ascending=False).head(rr_n).index
+    charts.bump(
+        year_list,
+        {n: ranks[n].clip(upper=rank_cap) for n in shown},
+        title=f"Rank of the {rr_n} largest markets by approved amount, by fiscal year",
+        max_rank=rank_cap,
+        key="mk_rank_race",
     )
-with p2:
-    charts.bar(
-        pm.index,
-        {p: pm[p].round(1) for p in pm.columns},
-        title="Program mix of the 10 largest markets (% of approved amount)",
-        x_label="Country",
-        stacked=True,
-        horizontal=True,
-        height=480,
-        key="mk_depth_program",
+    st.caption(
+        f"Rank 1 is the market with the most approved amount that year. The markets shown are the largest over the whole period, "
+        f"and a rank below {rank_cap} is drawn at {rank_cap}. A gap in a line means no approvals that year. "
+        "Hover a line to follow one country. It follows the Programs filter, and the United States toggle above the lifecycle charts."
     )
 
-q1, q2 = st.columns(2)
-with q1:
-    charts.bar(
-        tm.index,
-        {t_: tm[t_].round(1) for t_ in tm.columns},
-        title="Term mix of the 10 largest markets (% of approved amount)",
-        x_label="Country",
-        stacked=True,
-        horizontal=True,
-        height=420,
-        key="mk_depth_term",
+    # Market depth
+    st.markdown("**Market depth**")
+    ed_all = entity_detail()
+    ed_all = ed_all[ed_all["fiscal_year"].between(y_min, y_max) & ed_all["program"].isin(selected) & (ed_all["approved_amount"] > 0)]
+    dp = ed_all.groupby("country_name").agg(
+        exporters=("exporter", lambda s: s[~s.isin(UNNAMED)].nunique()),
+        industries=("naics_sic_code", "nunique"),
+        lenders=("lender", lambda s: s[s != "Unknown"].nunique()),
     )
-with q2:
-    top_ex = ed[~ed["exporter"].isin(UNNAMED)].groupby(["country_name", "exporter"])["approved_amount"].sum().groupby(level=0).max()
-    dep_share = (top_ex / rank_c.reindex(top_ex.index) * 100).reindex(top15).dropna()
-    charts.bar(
-        dep_share.index,
-        {"Largest exporter's share (%)": dep_share.round(1)},
-        title="How dependent is each market on one exporter? (%)",
-        x_label="Country",
-        horizontal=True,
-        height=420,
-        key="mk_depth_dependence",
-    )
-st.caption(
-    "Breadth counts the different exporters, industries and lenders with approved deals in each market, so a long bar means a market served by many parties. "
-    "The mix charts show how each market's approved amount splits across programs and terms (a bar of one colour means a single program or term). "
-    "The last chart shows the share of each market's approved amount that came from its single largest exporter, so a high number means one company drives the market. "
-    "Exporters recorded as Unknown or Multiple - Exporters are not counted as a company. It follows the period bar, the Programs filter and the United States toggle above."
-)
+    ed = ed_all[~is_us(ed_all["country_name"])] if no_us else ed_all
+    rank_c = ed.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False)
+    top15, top10 = rank_c.head(15).index, rank_c.head(10).index
 
+
+    def mix_pct(by):
+        m = ed[ed["country_name"].isin(top10)].pivot_table(
+            index="country_name", columns=by, values="approved_amount", aggfunc="sum", fill_value=0
+        ).reindex(top10)
+        return m.div(m.sum(axis=1).where(m.sum(axis=1) > 0), axis=0).fillna(0) * 100
+
+
+    pm, tm = mix_pct("program"), mix_pct("term")
+    p1, p2 = st.columns(2)
+    with p1:
+        charts.bar(
+            top15,
+            {
+                "Exporters": dp.loc[top15, "exporters"],
+                "Industries": dp.loc[top15, "industries"],
+                "Lenders": dp.loc[top15, "lenders"],
+            },
+            title="Breadth of the 15 largest markets: exporters, industries and lenders",
+            x_label="Country",
+            horizontal=True,
+            height=480,
+            key="mk_depth_breadth",
+        )
+    with p2:
+        charts.bar(
+            pm.index,
+            {p: pm[p].round(1) for p in pm.columns},
+            title="Program mix of the 10 largest markets (% of approved amount)",
+            x_label="Country",
+            stacked=True,
+            horizontal=True,
+            height=480,
+            key="mk_depth_program",
+        )
+
+    q1, q2 = st.columns(2)
+    with q1:
+        charts.bar(
+            tm.index,
+            {t_: tm[t_].round(1) for t_ in tm.columns},
+            title="Term mix of the 10 largest markets (% of approved amount)",
+            x_label="Country",
+            stacked=True,
+            horizontal=True,
+            height=420,
+            key="mk_depth_term",
+        )
+    with q2:
+        top_ex = ed[~ed["exporter"].isin(UNNAMED)].groupby(["country_name", "exporter"])["approved_amount"].sum().groupby(level=0).max()
+        dep_share = (top_ex / rank_c.reindex(top_ex.index) * 100).reindex(top15).dropna()
+        charts.bar(
+            dep_share.index,
+            {"Largest exporter's share (%)": dep_share.round(1)},
+            title="How dependent is each market on one exporter? (%)",
+            x_label="Country",
+            horizontal=True,
+            height=420,
+            key="mk_depth_dependence",
+        )
+    st.caption(
+        "Breadth counts the different exporters, industries and lenders with approved deals in each market, so a long bar means a market served by many parties. "
+        "The mix charts show how each market's approved amount splits across programs and terms (a bar of one colour means a single program or term). "
+        "The last chart shows the share of each market's approved amount that came from its single largest exporter, so a high number means one company drives the market. "
+        "Exporters recorded as Unknown or Multiple - Exporters are not counted as a company. It follows the period bar, the Programs filter and the United States toggle above."
+    )
+else:
+    st.caption("Switch on 'Detailed analysis' at the top of the page for more charts.")
+    
+    
 t = c.copy()
 t["Share"] = t["approved_amount"] / total * 100
 for col in ("approved_amount", "disbursed_amount", "outstanding_amount"):
