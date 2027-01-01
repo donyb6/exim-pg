@@ -382,7 +382,7 @@ with r2:
             key="mk_decline",
         )
         
-if detailed:        
+if detailed:    
     # Market lifecycle and concentration
     no_us = st.toggle("Leave the United States out of the lifecycle and concentration charts", key="mk_life_no_us")
     is_us = lambda s: s.str.contains("United States", case=False, na=False)
@@ -620,9 +620,14 @@ t = t.rename(columns={
     "disbursed_amount": "Disbursed ($M)",
     "outstanding_amount": "Outstanding ($M)",
 })
+if detailed:
+    t["Exporters"] = t["Country"].map(dp["exporters"]).fillna(0).astype(int)
+    t["Industries"] = t["Country"].map(dp["industries"]).fillna(0).astype(int)
+    t["Lenders"] = t["Country"].map(dp["lenders"]).fillna(0).astype(int)
 @st.fragment
 def markets_table(t, d, y_min, y_max, selected):
-    data = t[["Country", "Approved deals", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]].copy()
+    wanted = ["Country", "Approved deals", "Exporters", "Industries", "Lenders", "Approved amount ($M)", "Share", "Disbursed ($M)", "Outstanding ($M)"]
+    data = t[[c for c in wanted if c in t.columns]].copy()
     data.insert(0, "View", ":material/open_in_full: View")
 
     def on_view():
