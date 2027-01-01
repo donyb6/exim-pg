@@ -38,6 +38,7 @@ num = ["deals_approved", "approved_amount", "outstanding_amount", "small_busines
 def short(s, n=44):
     return s if len(s) <= n else s[: n - 1] + "…"
 
+detailed = st.session_state.get("detailed", False)
 
 # KPI inputs
 by_exp = a.groupby("exporter")["approved_amount"].sum().drop("Unknown", errors="ignore").sort_values(ascending=False)
@@ -148,238 +149,241 @@ with c2:
         height=420,
         key="ex_inclusion",
     )
+if detailed: 
+    # sector roll up
+    sec = a.assign(sector=a["naics_sic_code"].map(sector_of))
+    sec_tot = sec.groupby("sector")["approved_amount"].sum().sort_values(ascending=False)
+    sec_year = sec.groupby(["fiscal_year", "sector"])["approved_amount"].sum().unstack(fill_value=0).reindex(year_list, fill_value=0)
+    sec_share = sec_year.div(sec_year.sum(axis=1).where(sec_year.sum(axis=1) > 0), axis=0).fillna(0) * 100
+    top_sec = sec_tot.head(6).index.tolist()
 
-# sector roll up
-sec = a.assign(sector=a["naics_sic_code"].map(sector_of))
-sec_tot = sec.groupby("sector")["approved_amount"].sum().sort_values(ascending=False)
-sec_year = sec.groupby(["fiscal_year", "sector"])["approved_amount"].sum().unstack(fill_value=0).reindex(year_list, fill_value=0)
-sec_share = sec_year.div(sec_year.sum(axis=1).where(sec_year.sum(axis=1) > 0), axis=0).fillna(0) * 100
-top_sec = sec_tot.head(6).index.tolist()
-
-s1, s2 = st.columns(2)
-with s1:
-    charts.bar(
-        sec_tot.index,
-        {"Approved amount ($M)": (sec_tot / 1e6).round(1)},
-        title="Approved amount by sector ($M)",
-        x_label="Sector",
-        horizontal=True,
-        height=460,
-        key="ex_sector_bar",
-    )
-with s2:
-    charts.share_over_time(
-        year_list,
-        {n: sec_share[n].round(1) for n in top_sec},
-        title="Sector mix over time, top 6 sectors (% of approved amount)",
-        height=460,
-        key="ex_sector_time",
-    )
-st.caption(
-    "Sectors come from the first two digits of the industry code (NAICS). Older 4-digit SIC codes are mapped to the nearest sector, "
-    "so treat their sector as approximate. The space above the shaded areas is every sector outside the top 6."
-)
-
-# exporter lifecycle
-pf = df[df["program"].isin(selected) & (df["approved_amount"] > 0) & ~df["exporter"].isin(UNNAMED)]
-sets = {y: set(pf.loc[pf["fiscal_year"] == y, "exporter"]) for y in years}
-first_seen = pf.groupby("exporter")["fiscal_year"].min()
-life_rows = []
-for y in [y for y in year_list if y > years[0]]:
-    cur, prev = sets.get(y, set()), sets.get(y - 1, set())
-    new_n = sum(1 for e in cur if first_seen[e] == y)
-    ret_n = len(cur & prev)
-    life_rows.append({
-        "year": y,
-        "New": new_n,
-        "Returning": ret_n,
-        "Came back": len(cur) - ret_n - new_n,
-        "Dropped out": -len(prev - cur),
-        "retention": ret_n / len(prev) * 100 if prev else 0,
-        "new_share": new_n / len(cur) * 100 if cur else 0,
-    })
-life = pd.DataFrame(life_rows)
-
-if life.empty:
-    st.info("Pick at least two fiscal years to see the exporter lifecycle.")
-else:
-    l1, l2 = st.columns([3, 2])
-    with l1:
+    s1, s2 = st.columns(2)
+    with s1:
         charts.bar(
-            life["year"],
-            {c: life[c] for c in ("New", "Returning", "Came back", "Dropped out")},
-            title="Exporters by status each year (bars below zero dropped out)",
-            stacked=True,
-            height=420,
-            key="ex_life_status",
+            sec_tot.index,
+            {"Approved amount ($M)": (sec_tot / 1e6).round(1)},
+            title="Approved amount by sector ($M)",
+            x_label="Sector",
+            horizontal=True,
+            height=460,
+            key="ex_sector_bar",
         )
-    with l2:
-        charts.line(
-            life["year"],
-            {
-                "Retention (% of last year's exporters)": life["retention"].round(1),
-                "New (% of this year's exporters)": life["new_share"].round(1),
-            },
-            title="Retention and renewal (%)",
-            height=420,
-            key="ex_life_rates",
+    with s2:
+        charts.share_over_time(
+            year_list,
+            {n: sec_share[n].round(1) for n in top_sec},
+            title="Sector mix over time, top 6 sectors (% of approved amount)",
+            height=460,
+            key="ex_sector_time",
         )
     st.caption(
-        "New: first approved deal ever. Returning: also active the year before. Came back: active earlier but not last year. "
-        "Dropped out: active last year, absent this year. Names marked Unknown or Multiple - Exporters are left out. "
-        "The first fiscal year is skipped because every exporter would count as new. It follows the Programs filter, and the period bar picks which years are shown."
+        "Sectors come from the first two digits of the industry code (NAICS). Older 4-digit SIC codes are mapped to the nearest sector, "
+        "so treat their sector as approximate. The space above the shaded areas is every sector outside the top 6."
     )
 
-# industry movers
-st.markdown("**Industry movers**")
-mv1, mv2, _ = st.columns([1, 1, 3])
-base_y = mv1.selectbox("From", years, index=0, key="ex_mv_from", format_func=lambda y: f"FY{y}")
-target_y = mv2.selectbox("To", years, index=min(1, len(years) - 1), key="ex_mv_to", format_func=lambda y: f"FY{y}")
-if base_y == target_y:
-    st.info("Pick two different fiscal years to compare.")
-else:
-    scoped = df[df["program"].isin(selected) & (df["product_description"].fillna("Unknown") != "Unknown")]
-    cur = scoped[scoped["fiscal_year"] == target_y].groupby("product_description")["approved_amount"].sum()
-    prv = scoped[scoped["fiscal_year"] == base_y].groupby("product_description")["approved_amount"].sum()
-    chg = cur.sub(prv, fill_value=0)
-    chg = chg[chg != 0]
-    if chg.empty:
-        st.info("No change between these two fiscal years for the selected programs.")
+    # exporter lifecycle
+    pf = df[df["program"].isin(selected) & (df["approved_amount"] > 0) & ~df["exporter"].isin(UNNAMED)]
+    sets = {y: set(pf.loc[pf["fiscal_year"] == y, "exporter"]) for y in years}
+    first_seen = pf.groupby("exporter")["fiscal_year"].min()
+    life_rows = []
+    for y in [y for y in year_list if y > years[0]]:
+        cur, prev = sets.get(y, set()), sets.get(y - 1, set())
+        new_n = sum(1 for e in cur if first_seen[e] == y)
+        ret_n = len(cur & prev)
+        life_rows.append({
+            "year": y,
+            "New": new_n,
+            "Returning": ret_n,
+            "Came back": len(cur) - ret_n - new_n,
+            "Dropped out": -len(prev - cur),
+            "retention": ret_n / len(prev) * 100 if prev else 0,
+            "new_share": new_n / len(cur) * 100 if cur else 0,
+        })
+    life = pd.DataFrame(life_rows)
+
+    if life.empty:
+        st.info("Pick at least two fiscal years to see the exporter lifecycle.")
     else:
-        movers = pd.concat([chg.nlargest(8), chg.nsmallest(8)])
-        movers = movers[~movers.index.duplicated()].sort_values(ascending=False)
-        v1, v2 = st.columns(2)
-        with v1:
+        l1, l2 = st.columns([3, 2])
+        with l1:
             charts.bar(
-                [short(i) for i in movers.index],
-                {"Grew": (movers.clip(lower=0) / 1e6).round(1), "Shrank": (movers.clip(upper=0) / 1e6).round(1)},
-                title=f"Biggest industry changes: FY{base_y} to FY{target_y} ($M)",
-                x_label="Industry",
+                life["year"],
+                {c: life[c] for c in ("New", "Returning", "Came back", "Dropped out")},
+                title="Exporters by status each year (bars below zero dropped out)",
                 stacked=True,
-                horizontal=True,
-                height=520,
-                key="ex_ind_movers",
+                height=420,
+                key="ex_life_status",
             )
-        with v2:
-            from_col, to_col = f"FY{base_y} ($M)", f"FY{target_y} ($M)"
-            tbl = pd.DataFrame({
-                "Industry": chg.index,
-                from_col: (prv.reindex(chg.index, fill_value=0) / 1e6).round(1).values,
-                to_col: (cur.reindex(chg.index, fill_value=0) / 1e6).round(1).values,
-            })
-            tbl["Change ($M)"] = (tbl[to_col] - tbl[from_col]).round(1)
-            tbl["Change (%)"] = (tbl["Change ($M)"] / tbl[from_col].where(tbl[from_col] > 0) * 100).round(1)
-            tbl = tbl.sort_values("Change ($M)", key=abs, ascending=False)
-            with st.container(border=True):
-                st.markdown(f"**All industry changes** ({len(tbl):,})")
-                st.dataframe(tbl, hide_index=True, height=440, width="stretch")
-    st.caption(
-        "Compares exactly two fiscal years and ignores the period bar, but follows the Programs filter. "
-        "A blank percentage means the industry had nothing approved in the first year."
-    )
-    
-# inclusion by industry
-st.markdown("**Inclusion by industry**")
-ic1, ic2, _ = st.columns([2, 2, 2])
-ic1, ic2, _ = st.columns([2, 1.6, 3], vertical_alignment="top")
-ctrl, _ = st.columns(2)
-with ctrl:
-    ic1, ic2 = st.columns([3, 2])
-    with ic1:
-        incl_kind = st.segmented_control(
-            "Ownership type",
-            ["Small business", "Woman-owned", "Minority-owned"],
-            default="Small business",
-            key="ex_incl_kind",
-        ) or "Small business"
-    with ic2:
-        incl_min = st.number_input("Minimum approved ($M)", min_value=0, value=100, step=50, key="ex_incl_min")
-
-incl_col = {"Small business": "small_business_amount", "Woman-owned": "woman_owned_amount", "Minority-owned": "minority_owned_amount"}[incl_kind]
-ia = (
-    a[a["product_description"].fillna("Unknown") != "Unknown"]
-    .groupby("product_description")[["approved_amount", "small_business_amount", "woman_owned_amount", "minority_owned_amount"]]
-    .sum()
-)
-ia = ia[ia["approved_amount"] >= incl_min * 1e6]
-if ia.empty:
-    st.info("No industry reaches that minimum. Lower it to see more.")
-else:
-    shares = pd.DataFrame({
-        "Small business": ia["small_business_amount"] / ia["approved_amount"] * 100,
-        "Woman-owned": ia["woman_owned_amount"] / ia["approved_amount"] * 100,
-        "Minority-owned": ia["minority_owned_amount"] / ia["approved_amount"] * 100,
-    })
-    n1, n2 = st.columns(2)
-    with n1:
-        top_share = shares[incl_kind].nlargest(15)
-        charts.bar(
-            [short(i) for i in top_share.index],
-            {f"{incl_kind} share (%)": top_share.round(1)},
-            title=f"Industries with the highest {incl_kind.lower()} share (%)",
-            x_label="Industry",
-            horizontal=True,
-            height=480,
-            key="ex_incl_top",
+        with l2:
+            charts.line(
+                life["year"],
+                {
+                    "Retention (% of last year's exporters)": life["retention"].round(1),
+                    "New (% of this year's exporters)": life["new_share"].round(1),
+                },
+                title="Retention and renewal (%)",
+                height=420,
+                key="ex_life_rates",
+            )
+        st.caption(
+            "New: first approved deal ever. Returning: also active the year before. Came back: active earlier but not last year. "
+            "Dropped out: active last year, absent this year. Names marked Unknown or Multiple - Exporters are left out. "
+            "The first fiscal year is skipped because every exporter would count as new. It follows the Programs filter, and the period bar picks which years are shown."
         )
-    with n2:
-        big = ia["approved_amount"].nlargest(10).index
-        sh = shares.loc[big]
-        charts.bar(
-            [short(i) for i in big],
-            {c: sh[c].round(1) for c in sh.columns},
-            title="Ownership shares, 10 largest industries (%)",
-            x_label="Industry",
-            horizontal=True,
-            height=480,
-            key="ex_incl_big",
+
+    # industry movers
+    st.markdown("**Industry movers**")
+    mv1, mv2, _ = st.columns([1, 1, 3])
+    base_y = mv1.selectbox("From", years, index=0, key="ex_mv_from", format_func=lambda y: f"FY{y}")
+    target_y = mv2.selectbox("To", years, index=min(1, len(years) - 1), key="ex_mv_to", format_func=lambda y: f"FY{y}")
+    if base_y == target_y:
+        st.info("Pick two different fiscal years to compare.")
+    else:
+        scoped = df[df["program"].isin(selected) & (df["product_description"].fillna("Unknown") != "Unknown")]
+        cur = scoped[scoped["fiscal_year"] == target_y].groupby("product_description")["approved_amount"].sum()
+        prv = scoped[scoped["fiscal_year"] == base_y].groupby("product_description")["approved_amount"].sum()
+        chg = cur.sub(prv, fill_value=0)
+        chg = chg[chg != 0]
+        if chg.empty:
+            st.info("No change between these two fiscal years for the selected programs.")
+        else:
+            movers = pd.concat([chg.nlargest(8), chg.nsmallest(8)])
+            movers = movers[~movers.index.duplicated()].sort_values(ascending=False)
+            v1, v2 = st.columns(2)
+            with v1:
+                charts.bar(
+                    [short(i) for i in movers.index],
+                    {"Grew": (movers.clip(lower=0) / 1e6).round(1), "Shrank": (movers.clip(upper=0) / 1e6).round(1)},
+                    title=f"Biggest industry changes: FY{base_y} to FY{target_y} ($M)",
+                    x_label="Industry",
+                    stacked=True,
+                    horizontal=True,
+                    height=520,
+                    key="ex_ind_movers",
+                )
+            with v2:
+                from_col, to_col = f"FY{base_y} ($M)", f"FY{target_y} ($M)"
+                tbl = pd.DataFrame({
+                    "Industry": chg.index,
+                    from_col: (prv.reindex(chg.index, fill_value=0) / 1e6).round(1).values,
+                    to_col: (cur.reindex(chg.index, fill_value=0) / 1e6).round(1).values,
+                })
+                tbl["Change ($M)"] = (tbl[to_col] - tbl[from_col]).round(1)
+                tbl["Change (%)"] = (tbl["Change ($M)"] / tbl[from_col].where(tbl[from_col] > 0) * 100).round(1)
+                tbl = tbl.sort_values("Change ($M)", key=abs, ascending=False)
+                with st.container(border=True):
+                    st.markdown(f"**All industry changes** ({len(tbl):,})")
+                    st.dataframe(tbl, hide_index=True, height=440, width="stretch")
+        st.caption(
+            "Compares exactly two fiscal years and ignores the period bar, but follows the Programs filter. "
+            "A blank percentage means the industry had nothing approved in the first year."
         )
-    st.caption(
-        f"Share of each industry's approved amount that supported {incl_kind.lower()} companies. "
-        "The three types can overlap, so they don't add up to 100%. "
-        f"Only industries with at least ${incl_min:,.0f}M approved are ranked, so a tiny industry with one deal can't top the chart."
-    )    
-    
-# industry to market flow
-st.markdown("**Where each industry sells**")
-fl, _ = st.columns(2)
-with fl:
-    f1, f2 = st.columns([3, 2], vertical_alignment="bottom")
-    n_ind = f1.slider("Industries shown", 3, 15, 8, key="ex_flow_n")
-    no_us = f2.toggle("Leave out the US", key="ex_flow_no_us")
+        
+    # inclusion by industry
+    st.markdown("**Inclusion by industry**")
+    ic1, ic2, _ = st.columns([2, 2, 2])
+    ic1, ic2, _ = st.columns([2, 1.6, 3], vertical_alignment="top")
+    ctrl, _ = st.columns(2)
+    with ctrl:
+        ic1, ic2 = st.columns([3, 2])
+        with ic1:
+            incl_kind = st.segmented_control(
+                "Ownership type",
+                ["Small business", "Woman-owned", "Minority-owned"],
+                default="Small business",
+                key="ex_incl_kind",
+            ) or "Small business"
+        with ic2:
+            incl_min = st.number_input("Minimum approved ($M)", min_value=0, value=100, step=50, key="ex_incl_min")
 
-ent = entity_detail()
-ent = ent[
-    ent["fiscal_year"].between(y_min, y_max)
-    & ent["program"].isin(selected)
-    & (ent["approved_amount"] > 0)
-    & (ent["product_description"].fillna("Unknown") != "Unknown")
-    & (ent["country_name"].fillna("Unknown") != "Unknown")
-]
-if no_us:
-    ent = ent[~ent["country_name"].str.contains("United States", case=False, na=False)]
+    incl_col = {"Small business": "small_business_amount", "Woman-owned": "woman_owned_amount", "Minority-owned": "minority_owned_amount"}[incl_kind]
+    ia = (
+        a[a["product_description"].fillna("Unknown") != "Unknown"]
+        .groupby("product_description")[["approved_amount", "small_business_amount", "woman_owned_amount", "minority_owned_amount"]]
+        .sum()
+    )
+    ia = ia[ia["approved_amount"] >= incl_min * 1e6]
+    if ia.empty:
+        st.info("No industry reaches that minimum. Lower it to see more.")
+    else:
+        shares = pd.DataFrame({
+            "Small business": ia["small_business_amount"] / ia["approved_amount"] * 100,
+            "Woman-owned": ia["woman_owned_amount"] / ia["approved_amount"] * 100,
+            "Minority-owned": ia["minority_owned_amount"] / ia["approved_amount"] * 100,
+        })
+        n1, n2 = st.columns(2)
+        with n1:
+            top_share = shares[incl_kind].nlargest(15)
+            charts.bar(
+                [short(i) for i in top_share.index],
+                {f"{incl_kind} share (%)": top_share.round(1)},
+                title=f"Industries with the highest {incl_kind.lower()} share (%)",
+                x_label="Industry",
+                horizontal=True,
+                height=480,
+                key="ex_incl_top",
+            )
+        with n2:
+            big = ia["approved_amount"].nlargest(10).index
+            sh = shares.loc[big]
+            charts.bar(
+                [short(i) for i in big],
+                {c: sh[c].round(1) for c in sh.columns},
+                title="Ownership shares, 10 largest industries (%)",
+                x_label="Industry",
+                horizontal=True,
+                height=480,
+                key="ex_incl_big",
+            )
+        st.caption(
+            f"Share of each industry's approved amount that supported {incl_kind.lower()} companies. "
+            "The three types can overlap, so they don't add up to 100%. "
+            f"Only industries with at least ${incl_min:,.0f}M approved are ranked, so a tiny industry with one deal can't top the chart."
+        )    
+        
+    # industry to market flow
+    st.markdown("**Where each industry sells**")
+    fl, _ = st.columns(2)
+    with fl:
+        f1, f2 = st.columns([3, 2], vertical_alignment="bottom")
+        n_ind = f1.slider("Industries shown", 3, 15, 8, key="ex_flow_n")
+        no_us = f2.toggle("Leave out the US", key="ex_flow_no_us")
 
-if ent.empty:
-    st.info("No industry-to-market data for this selection.")
+    ent = entity_detail()
+    ent = ent[
+        ent["fiscal_year"].between(y_min, y_max)
+        & ent["program"].isin(selected)
+        & (ent["approved_amount"] > 0)
+        & (ent["product_description"].fillna("Unknown") != "Unknown")
+        & (ent["country_name"].fillna("Unknown") != "Unknown")
+    ]
+    if no_us:
+        ent = ent[~ent["country_name"].str.contains("United States", case=False, na=False)]
+
+    if ent.empty:
+        st.info("No industry-to-market data for this selection.")
+    else:
+        ind_rank = ent.groupby("product_description")["approved_amount"].sum().sort_values(ascending=False)
+        sub = ent[ent["product_description"].isin(ind_rank.head(n_ind).index)]
+        top_c = sub.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False).head(12).index
+        sub = sub.assign(
+            source=sub["product_description"].map(short),
+            target=sub["country_name"].where(sub["country_name"].isin(top_c), "Other markets"),
+        )
+        links = sub.groupby(["source", "target"], as_index=False)["approved_amount"].sum()
+        links = links.rename(columns={"approved_amount": "value"})
+        links["value"] = (links["value"] / 1e6).round(1)
+        links = links[links["value"] > 0]
+        charts.sankey(links, title="Industries to markets ($M approved)", height=520, key="ex_flow")
+        covered = sub["approved_amount"].sum() / ent["approved_amount"].sum() * 100
+        st.caption(
+            f"The top {n_ind} industries make up {covered:.1f}% of the approved amount shown. "
+            "Markets outside the 12 largest are grouped as 'Other markets'. Hover over a block or band to follow one industry or country."
+        )
 else:
-    ind_rank = ent.groupby("product_description")["approved_amount"].sum().sort_values(ascending=False)
-    sub = ent[ent["product_description"].isin(ind_rank.head(n_ind).index)]
-    top_c = sub.groupby("country_name")["approved_amount"].sum().sort_values(ascending=False).head(12).index
-    sub = sub.assign(
-        source=sub["product_description"].map(short),
-        target=sub["country_name"].where(sub["country_name"].isin(top_c), "Other markets"),
-    )
-    links = sub.groupby(["source", "target"], as_index=False)["approved_amount"].sum()
-    links = links.rename(columns={"approved_amount": "value"})
-    links["value"] = (links["value"] / 1e6).round(1)
-    links = links[links["value"] > 0]
-    charts.sankey(links, title="Industries to markets ($M approved)", height=520, key="ex_flow")
-    covered = sub["approved_amount"].sum() / ent["approved_amount"].sum() * 100
-    st.caption(
-        f"The top {n_ind} industries make up {covered:.1f}% of the approved amount shown. "
-        "Markets outside the 12 largest are grouped as 'Other markets'. Hover over a block or band to follow one industry or country."
-    )
-
+    st.caption("Switch on 'Detailed analysis' at the top of the page for more charts.")
+    
+    
 # Tables
 share_cfg = {"Share": st.column_config.ProgressColumn("Share of approved", format="%.1f%%", min_value=0, max_value=100)}
 with st.container(border=True):
