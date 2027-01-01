@@ -20,4 +20,11 @@ pages = [
     st.Page(BASE / "views" / "exposure.py", title="Exposure", icon=":material/monitoring:"),
 ]
 
-st.navigation(pages, position="top").run()
+nav = st.navigation(pages, position="top")
+with st.container(horizontal=True, horizontal_alignment="right"):
+    st.toggle(
+        "Detailed analysis",
+        key="detailed",
+        help="Off: the essentials. On: extra charts and deeper breakdowns on every tab.",
+    )
+nav.run()
