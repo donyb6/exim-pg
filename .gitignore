@@ -5,3 +5,4 @@ logs/
 data/raw
 sql/r_queries.sql
 .vscode
+.streamlit/secrets.toml
