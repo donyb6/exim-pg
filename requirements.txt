@@ -12,3 +12,4 @@ openpyxl
 plotly 
 pycountry
 country_converter
+google-genai
